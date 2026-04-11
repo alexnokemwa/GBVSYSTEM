@@ -18,33 +18,12 @@ renderpublicHeader();
 ?>
 
 <!-- Top Navigation -->
-<nav class="navbar navbar-expand-lg sticky-top mb-4 user-home-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="#">GBV Support Kenya</a>
-    <button class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-      <ul class="navbar-nav gap-lg-3">
-        <li class="nav-item">
-          <a class="nav-link text-secondary" href="<?= ROOT ?>/reportcase">Report New Case</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-primary fw-bold border-bottom border-primary border-2" href="#">Track My Cases</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-secondary" href="<?= ROOT ?>/profile">Profile</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-secondary" href="<?= ROOT ?>/Logout">Logout</a>
-        </li>
-        <li class="nav-item d-none d-lg-block ms-2">
-          <span class="material-symbols-outlined text-secondary pt-1">account_circle</span>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
+<?php
+/**
+ * nav  inclusion.
+ */
+renderpublicNav();
+?>
 <main class="container py-4">
   <!-- Header Section -->
   <div class="row align-items-center mb-5 gy-4">

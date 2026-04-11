@@ -4,29 +4,12 @@
  */
 renderpublicHeader();
 ?>
-<!-- Navigation -->
-<nav class="navbar navbar-expand-lg navbar-light sticky-top px-3">
-<div class="container-xl">
-<a class="navbar-brand fw-bold text-primary fs-4" href="#">Sanctuary</a>
-<button class="navbar-toggler border-0" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
-<span class="navbar-toggler-icon"></span>
-</button>
-<div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-<ul class="navbar-nav gap-lg-3">
 <?php
 /**
  * nav  inclusion.
  */
 renderpublicNav();
 ?>
-</ul>
-</div>
-<div class="d-none d-lg-flex align-items-center gap-3">
-<span class="material-symbols-outlined text-primary cursor-pointer">security</span>
-<button class="btn btn-primary rounded-pill px-4 fw-semibold shadow-sm">Quick Exit</button>
-</div>
-</div>
-</nav>
 <!-- Hero Section -->
 <main class="container-xl py-5">
 <div class="row justify-content-center mb-5">

@@ -4,27 +4,12 @@
  */
 renderpublicHeader();
 ?>
-<nav class="navbar navbar-expand-md sticky-top py-3">
-<div class="container">
-<a class="navbar-brand fw-bold text-primary" href="<?=ROOT?>/home">GBV Support Kenya</a>
-<button class="navbar-toggler border-0" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
-<span class="material-symbols-outlined">menu</span>
-</button>
-<div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-<ul class="navbar-nav gap-lg-4">
 <?php
 /**
  * nav  inclusion.
  */
 renderpublicNav();
 ?>
-</ul>
-</div>
-<div class="d-none d-md-block">
-<a href="<?=ROOT?>/login" class="btn btn-primary-custom">Login</a>
-</div>
-</div>
-</nav>
 <main>
 <!-- Hero Section -->
 <section class="py-5 py-md-5 mt-md-5 mb-5">

@@ -9,24 +9,12 @@
 renderpublicHeader();
 ?>
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
-<div class="container py-2">
-<a class="navbar-brand" href="#">GBV Support Kenya</a>
-<button class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
-<span class="navbar-toggler-icon"></span>
-</button>
-<div class="collapse navbar-collapse" id="navbarNav">
-<ul class="navbar-nav ms-auto align-items-center">
 <?php
 /**
  * nav  inclusion.
  */
 renderpublicNav();
 ?>
-</ul>
-</div>
-</div>
-</nav>
 <!-- Hero Section -->
 <header class="hero-section">
 <div class="container text-center text-md-start">

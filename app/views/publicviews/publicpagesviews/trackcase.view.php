@@ -5,26 +5,12 @@
 renderpublicHeader();
 ?>
 <body>
-<!-- Navbar -->
-<nav class="navbar navbar-expand-md navbar-custom sticky-top">
-<div class="container py-2">
-<a class="navbar-brand fw-bold text-primary" href="#" style="font-size: 1.25rem;">GBV Support Kenya</a>
-<button class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
-<span class="navbar-toggler-icon"></span>
-</button>
-<div class="collapse navbar-collapse" id="navbarNav">
-<ul class="navbar-nav mx-auto">
 <?php
 /**
  * nav  inclusion.
  */
 renderpublicNav();
 ?>
-</ul>
-<button class="btn btn-primary-custom">Login</button>
-</div>
-</div>
-</nav>
 <!-- Main Content -->
 <main class="container py-5" style="max-width: 960px;">
 <!-- Header -->
