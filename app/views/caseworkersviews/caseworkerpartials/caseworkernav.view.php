@@ -1,0 +1,71 @@
+<div aria-labelledby="mobileSidebarLabel" class="offcanvas offcanvas-start offcanvas-sidebar" id="mobileSidebar"
+  tabindex="-1">
+  <div class="offcanvas-header p-4 pb-0">
+    <div class="d-flex align-items-center gap-3">
+      <div class="bg-primary rounded-3 d-flex align-items-center justify-content-center"
+        style="width: 40px; height: 40px;">
+        <span class="material-symbols-outlined text-white"
+          style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+      </div>
+      <div>
+        <h1 class="h5 fw-bold mb-0 text-primary">The Sanctuary</h1>
+      </div>
+    </div>
+    <button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" type="button"></button>
+  </div>
+  <div class="offcanvas-body p-4 d-flex flex-column">
+    <nav class="nav flex-column gap-1 mb-4">
+      <a class="nav-link active" href="#"><span class="material-symbols-outlined me-2">dashboard</span>
+        Dashboard</a>
+      <a class="nav-link" href="#"><span class="material-symbols-outlined me-2">description</span> Case
+        Records</a>
+      <a class="nav-link" href="#"><span class="material-symbols-outlined me-2">medical_information</span> Medical
+        Logs</a>
+      <a class="nav-link" href="#"><span class="material-symbols-outlined me-2">report</span> Incident Reports</a>
+      <a class="nav-link" href="#"><span class="material-symbols-outlined me-2">forum</span> Community Chat</a>
+      <a class="nav-link" href="#"><span class="material-symbols-outlined me-2">contacts</span> Directory</a>
+      <a class="nav-link mt-4" href="#"><span class="material-symbols-outlined me-2">settings</span> Settings</a>
+    </nav>
+    <div class="mt-auto">
+      <button class="btn btn-quick-exit w-100 d-flex align-items-center justify-content-center gap-2">
+        <span class="material-symbols-outlined">logout</span> Quick Exit
+      </button>
+    </div>
+  </div>
+</div>
+<!-- Desktop Sidebar (Hidden on Mobile) -->
+<aside class="sidebar-wrapper d-none d-lg-flex p-4">
+  <div class="d-flex align-items-center gap-3 mb-5 px-2">
+    <div class="bg-primary rounded-3 d-flex align-items-center justify-content-center"
+      style="width: 40px; height: 40px;">
+      <span class="material-symbols-outlined text-white"
+        style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+    </div>
+    <div>
+      <h1 class="h5 fw-bold mb-0 text-primary">The GBV SYSTEM</h1>
+      <p class="small text-muted mb-0 fw-semibold text-uppercase" style="letter-spacing: 1px; font-size: 0.7rem;">
+        Ethereal Guardian</p>
+    </div>
+  </div>
+  <nav class="nav flex-column gap-1">
+
+    <a class="nav-link" href="<?= ROOTCASEWORKERS ?>/caserecords"><span
+        class="material-symbols-outlined me-2">description</span> Case Records</a>
+    <a class="nav-link" href="<?= ROOTCASEWORKERS ?>/medicallogs"><span
+        class="material-symbols-outlined me-2">medical_information</span> Medical
+      Logs</a>
+    <a class="nav-link" href="<?= ROOTCASEWORKERS ?>/incidentreports"><span
+        class="material-symbols-outlined me-2">report</span> Incident Reports</a>
+    <!-- <a class="nav-link" href=""><span
+        class="material-symbols-outlined me-2">forum</span> Community Chat</a> -->
+    <a class="nav-link" href="<?= ROOTCASEWORKERS ?>/directory"><span
+        class="material-symbols-outlined me-2">contacts</span> Directory</a>
+    <a class="nav-link mt-4" href="<?= ROOTCASEWORKERS ?>/settings"><span
+        class="material-symbols-outlined me-2">settings</span> Settings</a>
+  </nav>
+  <div class="mt-auto p-2">
+    <button class="btn btn-quick-exit w-100 d-flex align-items-center justify-content-center gap-2">
+      <span class="material-symbols-outlined">logout</span> Quick Exit
+    </button>
+  </div>
+</aside>
