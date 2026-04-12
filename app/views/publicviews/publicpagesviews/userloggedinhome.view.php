@@ -61,39 +61,41 @@ renderpublicNav();
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td class="py-3 font-monospace small">GBV-2026-001</td>
-                <td class="py-3 small">May 12, 2026</td>
-                <td class="py-3 fw-medium">Physical</td>
-                <td class="py-3">
-                  <span class="badge bg-success">Closed</span>
-                </td>
-                <td class="py-3 text-end">
-                  <button class="btn btn-outline-primary btn-sm rounded-pill px-3">Track Case</button>
-                </td>
-              </tr>
-              <tr>
-                <td class="py-3 font-monospace small">GBV-2026-042</td>
-                <td class="py-3 small">Oct 05, 2026</td>
-                <td class="py-3 fw-medium">Cyber</td>
-                <td class="py-3">
-                  <span class="badge bg-warning text-dark">In Progress</span>
-                </td>
-                <td class="py-3 text-end">
-                  <button class="btn btn-outline-primary btn-sm rounded-pill px-3">Track Case</button>
-                </td>
-              </tr>
-              <tr>
-                <td class="py-3 font-monospace small">GBV-2026-089</td>
-                <td class="py-3 small">Dec 12, 2026</td>
-                <td class="py-3 fw-medium">Emotional</td>
-                <td class="py-3">
-                  <span class="badge bg-info">New</span>
-                </td>
-                <td class="py-3 text-end">
-                  <button class="btn btn-outline-primary btn-sm rounded-pill px-3">Track Case</button>
-                </td>
-              </tr>
+              <?php if (!empty($my_cases)): ?>
+                <?php foreach ($my_cases as $usercase): ?>
+                  <tr>
+                    <td class="py-3 font-monospace small"><?= htmlspecialchars($usercase->case_number) ?></td>
+                    <td class="py-3 small"><?= date("M d, Y", strtotime($usercase->created_at)) ?></td>
+                    <td class="py-3 fw-medium"><?= htmlspecialchars($usercase->incident_type) ?></td>
+                    <td class="py-3">
+                      <?php
+                      $badgeClass = 'bg-info bg-opacity-10 text-info border border-info-subtle';
+                      $latestStatusStr = strtolower($usercase->latest_status ?? 'Pending');
+                      if (strpos($latestStatusStr, 'closed') !== false || strpos($latestStatusStr, 'resolved') !== false) {
+                        $badgeClass = 'bg-success bg-opacity-10 text-success border border-success-subtle';
+                      } elseif (strpos($latestStatusStr, 'assigned') !== false || strpos($latestStatusStr, 'processing') !== false) {
+                        $badgeClass = 'bg-warning bg-opacity-10 text-warning border border-warning-subtle';
+                      }
+                      ?>
+                      <span
+                        class="badge <?= $badgeClass ?>"><?= htmlspecialchars($usercase->latest_status ?? 'Pending') ?></span>
+                    </td>
+                    <td class="py-3 text-end">
+                      <form method="POST" action="<?= ROOT ?>/trackcase" style="display: inline;">
+                        <input type="hidden" name="case_number" value="<?= htmlspecialchars($usercase->case_number) ?>">
+                        <button type="submit" class="btn btn-outline-primary btn-sm rounded-pill px-3">Track Case</button>
+                      </form>
+                    </td>
+                  </tr>
+                <?php endforeach; ?>
+              <?php else: ?>
+                <tr>
+                  <td colspan="5" class="text-center py-4 text-muted border-0">
+                    <span class="material-symbols-outlined d-block fs-1 mb-2 opacity-50">description</span>
+                    <span class="fw-medium">No reports filed yet</span>
+                  </td>
+                </tr>
+              <?php endif; ?>
             </tbody>
           </table>
         </div>

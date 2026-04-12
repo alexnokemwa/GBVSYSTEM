@@ -1,6 +1,6 @@
 <?php
 
-namespace Controller;
+namespace app\Controllers;
 
 defined('ROOTPATH') OR exit('Access Denied!');
 use app\core\Controller;
@@ -17,6 +17,7 @@ class Logout extends Controller
 	{
 		$ses = new Session;
 		$ses->logout();
+		echo "You have been logged out.";
 		redirect('home');
 	}
 

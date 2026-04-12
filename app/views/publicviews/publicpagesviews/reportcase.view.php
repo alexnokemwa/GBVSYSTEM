@@ -10,160 +10,389 @@ renderpublicHeader();
  */
 renderpublicNav();
 ?>
+
+<?php if (!empty($success_case_id)): ?>
+    <!-- Success Modal Overlay -->
+    <div class="modal fade show" tabindex="-1" style="display: block; background: rgba(0,0,0,0.6);" id="successModal"
+        aria-modal="true" role="dialog">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4 shadow-lg border-0" style="border-radius: 12px;"
+                id="printableSuccessArea">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <span class="material-symbols-outlined text-success" style="font-size: 64px;">check_circle</span>
+                    </div>
+                    <h2 class="fw-bold mb-3">Report Successful</h2>
+                    <p class="fs-5 text-dark mb-1">
+                        Thank you, <strong><?= htmlspecialchars($reporter_name) ?></strong>.
+                    </p>
+                    <p class="text-muted mb-4">Your case has been securely logged.</p>
+
+                    <div class="bg-light p-3 rounded-3 mb-4 border">
+                        <span class="d-block small text-muted text-uppercase fw-bold mb-1">Your Case Number</span>
+                        <span class="fs-4 fw-bold text-primary"
+                            style="letter-spacing: 1px;"><?= htmlspecialchars($success_case_id) ?></span>
+                    </div>
+
+                    <p class="small text-danger mb-4 mx-3">
+                        <span class="fw-bold">Important:</span> Please save or download this case number. You will need it
+                        to follow up on your case later.
+                    </p>
+
+                    <div class="d-flex justify-content-center gap-3 no-print-btns">
+                        <button type="button"
+                            class="btn btn-outline-primary px-4 py-2 fw-bold d-flex align-items-center gap-2"
+                            onclick="window.print()">
+                            <span class="material-symbols-outlined">download</span> Download / Print
+                        </button>
+                        <a href="<?= ROOT ?>" class="btn btn-primary px-4 py-2 fw-bold d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined">home</span> Return to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Print Styles to ensure only the modal is printed */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #printableSuccessArea,
+            #printableSuccessArea * {
+                visibility: visible;
+            }
+
+            #printableSuccessArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 20px;
+                box-shadow: none !important;
+            }
+
+            .no-print-btns {
+                display: none !important;
+            }
+        }
+    </style>
+<?php endif; ?>
+
 <main class="container py-5" style="max-width: 900px;">
-<!-- Header -->
-<header class="mb-5 text-center text-md-start">
-<h1 class="display-5 fw-black text-primary mb-3">Report Gender-Based Violence</h1>
-<p class="fs-5 text-on-surface-variant fw-medium">
-            Your safety is our priority. Please provide as much detail as you feel comfortable sharing. 
+    <!-- Header -->
+    <header class="mb-5 text-center text-md-start">
+        <h1 class="display-5 fw-black text-primary mb-3">Report Gender-Based Violence</h1>
+        <p class="fs-5 text-on-surface-variant fw-medium">
+            Your safety is our priority. Please provide as much detail as you feel comfortable sharing.
             <span class="text-secondary fw-bold">Your report is completely confidential.</span>
-</p>
-</header>
-<!-- Reporting Mode Tabs -->
-<div class="tab-container d-flex mb-5">
-<button class="tab-btn active d-flex align-items-center justify-content-center gap-2">
-<span class="material-symbols-outlined">visibility_off</span>
+        </p>
+    </header>
+    <!-- Reporting Mode Tabs -->
+    <div class="tab-container d-flex mb-5">
+        <button onclick="window.location.href='<?= ROOT ?>/reportcase'"
+            class="tab-btn active d-flex align-items-center justify-content-center gap-2">
+            <span class="material-symbols-outlined">visibility_off</span>
             Report Anonymously
         </button>
-<button class="tab-btn d-flex align-items-center justify-content-center gap-2">
-<span class="material-symbols-outlined">person</span>
+        <button onclick="window.location.href='<?= ROOT ?>/login'"
+            class="tab-btn d-flex align-items-center justify-content-center gap-2">
+            <span class="material-symbols-outlined">person</span>
             Report as Registered User
         </button>
-</div>
-<!-- Form Canvas -->
-<div class="form-card">
-<div class="form-content">
-<!-- Progress -->
-<div class="mb-5">
-<div class="d-flex justify-content-between align-items-center mb-2">
-<span class="small fw-bold text-secondary text-uppercase tracking-wider">Step 1 of 3: Incident Details</span>
-<span class="small fw-bold text-muted">35% Complete</span>
-</div>
-<div class="progress-bar-custom">
-<div class="progress-fill"></div>
-</div>
-</div>
-<form>
-<!-- Section 1: Incident Details -->
-<section class="mb-5">
-<div class="d-flex align-items-center gap-3 mb-4">
-<div class="icon-box">
-<span class="material-symbols-outlined">info</span>
-</div>
-<h2 class="h5 fw-bold mb-0">Incident Details</h2>
-</div>
-<div class="row g-4 mb-4">
-<div class="col-md-6">
-<div class="d-flex justify-content-between mb-1">
-<label class="form-label mb-0">Incident Type</label>
-<a class="text-decoration-underline small text-primary" href="#">Why we ask this?</a>
-</div>
-<select class="form-select form-control-custom shadow-none">
-<option disabled="" selected="">Select the type of incident</option>
-<option>Physical Abuse</option>
-<option>Sexual Harassment</option>
-<option>Emotional/Psychological Abuse</option>
-<option>Economic Abuse</option>
-<option>Stalking/Cyber-harassment</option>
-</select>
-</div>
-<div class="col-md-6">
-<div class="d-flex justify-content-between mb-1">
-<label class="form-label mb-0">Date of Incident</label>
-<a class="text-decoration-underline small text-primary" href="#">Why we ask this?</a>
-</div>
-<input class="form-control form-control-custom shadow-none" type="date"/>
-</div>
-</div>
-<div class="mb-4">
-<label class="form-label mb-2">Description of what happened</label>
-<textarea class="form-control textarea-custom shadow-none" placeholder="Share as much as you can. Your story is safe with us." rows="5"></textarea>
-</div>
-</section>
-<!-- Section 2: Location -->
-<section class="mb-5">
-<div class="d-flex align-items-center gap-3 mb-4">
-<div class="icon-box">
-<span class="material-symbols-outlined">location_on</span>
-</div>
-<h2 class="h5 fw-bold mb-0">Incident Location</h2>
-</div>
-<div class="row g-4">
-<div class="col-md-4">
-<label class="form-label">County</label>
-<select class="form-select form-control-custom shadow-none">
-<option disabled="" selected="">Select County</option>
-<option>Nairobi</option>
-<option>Mombasa</option>
-<option>Kisumu</option>
-</select>
-</div>
-<div class="col-md-4">
-<label class="form-label">Ward</label>
-<input class="form-control form-control-custom shadow-none" placeholder="Enter Ward" type="text"/>
-</div>
-<div class="col-md-4">
-<label class="form-label">Village/Street</label>
-<input class="form-control form-control-custom shadow-none" placeholder="Enter Village" type="text"/>
-</div>
-</div>
-</section>
-<!-- Section 3: Evidence -->
-<section class="mb-5">
-<div class="d-flex align-items-center gap-3 mb-4">
-<div class="icon-box">
-<span class="material-symbols-outlined">attach_file</span>
-</div>
-<h2 class="h5 fw-bold mb-0">Evidence (Optional)</h2>
-</div>
-<div class="upload-area">
-<div class="upload-icon">
-<span class="material-symbols-outlined fs-2">cloud_upload</span>
-</div>
-<p class="fw-bold mb-0">Upload Photos, Documents, or Audio Files</p>
-<p class="text-muted small">Drag and drop or click to browse</p>
-</div>
-</section>
-<!-- Footer Action -->
-<div class="pt-5 border-top d-flex flex-column flex-md-row align-items-center justify-content-between gap-4">
-<div class="d-flex align-items-center gap-3" style="max-width: 350px;">
-<div class="bg-success-subtle p-3 rounded-circle text-success">
-<span class="material-symbols-outlined">verified_user</span>
-</div>
-<p class="small text-muted mb-0">Your data is encrypted and handled by trained professionals. We never share your identity without your explicit consent.</p>
-</div>
-<button class="submit-btn d-flex align-items-center gap-2" type="submit">
+    </div>
+    <!-- Form Canvas -->
+    <div class="form-card">
+        <div class="form-content">
+            <!-- Progress -->
+            <div class="mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-bold text-secondary text-uppercase tracking-wider">Step 1 of 3: Incident
+                        Details</span>
+                    <span class="small fw-bold text-muted">35% Complete</span>
+                </div>
+                <div class="progress-bar-custom">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+            <!-- report form data -->
+            <form method="post" enctype="multipart/form-data">
+                <!-- Section 1: Incident Details -->
+                <section class=" mb-5">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="icon-box">
+                            <span class="material-symbols-outlined">info</span>
+                        </div>
+                        <h2 class="h5 fw-bold mb-0">Incident Details</h2>
+                    </div>
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="d-flex justify-content-between mb-1">
+                                <label class="form-label mb-0">Incident Type</label>
+                                <a class="text-decoration-underline small text-primary" href="#">Why we ask this?</a>
+                            </div>
+                            <select class="form-select" id="incidentTypeinput" name="incident_type" required>
+                                <option value="" disabled <?= old_value('incident_type') == '' ? 'selected' : '' ?>>Select
+                                    type of incident
+
+                                </option>
+                                <option value="Nairobi" <?= old_value('incident_type') == 'Emotional/Psychological Abuse' ? 'selected' : '' ?>>
+                                    Emotional/Psychological Abuse
+                                </option>
+                                <option value="Mombasa" <?= old_value('incident_type') == 'Sexual Harassment' ? 'selected' : '' ?>>
+                                    Sexual Harassment
+                                </option>
+                                <option value="Kisumu" <?= old_value('incident_type') == 'Economic Abuse' ? 'selected' : '' ?>>
+                                    Economic Abuse
+                                </option>
+                            </select>
+                            <div class="text-danger" id="incidentTypeError">
+                                <?= $reportcase->getError('incident_type') ?>
+                            </div>
+                            <div class="invalid-feedback">Please select a incident type</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex justify-content-between mb-1">
+                                <label class="form-label mb-0">Date of Incident</label>
+                                <a class="text-decoration-underline small text-primary" href="#">Why we ask this?</a>
+                            </div>
+                            <input value="<?= old_value('incident_date') ?>" name="incident_date"
+                                class="form-control form-control-custom" id="dateofincidentinput"
+                                placeholder="Date of Incident" type="date" />
+                            <div class="text-danger"> <?= $reportcase->getError('incident_date') ?></div>
+                            <div class="invalid-feedback">Please enter the date of the incident</div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label mb-2">Description of what happened</label>
+                        <textarea value="<?= old_value('description') ?>" name="description" id="descriptioninput"
+                            class="form-control textarea-custom shadow-none"
+                            placeholder="Share as much as you can. Your story is safe with us." rows="5"></textarea>
+                        <div class="text-danger"> <?= $reportcase->getError('description') ?></div>
+                        <div class="invalid-feedback">Please provide a description of the incident</div>
+                    </div>
+                </section>
+                <!-- Section 2: Location -->
+                <section class="mb-5">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="icon-box">
+                            <span class="material-symbols-outlined">location_on</span>
+                        </div>
+                        <h2 class="h5 fw-bold mb-0">Incident Location</h2>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <label class="form-label-custom">County</label>
+                            <select class="form-select" id="countyinput" name="county" required>
+                                <option value="" disabled <?= old_value('county') == '' ? 'selected' : '' ?>>Select County
+                                </option>
+                                <option value="Nairobi" <?= old_value('county') == 'Nairobi' ? 'selected' : '' ?>>Nairobi
+                                </option>
+                                <option value="Mombasa" <?= old_value('county') == 'Mombasa' ? 'selected' : '' ?>>Mombasa
+                                </option>
+                                <option value="Kisumu" <?= old_value('county') == 'Kisumu' ? 'selected' : '' ?>>Kisumu
+                                </option>
+                            </select>
+                            <div class="text-danger" id="countyError">
+                                <?= $reportcase->getError('county') ?>
+                            </div>
+                            <div class="invalid-feedback">Please select a county</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label-custom">ward</label>
+                            <select class="form-select" id="wardinput" name="ward" required>
+                                <option value="" disabled <?= old_value('ward') == '' ? 'selected' : '' ?>>Select Ward
+                                </option>
+                                <option value="Nairobi" <?= old_value('ward') == 'Nairobi' ? 'selected' : '' ?>>Nairobi
+                                </option>
+                                <option value="Mombasa" <?= old_value('ward') == 'Mombasa' ? 'selected' : '' ?>>Mombasa
+                                </option>
+                                <option value="Kisumu" <?= old_value('ward') == 'Kisumu' ? 'selected' : '' ?>>Kisumu
+                                </option>
+                            </select>
+                            <div class="text-danger" id="wardError">
+                                <?= $reportcase->getError('ward') ?>
+                            </div>
+                            <div class="invalid-feedback">Please select a ward</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Village/Street</label>
+                            <input value="<?= old_value('village') ?>" name="village" id="villageinput"
+                                class="form-control form-control-custom shadow-none" placeholder="Enter Village"
+                                type="text" />
+                            <div class="text-danger" id="villageError">
+                                <?= $reportcase->getError('village') ?>
+                            </div>
+                            <div class="invalid-feedback">Please enter the village or street</div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Section 3: Evidence -->
+                <section class="mb-5">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="icon-box">
+                            <span class="material-symbols-outlined">attach_file</span>
+                        </div>
+                        <h2 class="h5 fw-bold mb-0">Evidence (Optional)</h2>
+                    </div>
+
+                    <div class="upload-area position-relative">
+                        <label class="w-100" style="cursor: pointer;">
+                            <input value="<?= old_value('evidence_file_path') ?>" type="file" id="evidence_file_path"
+                                name="evidence_file_path[]" class="form-control stretched-link d-none"
+                                onchange="handleEvidenceFiles(this.files)"
+                                accept="image/jpeg,image/png,application/pdf,audio/mpeg,audio/wav" multiple>
+
+                            <!-- Upload Placeholder -->
+                            <div id="upload-placeholder" class="text-center py-5 border border-dashed rounded-3">
+                                <div class="upload-icon mb-3">
+                                    <span class="material-symbols-outlined fs-2">cloud_upload</span>
+                                </div>
+                                <p class="fw-bold mb-1">Upload Photos, Documents, or Audio Files</p>
+                                <p class="text-muted small">Drag and drop or click to browse</p>
+                                <p class="text-muted small mt-2">
+                                    JPG, JPEG, PNG, PDF, MP3, WAV • Maximum 10MB per file
+                                </p>
+                            </div>
+                        </label>
+
+                        <!-- Preview Container -->
+                        <div id="evidence-preview-container" class="mt-4 row g-3"></div>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div class="text-danger mt-2" id="evidenceError">
+                        <?= $reportcase->getError('evidence_file_path') ?? '' ?>
+                    </div>
+
+                    <p class="small text-muted mt-3">
+                        <strong>Note:</strong> You can upload multiple files. Images will show previews.
+                        Suggested image size: 600px × 450px.
+                    </p>
+                </section>
+                <!-- Footer Action -->
+                <div
+                    class="pt-5 border-top d-flex flex-column flex-md-row align-items-center justify-content-between gap-4">
+                    <div class="d-flex align-items-center gap-3" style="max-width: 350px;">
+                        <div class="bg-success-subtle p-3 rounded-circle text-success">
+                            <span class="material-symbols-outlined">verified_user</span>
+                        </div>
+                        <p class="small text-muted mb-0">Your data is encrypted and handled by trained professionals. We
+                            never share your identity without your explicit consent.</p>
+                    </div>
+                    <button class="submit-btn d-flex align-items-center gap-2" type="submit">
                         Submit Report
                         <span class="material-symbols-outlined">send</span>
-</button>
-</div>
-</form>
-</div>
-</div>
-<!-- Supportive Resources -->
-<div class="row g-4 mt-5">
-<div class="col-md-6">
-<div class="resource-card-primary d-flex gap-4">
-<span class="material-symbols-outlined text-primary fs-2">call</span>
-<div>
-<h3 class="h6 fw-bold mb-1">Immediate Danger?</h3>
-<p class="small text-dark opacity-75 mb-3">Call the National GBV Helpline 1195. Available 24/7, toll-free.</p>
-<a class="btn btn-primary rounded-pill px-4 py-1 small fw-bold" href="tel:1195">Call Now</a>
-</div>
-</div>
-</div>
-<div class="col-md-6">
-<div class="resource-card-secondary d-flex gap-4">
-<span class="material-symbols-outlined text-success fs-2">shield</span>
-<div>
-<h3 class="h6 fw-bold mb-1">Stay Safe Online</h3>
-<p class="small text-dark opacity-75 mb-3">Use the "Emergency Exit" button to quickly leave this page if needed.</p>
-<button class="btn btn-success rounded-pill px-4 py-1 small fw-bold">Emergency Exit</button>
-</div>
-</div>
-</div>
-</div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Supportive Resources -->
+    <div class="row g-4 mt-5">
+        <div class="col-md-6">
+            <div class="resource-card-primary d-flex gap-4">
+                <span class="material-symbols-outlined text-primary fs-2">call</span>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Immediate Danger?</h3>
+                    <p class="small text-dark opacity-75 mb-3">Call the National GBV Helpline 1195. Available 24/7,
+                        toll-free.</p>
+                    <a class="btn btn-primary rounded-pill px-4 py-1 small fw-bold" href="tel:1195">Call Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="resource-card-secondary d-flex gap-4">
+                <span class="material-symbols-outlined text-success fs-2">shield</span>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Stay Safe Online</h3>
+                    <p class="small text-dark opacity-75 mb-3">Use the "Emergency Exit" button to quickly leave this
+                        page if needed.</p>
+                    <button class="btn btn-success rounded-pill px-4 py-1 small fw-bold"
+                        onclick="emergencyExit()">Emergency Exit</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </main>
+<script>
+    let evidenceFiles = [];   // Store files for form submission if needed
+
+    function handleEvidenceFiles(files) {
+        const container = document.getElementById('evidence-preview-container');
+
+        for (let file of files) {
+            // Optional: limit file size (e.g., 10MB)
+            if (file.size > 10 * 1024 * 1024) {
+                alert(`File "${file.name}" is too large. Maximum 10MB allowed.`);
+                continue;
+            }
+
+            const fileId = 'file-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+
+            const div = document.createElement('div');
+            div.className = 'col-md-4 col-sm-6';
+            div.id = fileId;
+
+            let previewHTML = '';
+
+            if (file.type.startsWith('image/')) {
+                previewHTML = `
+                <div class="position-relative">
+                    <img src="#" alt="${file.name}" class="img-thumbnail w-100" 
+                         style="height: 180px; object-fit: cover;" id="img-${fileId}">
+                    <button type="button" onclick="removeEvidenceFile('${fileId}')" 
+                            class="btn btn-sm btn-danger position-absolute top-0 end-0 m-2">
+                        ×
+                    </button>
+                </div>
+                <p class="small text-truncate mt-2 mb-0">${file.name}</p>
+            `;
+            } else {
+                // For PDF, Audio, etc.
+                const icon = file.type.includes('pdf') ? 'picture_as_pdf' : 'audio_file';
+                previewHTML = `
+                <div class="position-relative border rounded-3 p-3 text-center" style="height: 180px;">
+                    <span class="material-symbols-outlined fs-1 text-muted">${icon}</span>
+                    <button type="button" onclick="removeEvidenceFile('${fileId}')" 
+                            class="btn btn-sm btn-danger position-absolute top-0 end-0 m-2">
+                        ×
+                    </button>
+                </div>
+                <p class="small text-truncate mt-2 mb-0">${file.name}</p>
+            `;
+            }
+
+            div.innerHTML = previewHTML;
+            container.appendChild(div);
+
+            // If image → show preview
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const img = document.getElementById(`img-${fileId}`);
+                    if (img) img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            // Store file (useful if you want to submit via AJAX)
+            evidenceFiles.push({ id: fileId, file: file });
+        }
+    }
+
+    function removeEvidenceFile(fileId) {
+        const element = document.getElementById(fileId);
+        if (element) element.remove();
+
+        // Remove from our array if you're using AJAX
+        evidenceFiles = evidenceFiles.filter(item => item.id !== fileId);
+    }
+</script>
 <?php
 /**
  *footer inclusion.

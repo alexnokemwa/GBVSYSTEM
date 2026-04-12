@@ -24,6 +24,9 @@ trait Database
 
         $check = $stm->execute($data);
         if ($check) {
+            if (stripos(trim($query), 'insert') === 0) {
+                return $con->lastInsertId();
+            }
             $result = $stm->fetchAll(PDO::FETCH_OBJ);
             if (is_array($result) && count($result)) {
                 return $result;

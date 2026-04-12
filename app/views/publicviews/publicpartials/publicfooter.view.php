@@ -30,11 +30,25 @@ $session = new Session();
 <?php if(!$session->isLoggedIn()): ?>
 <!-- Floating Emergency Exit -->
 <div class="emergency-exit">
-<button class="btn btn-emergency">
+<button class="btn btn-emergency" onclick="emergencyExit()">
 <span class="material-symbols-outlined">logout</span>
 <span>Emergency Exit</span>
 </button>
 </div>
+
+<script>
+function emergencyExit() {
+    // Replaces current history state so the back button won't return to the GBV site
+    window.location.replace("https://www.google.com");
+}
+
+// Optionally map the Escape key to trigger the emergency exit
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        emergencyExit();
+    }
+});
+</script>
 <?php endif; ?>
 <!-- Bootstrap 5 JS Bundle -->
 <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

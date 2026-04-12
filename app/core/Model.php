@@ -92,9 +92,9 @@ trait Model
         $keys = array_keys($data);
 
         $query = "insert into $this->table (" . implode(",", $keys) . ") values (:" . implode(",:", $keys) . ")";
-        $this->query($query, $data);
+        $result = $this->query($query, $data);
 
-        return false;
+        return $result;
     }
 
     public function update($id, $data, $id_column = 'id')
