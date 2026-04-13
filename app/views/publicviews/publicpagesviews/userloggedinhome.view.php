@@ -28,14 +28,15 @@ renderpublicNav();
   <!-- Header Section -->
   <div class="row align-items-center mb-5 gy-4">
     <div class="col-md-8">
-      <h1 class="display-5 fw-bold mb-3">Welcome back, Jane.</h1>
+      <h1 class="display-5 fw-bold mb-3">Welcome back, <?= htmlspecialchars($ses->user("name")) ?>.</h1>
       <p class="lead text-secondary">
         Your safety and privacy are our highest priorities. This dashboard provides a secure space to manage your
         reports and access resources.
       </p>
     </div>
     <div class="col-md-4 text-md-end">
-      <button class="btn btn-success btn-lg shadow-sm d-inline-flex align-items-center gap-2 user-home-btn-success">
+      <button onclick="window.location.href='<?= ROOT ?>/reportcase'"
+        class="btn btn-success btn-lg shadow-sm d-inline-flex align-items-center gap-2 user-home-btn-success">
         <span class="material-symbols-outlined">add_moderator</span>
         Make New Report
       </button>

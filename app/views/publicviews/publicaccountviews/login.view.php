@@ -6,8 +6,8 @@ renderpublicHeader();
 ?>
 <nav class="navbar navbar-custom fixed-top px-4 py-3">
     <div class="container-fluid d-flex justify-content-between align-items-center">
-        <span class="navbar-brand mb-0 h1 fw-bold text-primary tracking-tight" style="color: #004786 !important;">The
-            Sanctuary</span>
+        <span class="navbar-brand mb-0 h1 fw-bold text-primary tracking-tight" style="color: #004786 !important;">GBV
+            SYSTEM</span>
         <button class="btn btn-link text-secondary p-0">
             <span class="material-symbols-outlined text-muted">security</span>
         </button>
@@ -65,14 +65,16 @@ renderpublicHeader();
                                 Sign In
                                 <span class="material-symbols-outlined fs-5">arrow_forward</span>
                             </button>
-                            <button class="btn btn-secondary-custom" type="button">
+                            <button onclick="location.href='<?= ROOT ?>/reportcase'" class="btn btn-secondary-custom"
+                                type="button">
                                 Continue as Anonymous
                             </button>
                         </div>
                     </form>
                     <div class="mt-5 pt-4 border-top text-center">
                         <p class="small text-muted mb-4">
-                            Don't have an account? <a class="text-primary fw-bold text-decoration-none" href="#">Sign
+                            Don't have an account? <a class="text-primary fw-bold text-decoration-none"
+                                href="<?= ROOT ?>/Signup">Sign
                                 Up</a>
                         </p>
                         <div class="secure-badge">

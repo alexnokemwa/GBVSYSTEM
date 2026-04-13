@@ -39,15 +39,34 @@ renderpublicNav();
                         to follow up on your case later.
                     </p>
 
-                    <div class="d-flex justify-content-center gap-3 no-print-btns">
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
                         <button type="button"
-                            class="btn btn-outline-primary px-4 py-2 fw-bold d-flex align-items-center gap-2"
+                            class="btn btn-outline-primary px-4 py-2 fw-bold d-flex align-items-center gap-2 no-print-btns"
                             onclick="window.print()">
                             <span class="material-symbols-outlined">download</span> Download / Print
                         </button>
-                        <a href="<?= ROOT ?>" class="btn btn-primary px-4 py-2 fw-bold d-flex align-items-center gap-2">
-                            <span class="material-symbols-outlined">home</span> Return to Home
-                        </a>
+
+                        <?php
+                        $ses = new \app\models\Session();
+                        if ($ses->isLoggedIn()): ?>
+                            <a href="<?= ROOT ?>/reportcase"
+                                class="btn btn-primary px-4 py-2 fw-bold d-flex align-items-center gap-2 no-print-btns">
+                                <span class="material-symbols-outlined">add</span> Make Another Report
+                            </a>
+                            <a href="<?= ROOT ?>/userloggedinhome"
+                                class="btn btn-secondary px-4 py-2 fw-bold d-flex align-items-center gap-2 no-print-btns">
+                                <span class="material-symbols-outlined">home</span> Return to Home
+                            </a>
+                        <?php else: ?>
+                            <a href="<?= ROOT ?>/reportcase"
+                                class="btn btn-primary px-4 py-2 fw-bold d-flex align-items-center gap-2 no-print-btns">
+                                <span class="material-symbols-outlined">add</span> Make Another Report
+                            </a>
+                            <a href="<?= ROOT ?>/userloggedinhome"
+                                class="btn btn-secondary px-4 py-2 fw-bold d-flex align-items-center gap-2 no-print-btns">
+                                <span class="material-symbols-outlined">home</span> Return to Home
+                            </a>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
@@ -55,8 +74,10 @@ renderpublicNav();
     </div>
 
     <style>
-        /* Print Styles to ensure only the modal is printed */
+        /* Print Styles - Optimized for single page */
         @media print {
+
+            /* Hide everything except the modal */
             body * {
                 visibility: hidden;
             }
@@ -67,17 +88,61 @@ renderpublicNav();
             }
 
             #printableSuccessArea {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 90%;
+                max-width: 500px;
                 margin: 0;
                 padding: 20px;
                 box-shadow: none !important;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+                break-inside: avoid;
             }
 
+            /* Hide buttons when printing */
             .no-print-btns {
                 display: none !important;
+            }
+
+            /* Ensure everything fits on one page */
+            html,
+            body {
+                height: auto;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Prevent any page breaks */
+            .modal-content,
+            .modal-body,
+            .bg-light {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                page-break-after: avoid;
+                page-break-before: avoid;
+            }
+
+            /* Optimize page settings */
+            @page {
+                size: auto;
+                margin: 0.5cm;
+            }
+
+            /* Ensure text doesn't overflow */
+            .fs-4,
+            .fs-5,
+            h2 {
+                page-break-after: avoid;
+            }
+        }
+
+        /* Screen styles for better appearance */
+        @media screen {
+            .no-print-btns {
+                display: inline-flex;
             }
         }
     </style>
@@ -111,12 +176,13 @@ renderpublicNav();
             <!-- Progress -->
             <div class="mb-5">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="small fw-bold text-secondary text-uppercase tracking-wider">Step 1 of 3: Incident
+                    <span id="dynamic-step-text" class="small fw-bold text-secondary text-uppercase tracking-wider">Step
+                        1 of 3: Incident
                         Details</span>
-                    <span class="small fw-bold text-muted">35% Complete</span>
+                    <span id="dynamic-progress-text" class="small fw-bold text-muted">5% Complete</span>
                 </div>
                 <div class="progress-bar-custom">
-                    <div class="progress-fill"></div>
+                    <div id="dynamic-progress-fill" class="progress-fill" style="width: 5%"></div>
                 </div>
             </div>
             <!-- report form data -->
@@ -140,13 +206,14 @@ renderpublicNav();
                                     type of incident
 
                                 </option>
-                                <option value="Nairobi" <?= old_value('incident_type') == 'Emotional/Psychological Abuse' ? 'selected' : '' ?>>
+                                <option value="Emotional/Psychological Abuse"
+                                    <?= old_value('incident_type') == 'Emotional/Psychological Abuse' ? 'selected' : '' ?>>
                                     Emotional/Psychological Abuse
                                 </option>
-                                <option value="Mombasa" <?= old_value('incident_type') == 'Sexual Harassment' ? 'selected' : '' ?>>
+                                <option value="Sexual Harassment" <?= old_value('incident_type') == 'Sexual Harassment' ? 'selected' : '' ?>>
                                     Sexual Harassment
                                 </option>
-                                <option value="Kisumu" <?= old_value('incident_type') == 'Economic Abuse' ? 'selected' : '' ?>>
+                                <option value="Economic Abuse" <?= old_value('incident_type') == 'Economic Abuse' ? 'selected' : '' ?>>
                                     Economic Abuse
                                 </option>
                             </select>
@@ -169,9 +236,10 @@ renderpublicNav();
                     </div>
                     <div class="mb-4">
                         <label class="form-label mb-2">Description of what happened</label>
-                        <textarea value="<?= old_value('description') ?>" name="description" id="descriptioninput"
+                        <textarea name="description" id="descriptioninput"
                             class="form-control textarea-custom shadow-none"
-                            placeholder="Share as much as you can. Your story is safe with us." rows="5"></textarea>
+                            placeholder="Share as much as you can. Your story is safe with us."
+                            rows="5"><?= old_value('description') ?></textarea>
                         <div class="text-danger"> <?= $reportcase->getError('description') ?></div>
                         <div class="invalid-feedback">Please provide a description of the incident</div>
                     </div>
@@ -383,6 +451,10 @@ renderpublicNav();
             // Store file (useful if you want to submit via AJAX)
             evidenceFiles.push({ id: fileId, file: file });
         }
+
+        if (typeof window.updateProgress === 'function') {
+            window.updateProgress();
+        }
     }
 
     function removeEvidenceFile(fileId) {
@@ -391,7 +463,133 @@ renderpublicNav();
 
         // Remove from our array if you're using AJAX
         evidenceFiles = evidenceFiles.filter(item => item.id !== fileId);
+
+        // Update the native file input to actually remove the file from form submission
+        const fileInput = document.getElementById('evidence_file_path');
+        const dt = new DataTransfer();
+        evidenceFiles.forEach(item => dt.items.add(item.file));
+        fileInput.files = dt.files;
+
+        if (typeof window.updateProgress === 'function') {
+            window.updateProgress();
+        }
     }
+
+    // --- Drag and Drop functionality ---
+    document.addEventListener("DOMContentLoaded", function () {
+        const dropZone = document.getElementById('upload-placeholder');
+        const fileInput = document.getElementById('evidence_file_path');
+
+        // Prevent default drag behaviors
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        // Highlight drop zone when item is dragged over it
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.add('bg-light', 'border-primary'), false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.remove('bg-light', 'border-primary'), false);
+        });
+
+        // Handle dropped files
+        dropZone.addEventListener('drop', function (e) {
+            let dt = e.dataTransfer;
+            let files = dt.files;
+
+            if (files.length > 0) {
+                // Combine existing files with newly dragged files using DataTransfer
+                const dataTransfer = new DataTransfer();
+
+                // Add any existing stored files first
+                evidenceFiles.forEach(item => dataTransfer.items.add(item.file));
+
+                // Then add new files from drag
+                for (let i = 0; i < files.length; i++) {
+                    dataTransfer.items.add(files[i]);
+                }
+
+                // Assign combined files back to the native input
+                fileInput.files = dataTransfer.files;
+
+                // Call the existing handler to generate previews
+                handleEvidenceFiles(files);
+            }
+        }, false);
+    });
+
+    // --- Dynamic Form Progress Tracker ---
+    document.addEventListener("DOMContentLoaded", function () {
+        const formFields = [
+            document.getElementById('incidentTypeinput'),
+            document.getElementById('dateofincidentinput'),
+            document.getElementById('descriptioninput'),
+            document.getElementById('countyinput'),
+            document.getElementById('wardinput'),
+            document.getElementById('villageinput')
+        ];
+
+        const progressBarText = document.getElementById('dynamic-progress-text');
+        const progressBarFill = document.getElementById('dynamic-progress-fill');
+        const stepText = document.getElementById('dynamic-step-text');
+
+        window.updateProgress = function () {
+            let filledCount = 0;
+            let step1Count = 0; // type, date, description
+            let step2Count = 0; // county, ward, village
+            let step3Count = 0; // evidence
+
+            if (formFields[0] && formFields[0].value.trim() !== '') { filledCount++; step1Count++; }
+            if (formFields[1] && formFields[1].value.trim() !== '') { filledCount++; step1Count++; }
+            if (formFields[2] && formFields[2].value.trim() !== '') { filledCount++; step1Count++; }
+
+            if (formFields[3] && formFields[3].value.trim() !== '') { filledCount++; step2Count++; }
+            if (formFields[4] && formFields[4].value.trim() !== '') { filledCount++; step2Count++; }
+            if (formFields[5] && formFields[5].value.trim() !== '') { filledCount++; step2Count++; }
+
+            // Evidence check directly hitting the internal array
+            if (typeof evidenceFiles !== 'undefined' && evidenceFiles.length > 0) {
+                filledCount++;
+                step3Count++;
+            }
+
+            // Total is out of 7 factors including evidence
+            let percentage = Math.round((filledCount / 7) * 100);
+            if (percentage === 0) percentage = 5; // Start baseline 
+
+            if (progressBarFill) progressBarFill.style.width = percentage + '%';
+            if (progressBarText) progressBarText.textContent = percentage + '% Complete';
+
+            if (stepText) {
+                if (step1Count < 3) {
+                    stepText.textContent = "Step 1 of 3: Incident Details";
+                } else if (step2Count < 3) {
+                    stepText.textContent = "Step 2 of 3: Incident Location";
+                } else {
+                    stepText.textContent = "Step 3 of 3: Evidence";
+                }
+            }
+        };
+
+        // Listen whenever user types or selects
+        formFields.forEach(field => {
+            if (field) {
+                field.addEventListener('input', window.updateProgress);
+                field.addEventListener('change', window.updateProgress);
+            }
+        });
+
+        // Populate initially on page load incase of old_value recovery
+        window.updateProgress();
+    });
 </script>
 <?php
 /**

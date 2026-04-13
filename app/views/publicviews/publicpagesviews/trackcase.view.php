@@ -54,38 +54,51 @@ renderpublicHeader();
                                 <div class="text-uppercase fw-bold text-primary small tracking-widest mb-1"
                                     style="letter-spacing: 0.1em;">Active Investigation</div>
                                 <div class="d-flex align-items-center gap-3">
-                                    <h2 class="h4 fw-bold mb-0" id="caseNumberHeading"><?= htmlspecialchars($case->case_number) ?></h2>
-                                    <button type="button" class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 no-print-btns" onclick="window.print()">
-                                        <span class="material-symbols-outlined" style="font-size: 18px;">download</span> 
+                                    <h2 class="h4 fw-bold mb-0" id="caseNumberHeading">
+                                        <?= htmlspecialchars($case->case_number) ?></h2>
+                                    <button type="button"
+                                        class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 no-print-btns"
+                                        onclick="window.print()">
+                                        <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
                                         Print Record
                                     </button>
                                 </div>
                                 <style>
-                                /* Print Styles for Case Record */
-                                @media print {
-                                    body * {
-                                        visibility: hidden;
+                                    /* Print Styles for Case Record */
+                                    @media print {
+                                        body * {
+                                            visibility: hidden;
+                                        }
+
+                                        main,
+                                        main * {
+                                            visibility: visible;
+                                        }
+
+                                        main {
+                                            position: absolute;
+                                            left: 0;
+                                            top: 0;
+                                            width: 100%;
+                                            margin: 0;
+                                            padding: 0;
+                                        }
+
+                                        .no-print-btns,
+                                        header,
+                                        .help-card,
+                                        .search-bar-container,
+                                        footer,
+                                        nav {
+                                            display: none !important;
+                                        }
+
+                                        .card-custom {
+                                            box-shadow: none !important;
+                                            border: 1px solid #dee2e6 !important;
+                                            margin-bottom: 20px !important;
+                                        }
                                     }
-                                    main, main * {
-                                        visibility: visible;
-                                    }
-                                    main {
-                                        position: absolute;
-                                        left: 0;
-                                        top: 0;
-                                        width: 100%;
-                                        margin: 0;
-                                        padding: 0;
-                                    }
-                                    .no-print-btns, header, .help-card, .search-bar-container, footer, nav {
-                                        display: none !important;
-                                    }
-                                    .card-custom {
-                                        box-shadow: none !important;
-                                        border: 1px solid #dee2e6 !important;
-                                        margin-bottom: 20px !important;
-                                    }
-                                }
                                 </style>
                             </div>
                             <div class="badge-progress">
@@ -134,7 +147,7 @@ renderpublicHeader();
                                 <h3 class="h6 fw-bold mb-2">Need Immediate Help?</h3>
                                 <p class="small opacity-75 mb-4">Our national helpline is available 24/7 for emergency
                                     support.</p>
-                                <button class="btn btn-call">Call 1195 Now</button>
+                                <a href="tel:1195" class="btn btn-call">Call 1195 Now</a>
                             </div>
                             <span class="material-symbols-outlined bg-icon">support_agent</span>
                         </div>

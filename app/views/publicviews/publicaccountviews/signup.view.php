@@ -148,7 +148,8 @@ renderpublicHeader();
                         <input <?= old_checked('terms', 1) ?> class="form-check-input" type="checkbox" id="privacyCheck"
                             name="terms" value="1" />
                         <label class="form-check-label small text-muted ms-2" for="privacyCheck">
-                            I agree to the <a class="text-primary text-decoration-none fw-medium" href="#">Privacy
+                            I agree to the <a class="text-primary text-decoration-none fw-medium"
+                                href="<?= ROOT ?>/privacypolicy">Privacy
                                 Policy</a>. I understand my data is stored securely and handled with strict
                             confidentiality.
                         </label>

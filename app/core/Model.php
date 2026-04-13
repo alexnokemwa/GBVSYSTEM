@@ -17,6 +17,7 @@ trait Model
     public $offset = 0;
     public $order_type = "desc";
     public $order_column = "id";
+    public $order_msgcolumn = "messageid";
     public $errors = [];
 
     public function findAll()
@@ -98,6 +99,37 @@ trait Model
     }
 
     public function update($id, $data, $id_column = 'id')
+    {
+
+        /** remove unwanted data **/
+        if (!empty($this->allowedColumns)) {
+            foreach ($data as $key => $value) {
+
+                if (!in_array($key, $this->allowedColumns)) {
+                    unset($data[$key]);
+                }
+            }
+        }
+
+        $keys = array_keys($data);
+        $query = "update $this->table set ";
+
+        foreach ($keys as $key) {
+            $query .= $key . " = :" . $key . ", ";
+        }
+
+        $query = trim($query, ", ");
+
+        $query .= " where $id_column = :$id_column ";
+
+        $data[$id_column] = $id;
+
+        $this->query($query, $data);
+        return false;
+
+    }
+
+    public function updatemsg($id, $data, $id_column = 'messageid')
     {
 
         /** remove unwanted data **/
