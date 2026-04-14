@@ -43,7 +43,7 @@ renderpublicNav();
                         <button type="button"
                             class="btn btn-outline-primary px-4 py-2 fw-bold d-flex align-items-center gap-2 no-print-btns"
                             onclick="window.print()">
-                            <span class="material-symbols-outlined">download</span> Download / Print
+                            <span class="material-symbols-outlined">download</span> Print Record
                         </button>
 
                         <?php
@@ -77,37 +77,60 @@ renderpublicNav();
         /* Print Styles - Optimized for single page */
         @media print {
 
-            /* Hide everything except the modal */
-            body * {
-                visibility: hidden;
+            body>* {
+                display: none !important;
             }
 
-            #printableSuccessArea,
-            #printableSuccessArea * {
-                visibility: visible;
+            #successModal {
+                display: block !important;
+                visibility: visible !important;
+                background: transparent !important;
+            }
+
+            #successModal * {
+                visibility: visible !important;
+            }
+
+            .no-print-btns,
+            #successModal .no-print-btns {
+                display: none !important;
+                visibility: hidden !important;
             }
 
             #printableSuccessArea {
                 position: fixed;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                width: 90%;
-                max-width: 500px;
+                top: 0;
+                left: 0;
+                width: 100%;
+                max-width: 100%;
                 margin: 0;
                 padding: 20px;
                 box-shadow: none !important;
-                border: 1px solid #ddd;
+                border: none !important;
+                background: #ffffff;
                 page-break-inside: avoid;
                 break-inside: avoid;
+                overflow: visible !important;
             }
 
-            /* Hide buttons when printing */
-            .no-print-btns {
+            #successModal {
+                position: static !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .no-print-btns,
+            .modal-backdrop,
+            header,
+            footer,
+            nav,
+            .tab-container,
+            main,
+            .form-card {
                 display: none !important;
             }
 
-            /* Ensure everything fits on one page */
             html,
             body {
                 height: auto;
@@ -115,7 +138,6 @@ renderpublicNav();
                 padding: 0;
             }
 
-            /* Prevent any page breaks */
             .modal-content,
             .modal-body,
             .bg-light {
@@ -125,21 +147,31 @@ renderpublicNav();
                 page-break-before: avoid;
             }
 
-            /* Optimize page settings */
             @page {
                 size: auto;
                 margin: 0.5cm;
             }
 
-            /* Ensure text doesn't overflow */
             .fs-4,
             .fs-5,
             h2 {
                 page-break-after: avoid;
             }
+
+            /* Page number footer */
+            #printableSuccessArea::after {
+                content: "Page " counter(page);
+                position: fixed;
+                right: 0.5cm;
+                bottom: 0.5cm;
+                font-size: 0.85rem;
+                color: #444;
+                background: transparent;
+                padding: 0.25rem 0.5rem;
+                z-index: 9999;
+            }
         }
 
-        /* Screen styles for better appearance */
         @media screen {
             .no-print-btns {
                 display: inline-flex;
