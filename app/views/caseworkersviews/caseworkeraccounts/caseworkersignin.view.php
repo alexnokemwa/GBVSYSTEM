@@ -13,14 +13,14 @@ rendercaseworkerHeader();
             <form method="post">
                 <div class="mb-4 position-relative">
                     <label class="text-uppercase small fw-bold tracking-widest text-muted mb-2 d-block">
-                        Email</label>
+                        Email or Username</label>
                     <div class="position-relative">
 
-                        <input value="<?= old_value("org_email") ?>" name="org_email"
+                        <input value="<?= old_value("login") ?>" name="login"
                             class="form-control form-control-underlined" placeholder="Enter your credentials"
                             type="text" />
-                        <div class="text-danger" id="org_emailError">
-                            <?= $organizationsignin->getError('org_email') ?>
+                        <div class="text-danger" id="loginError">
+                            <?= $organizationsignin->getError('org_email') ?: $caseworkerindividualsignin->getError('email') ?>
                         </div>
                         <div class="invalid-feedback">Please enter a valid email address</div>
                     </div>

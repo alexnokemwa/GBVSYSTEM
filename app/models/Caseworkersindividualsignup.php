@@ -55,7 +55,7 @@ class Caseworkersindividualsignup
             'required',
         ],
         'staff_id' => [
-            'numeric',
+            'alpha_numeric_symbol_space',
             'unique',
             'required',
         ],
@@ -120,13 +120,24 @@ class Caseworkersindividualsignup
             if (password_verify($data['password'], $row->password)) {
                 $ses = new Session();
                 $ses->auth($row);
-                redirectcaseworker('Organizationdashboard');
+                redirectcaseworker($this->getProfessionalRoleRoute($row->professional_role ?? ''));
             } else {
                 $this->errors[$this->loginUniqueColumn] = "Wrong $this->loginUniqueColumn or password";
             }
         } else {
             $this->errors[$this->loginUniqueColumn] = "Wrong $this->loginUniqueColumn or password";
         }
+    }
+
+    private function getProfessionalRoleRoute(string $professionalRole): string
+    {
+        return match (strtolower(trim($professionalRole))) {
+            'doctor' => 'Hospital',
+            'police officer' => 'Police',
+            'community worker' => 'Counseling',
+            'legal assistance' => 'Ngos',
+            default => 'Caseworkerhome',
+        };
     }
 
 }

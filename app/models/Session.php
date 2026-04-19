@@ -14,6 +14,7 @@ class Session
     public $mainkey = 'APP';
     public $userkey = 'USER';
 
+
     /** activate session if not yet started **/
     private function startSession(): int
     {
@@ -29,7 +30,7 @@ class Session
     {
         $this->startSession();
 
-        if(is_array($keyOrArray)) {
+        if (is_array($keyOrArray)) {
             foreach ($keyOrArray as $key => $value) {
 
                 $_SESSION[$this->mainkey][$key] = $value;
@@ -49,7 +50,7 @@ class Session
 
         $this->startSession();
 
-        if(isset($_SESSION[$this->mainkey][$key])) {
+        if (isset($_SESSION[$this->mainkey][$key])) {
             return $_SESSION[$this->mainkey][$key];
         }
 
@@ -71,7 +72,7 @@ class Session
     {
         $this->startSession();
 
-        if(!empty($_SESSION[$this->userkey])) {
+        if (!empty($_SESSION[$this->userkey])) {
 
             unset($_SESSION[$this->userkey]);
         }
@@ -84,7 +85,7 @@ class Session
     {
         $this->startSession();
 
-        if(!empty($_SESSION[$this->userkey])) {
+        if (!empty($_SESSION[$this->userkey])) {
 
             return true;
         }
@@ -97,10 +98,10 @@ class Session
     {
         $this->startSession();
 
-        if(empty($key) && !empty($_SESSION[$this->userkey])) {
+        if (empty($key) && !empty($_SESSION[$this->userkey])) {
 
             return $_SESSION[$this->userkey];
-        } elseif(!empty($_SESSION[$this->userkey]->$key)) {
+        } elseif (!empty($_SESSION[$this->userkey]->$key)) {
 
             return $_SESSION[$this->userkey]->$key;
         }
@@ -113,7 +114,7 @@ class Session
     {
         $this->startSession();
 
-        if(!empty($_SESSION[$this->mainkey][$key])) {
+        if (!empty($_SESSION[$this->mainkey][$key])) {
 
             $value = $_SESSION[$this->mainkey][$key];
             unset($_SESSION[$this->mainkey][$key]);
@@ -128,7 +129,7 @@ class Session
     {
         $this->startSession();
 
-        if(isset($_SESSION[$this->mainkey])) {
+        if (isset($_SESSION[$this->mainkey])) {
             return $_SESSION[$this->mainkey];
         }
 

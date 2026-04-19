@@ -27,9 +27,10 @@
       <a class="nav-link mt-4" href="#"><span class="material-symbols-outlined me-2">settings</span> Settings</a>
     </nav>
     <div class="mt-auto">
-      <button class="btn btn-quick-exit w-100 d-flex align-items-center justify-content-center gap-2">
+      <a class="btn btn-quick-exit w-100 d-flex align-items-center justify-content-center gap-2"
+        href="<?= ROOTCASEWORKERS ?>/caseworkerlogout">
         <span class="material-symbols-outlined">logout</span> Quick Exit
-      </button>
+      </a>
     </div>
   </div>
 </div>
@@ -64,8 +65,9 @@
         class="material-symbols-outlined me-2">settings</span> Settings</a>
   </nav>
   <div class="mt-auto p-2">
-    <button class="btn btn-quick-exit w-100 d-flex align-items-center justify-content-center gap-2">
+    <a href="<?= ROOTCASEWORKERS ?>/caseworkerlogout"
+      class="btn btn-quick-exit w-100 d-flex align-items-center justify-content-center gap-2">
       <span class="material-symbols-outlined">logout</span> Quick Exit
-    </button>
+    </a>
   </div>
 </aside>

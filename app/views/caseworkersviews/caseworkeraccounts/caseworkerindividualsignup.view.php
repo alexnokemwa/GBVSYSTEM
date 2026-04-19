@@ -74,15 +74,18 @@ rendercaseworkerTopNavnotsignedin();
                                         </option>
                                     <?php endforeach; ?>
                                 <?php else: ?>
-                                <option value="The Sanctuary" <?= old_value('organization') == 'The Sanctuary' ? 'selected' : '' ?>>
-                                    The Sanctuary
-                                </option>
-                                <option value="Safe Haven" <?= old_value('organization') == 'Safe Haven' ? 'selected' : '' ?>>
-                                    Safe Haven
-                                </option>
-                                <option value="Hope Center" <?= old_value('organization') == 'Hope Center' ? 'selected' : '' ?>>
-                                    Hope Center
-                                </option>
+                                    <option value="The Sanctuary" <?= old_value('organization') == 'The Sanctuary' ? 'selected' : '' ?>>
+                                        The Sanctuary
+                                    </option>
+                                    <option value="Safe Haven" <?= old_value('organization') == 'Safe Haven' ? 'selected' : '' ?>>
+                                        Safe Haven
+                                    </option>
+                                    <option value="Hope Center" <?= old_value('organization') == 'Hope Center' ? 'selected' : '' ?>>
+                                        Hope Center
+                                    </option>
+                                    <option value="Hope" <?= old_value('organization') == 'Hope' ? 'selected' : '' ?>>
+                                        Hope
+                                    </option>
                                 <?php endif; ?>
                             </select>
                         </div>
@@ -158,7 +161,12 @@ rendercaseworkerTopNavnotsignedin();
                 <!-- 3. Agreement -->
                 <div class="agreement-box mb-5">
                     <div class="d-flex gap-3">
-                        <input class="form-check-input flex-shrink-0" id="terms" type="checkbox" />
+                        <input <?= old_checked('terms', 1) ?> value="1" class="form-check-input flex-shrink-0" id="terms"
+                            type="checkbox" />
+                        <div class="text-danger" id="termsError">
+                                <?= $individualsignup->getError('terms') ?>
+                            </div>
+                            <div class="invalid-feedback">You must agree to the terms and conditions</div>
                         <label class="form-check-label small" for="terms"
                             style="color: var(--on-surface-variant); line-height: 1.6;">
                             I hereby certify that the information provided is accurate and I agree to abide by The

@@ -6,7 +6,7 @@ namespace app\controllers;
 defined('ROOTPATH') or exit('Access Denied!');
 
 use app\core\Controller;
-use app\core\Model;
+
 use app\models\Request;
 use app\models\Caseworkersindividualsignup;
 use app\models\Caseworkersorganizationsignup;
@@ -19,21 +19,21 @@ class Caseworkerindividualsignup extends Controller
     public function index()
     {
 
-
         $data['individualsignup'] = new Caseworkersindividualsignup();
         $req = new Request();
         if ($req->posted()) {
-            $orgName = $_POST['organization'] ?? '';
+            $postData = $req->POST();
+            $orgName = $postData['organization'] ?? '';
             $org = new Caseworkersorganizationsignup();
             $orgRow = $org->first(['org_name' => $orgName]);
 
             if ($orgRow) {
-                $_POST['orgid'] = $orgRow->orgid;
+                $postData['orgid'] = $orgRow->orgid;
             } else {
-                $_POST['orgid'] = null;
+                $postData['orgid'] = null;
             }
-
-            $data['individualsignup']->individualcaseworkersignup($_POST);
+            show($postData);
+            $data['individualsignup']->individualcaseworkersignup($postData);
         }
         $this->view('caseworkersviews/caseworkeraccounts/Caseworkerindividualsignup', $data);
     }
