@@ -70,13 +70,14 @@ rendercaseworkerNav();
                         <div>
                             <span class="small fw-semibold text-primary text-uppercase tracking-wide">Compliance
                                 Overview</span>
-                            <h3 class="display-6 fw-bold mt-2 mb-1">94.2%</h3>
+                            <h3 class="display-6 fw-bold mt-2 mb-1"><?= $stats['compliance'] ?? 0 ?>%</h3>
                             <p class="small text-muted">Documentation Accuracy Rate</p>
                         </div>
                         <div class="mt-3">
                             <div class="bg-light rounded-pill overflow-hidden" style="height: 8px;">
                                 <div class="bg-success h-100 rounded-pill"
-                                    style="width: 94%; box-shadow: 0 0 8px rgba(25, 135, 84, 0.3);"></div>
+                                    style="width: <?= $stats['compliance'] ?? 0 ?>%; box-shadow: 0 0 8px rgba(25, 135, 84, 0.3);">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -89,9 +90,9 @@ rendercaseworkerNav();
                             <span class="material-symbols-outlined text-primary">assignment_turned_in</span>
                         </div>
                         <p class="small text-muted fw-medium mb-1">Exams This Month</p>
-                        <h3 class="h2 fw-bold mb-1">1,284</h3>
+                        <h3 class="h2 fw-bold mb-1"><?= number_format($stats['exams_this_month'] ?? 0) ?></h3>
                         <p class="small text-success d-flex align-items-center gap-1 mb-0">
-                            <span class="material-symbols-outlined fs-6">trending_up</span> +12% vs last month
+                            <span class="material-symbols-outlined fs-6">trending_up</span> Local Activity
                         </p>
                     </div>
                 </div>
@@ -103,8 +104,8 @@ rendercaseworkerNav();
                             <span class="material-symbols-outlined text-warning">pending_actions</span>
                         </div>
                         <p class="small text-muted fw-medium mb-1">Pending Reports</p>
-                        <h3 class="h2 fw-bold mb-1">42</h3>
-                        <p class="small text-muted mb-0">Requires review in &lt; 24h</p>
+                        <h3 class="h2 fw-bold mb-1"><?= $stats['pending'] ?? 0 ?></h3>
+                        <p class="small text-muted mb-0">Requires review from your area</p>
                     </div>
                 </div>
             </div>
@@ -138,101 +139,52 @@ rendercaseworkerNav();
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td class="ps-4 py-3 fw-semibold text-primary">#GBV-2023-4412</td>
-                                <td class="px-3 py-3 text-muted">PA-882190</td>
-                                <td class="px-3 py-3">Oct 24, 2023</td>
-                                <td class="px-3 py-3">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="bg-secondary bg-opacity-25 rounded-circle"
-                                            style="width: 28px; height: 28px;"></div>
-                                        <span class="small">Dr. M. Wanjiku</span>
-                                    </div>
-                                </td>
-                                <td class="px-3 py-3">
-                                    <span
-                                        class="badge bg-success-subtle text-success rounded-pill px-3 py-1 fw-semibold">Verified</span>
-                                </td>
-                                <td class="pe-4 py-3 text-end">
-                                    <button class="btn btn-sm btn-link text-secondary p-1 border-0"><span
-                                            class="material-symbols-outlined fs-6">visibility</span></button>
-                                    <button class="btn btn-sm btn-link text-secondary p-1 border-0"><span
-                                            class="material-symbols-outlined fs-6">print</span></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="ps-4 py-3 fw-semibold text-primary">#GBV-2023-4413</td>
-                                <td class="px-3 py-3 text-muted">PA-912004</td>
-                                <td class="px-3 py-3">Oct 24, 2023</td>
-                                <td class="px-3 py-3">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="bg-secondary bg-opacity-25 rounded-circle"
-                                            style="width: 28px; height: 28px;"></div>
-                                        <span class="small">Dr. J. Kamau</span>
-                                    </div>
-                                </td>
-                                <td class="px-3 py-3">
-                                    <span
-                                        class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-semibold">Pending
-                                        Review</span>
-                                </td>
-                                <td class="pe-4 py-3 text-end">
-                                    <button class="btn btn-sm btn-link text-secondary p-1 border-0"><span
-                                            class="material-symbols-outlined fs-6">visibility</span></button>
-                                    <button class="btn btn-sm btn-link text-secondary p-1 border-0"><span
-                                            class="material-symbols-outlined fs-6">edit</span></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="ps-4 py-3 fw-semibold text-primary">#GBV-2023-4415</td>
-                                <td class="px-3 py-3 text-muted">PA-773211</td>
-                                <td class="px-3 py-3">Oct 23, 2023</td>
-                                <td class="px-3 py-3">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="bg-secondary bg-opacity-25 rounded-circle"
-                                            style="width: 28px; height: 28px;"></div>
-                                        <span class="small">Dr. S. Omondi</span>
-                                    </div>
-                                </td>
-                                <td class="px-3 py-3">
-                                    <span
-                                        class="badge bg-success-subtle text-success rounded-pill px-3 py-1 fw-semibold">Verified</span>
-                                </td>
-                                <td class="pe-4 py-3 text-end">
-                                    <button class="btn btn-sm btn-link text-secondary p-1 border-0"><span
-                                            class="material-symbols-outlined fs-6">visibility</span></button>
-                                    <button class="btn btn-sm btn-link text-secondary p-1 border-0"><span
-                                            class="material-symbols-outlined fs-6">print</span></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="ps-4 py-3 fw-semibold text-primary">#GBV-2023-4418</td>
-                                <td class="px-3 py-3 text-muted">PA-102293</td>
-                                <td class="px-3 py-3">Oct 23, 2023</td>
-                                <td class="px-3 py-3">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="bg-secondary bg-opacity-25 rounded-circle"
-                                            style="width: 28px; height: 28px;"></div>
-                                        <span class="small">Dr. M. Wanjiku</span>
-                                    </div>
-                                </td>
-                                <td class="px-3 py-3">
-                                    <span
-                                        class="badge bg-danger-subtle text-danger rounded-pill px-3 py-1 fw-semibold">Incomplete</span>
-                                </td>
-                                <td class="pe-4 py-3 text-end">
-                                    <button class="btn btn-sm btn-link text-secondary p-1 border-0"><span
-                                            class="material-symbols-outlined fs-6">visibility</span></button>
-                                    <button class="btn btn-sm btn-link text-secondary p-1 border-0"><span
-                                            class="material-symbols-outlined fs-6">warning</span></button>
-                                </td>
-                            </tr>
+                            <?php if (!empty($cases)): ?>
+                                <?php foreach ($cases as $case): ?>
+                                    <tr>
+                                        <td class="ps-4 py-3 fw-semibold text-primary"><?= esc($case->case_number) ?></td>
+                                        <td class="px-3 py-3 text-muted">USER-<?= esc($case->userid ?? 'ANON') ?></td>
+                                        <td class="px-3 py-3 small"><?= date("M d, Y", strtotime($case->incident_date)) ?></td>
+                                        <td class="px-3 py-3">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="bg-secondary bg-opacity-25 rounded-circle"
+                                                    style="width: 28px; height: 28px;"></div>
+                                                <span class="small">Pending Assign</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-3 py-3">
+                                            <?php
+                                            $statusClass = 'bg-primary-subtle text-primary';
+                                            if ($case->status == 'Resolved' || $case->status == 'Verified') {
+                                                $statusClass = 'bg-success-subtle text-success';
+                                            } elseif ($case->status == 'Incomplete' || $case->status == 'Rejected') {
+                                                $statusClass = 'bg-danger-subtle text-danger';
+                                            }
+                                            ?>
+                                            <span
+                                                class="badge <?= $statusClass ?> rounded-pill px-3 py-1 fw-semibold"><?= esc($case->status) ?></span>
+                                        </td>
+                                        <td class="pe-4 py-3 text-end">
+                                            <button class="btn btn-sm btn-link text-secondary p-1 border-0"><span
+                                                    class="material-symbols-outlined fs-6">visibility</span></button>
+                                            <button class="btn btn-sm btn-link text-secondary p-1 border-0"><span
+                                                    class="material-symbols-outlined fs-6">print</span></button>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <tr>
+                                    <td colspan="6" class="text-center py-5 text-muted small">No forensic logs found in your
+                                        locality.</td>
+                                </tr>
+                            <?php endif; ?>
                         </tbody>
                     </table>
                 </div>
                 <div
                     class="card-footer bg-white border-0 pt-3 pb-4 px-4 d-flex flex-wrap justify-content-between align-items-center">
-                    <span class="small text-muted mb-2 mb-sm-0">Showing 1-4 of 1,284 records</span>
+                    <span class="small text-muted mb-2 mb-sm-0">Showing <?= count($cases ?? []) ?> records in your
+                        locality</span>
                     <div class="d-flex gap-1">
                         <button
                             class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center"

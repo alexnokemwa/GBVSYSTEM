@@ -126,7 +126,7 @@ class Caseworkersorganizationsignup
                 $ses->auth($row);
                 redirectcaseworker('Organizationdashboard');
             } else {
-                $this->errors[$this->loginUniqueColumn] = "Wrong $this->loginUniqueColumn or password";
+                $this->errors['password'] = "Wrong password";
             }
         } else {
             $this->errors[$this->loginUniqueColumn] = "Wrong $this->loginUniqueColumn or password";

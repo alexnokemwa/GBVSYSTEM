@@ -115,54 +115,33 @@ rendercaseworkerNav();
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td class="ps-4 fw-bold">#GBV-2024-0812</td>
-                  <td class="text-muted d-none d-md-table-cell">Oct 24, 2023</td>
-                  <td>
-                    <div class="d-flex flex-wrap gap-1">
-                      <span class="badge badge-custom bg-primary bg-opacity-10 text-primary">SHELTER</span>
-                      <span class="badge badge-custom bg-success bg-opacity-10 text-success">LEGAL</span>
-                    </div>
-                  </td>
-                  <td class="d-none d-sm-table-cell">
-                    <span class="small fw-bold text-warning">
-                      <span class="status-dot bg-warning"></span> Urgent
-                    </span>
-                  </td>
-                  <td class="text-end pe-4">
-                    <button class="btn btn-link btn-sm text-primary text-decoration-none fw-bold p-0">Review</button>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="ps-4 fw-bold">#GBV-2024-0809</td>
-                  <td class="text-muted d-none d-md-table-cell">Oct 23, 2023</td>
-                  <td>
-                    <span class="badge badge-custom bg-info bg-opacity-10 text-info">MEDICAL</span>
-                  </td>
-                  <td class="d-none d-sm-table-cell">
-                    <span class="small fw-bold text-success">
-                      <span class="status-dot bg-success"></span> Queued
-                    </span>
-                  </td>
-                  <td class="text-end pe-4">
-                    <button class="btn btn-link btn-sm text-primary text-decoration-none fw-bold p-0">Review</button>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="ps-4 fw-bold">#GBV-2024-0795</td>
-                  <td class="text-muted d-none d-md-table-cell">Oct 22, 2023</td>
-                  <td>
-                    <span class="badge badge-custom bg-primary bg-opacity-10 text-primary">SHELTER</span>
-                  </td>
-                  <td class="d-none d-sm-table-cell">
-                    <span class="small fw-bold text-muted">
-                      <span class="status-dot bg-secondary"></span> Pending
-                    </span>
-                  </td>
-                  <td class="text-end pe-4">
-                    <button class="btn btn-link btn-sm text-primary text-decoration-none fw-bold p-0">Review</button>
-                  </td>
-                </tr>
+                <?php if (!empty($data['new_cases'])): ?>
+                  <?php foreach ($data['new_cases'] as $case): ?>
+                    <tr>
+                      <td class="ps-4 fw-bold"><?= esc($case->case_number) ?></td>
+                      <td class="text-muted d-none d-md-table-cell"><?= date("M d, Y", strtotime($case->date_created)) ?>
+                      </td>
+                      <td>
+                        <div class="d-flex flex-wrap gap-1">
+                          <span
+                            class="badge badge-custom bg-primary bg-opacity-10 text-primary"><?= esc(strtoupper($case->incident_type)) ?></span>
+                        </div>
+                      </td>
+                      <td class="d-none d-sm-table-cell">
+                        <span class="small fw-bold text-warning">
+                          <span class="status-dot bg-warning"></span> Pending
+                        </span>
+                      </td>
+                      <td class="text-end pe-4">
+                        <button class="btn btn-link btn-sm text-primary text-decoration-none fw-bold p-0">Review</button>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                <?php else: ?>
+                  <tr>
+                    <td colspan="5" class="text-center py-4 text-muted">No new referrals in your area.</td>
+                  </tr>
+                <?php endif; ?>
               </tbody>
             </table>
           </div>
@@ -178,63 +157,53 @@ rendercaseworkerNav();
               class="material-symbols-outlined fs-6">filter_list</span></button>
         </div>
         <div class="row g-3">
-          <div class="col-12">
-            <div class="card sanctuary-card p-3">
-              <div class="d-flex justify-content-between align-items-start mb-2">
-                <span class="text-uppercase text-muted fw-bold" style="font-size: 10px; letter-spacing: 1px;">Active
-                  Monitoring</span>
-                <span class="badge bg-success bg-opacity-10 text-success badge-custom">SAFE</span>
-              </div>
-              <h6 class="fw-bold mb-1">Case #2948-K - Nairobi Central</h6>
-              <p class="small text-muted text-truncate mb-3">In legal transition. Currently at safe house alpha.</p>
-              <div class="d-flex justify-content-between align-items-center">
-                <div class="avatar-stack">
-                  <img alt="Staff"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2uPfQ-8HQsq9BQ4z7Vi4Oehgs-U_mak1hM66C9WA9C7tae9WoJ9Kxw5ONbDW2ApUhp37HcaqFUWllNBL-3oBP5UZHwNPrrHTHMIyKNeYzX9vWJ2bT09U-y03e8tQdGgfrZcSB2-WLhtdmpslFHrpW0fV1jZi6trAzlF_10JIy71-Qf1m7vRW-Bknkt1TH0tA_jJmtWFr0RDiKL-wpPhe5vdVV37Zrt2ft_M0mOVb4Vhzv21sSV26CuGtStcr0YW_shlgfoRhzWDBI" />
-                  <img alt="Staff"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrp2iApJJNVirQFUXGWTu03m49ve5YtAFvdoH2go9T-pNbKf4qZhXl-o8FuVDhGqA54h2NjPC2pXH-AMSP-1lKrXLVgzAtzXvxi5_VNw3kFeKTZjdGIqxYTlc_iU6l7bCbrU1WHFSMCBG9weoMLE2caOBHPESrPCj4ZR4yX_rNP1hBwp8duY-3VCVcg9GldtvLwtc3efjRf6msxHPIKJAjdk-qOFS41XGEUNLHAb1X4ymaorD7xy8qjO8JnYXn0j_vBz8085bmf3i0" />
-                  <span class="badge bg-light text-dark rounded-circle border p-1"
-                    style="font-size: 8px; vertical-align: middle;">+2</span>
+          <?php if (!empty($data['active_files'])): ?>
+            <?php foreach ($data['active_files'] as $file): ?>
+              <div class="col-12">
+                <div class="card sanctuary-card p-3 shadow-sm">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-uppercase text-muted fw-bold" style="font-size: 10px; letter-spacing: 1px;">Supported
+                      Case</span>
+                    <span
+                      class="badge bg-success bg-opacity-10 text-success badge-custom"><?= esc(strtoupper($file->latest_update->status ?? 'SAFE')) ?></span>
+                  </div>
+                  <h6 class="fw-bold mb-1">Case <?= esc($file->case_number) ?></h6>
+                  <p class="small text-muted text-truncate mb-3">
+                    <?= esc($file->latest_update->update_description ?? 'Case support in progress.') ?></p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div class="avatar-stack">
+                      <div class="rounded-circle bg-light d-flex align-items-center justify-content-center border"
+                        style="width: 24px; height: 24px;">
+                        <span class="material-symbols-outlined text-primary" style="font-size: 14px;">person</span>
+                      </div>
+                    </div>
+                    <button class="btn btn-link btn-sm text-primary text-decoration-none fw-bold p-0">Update Log</button>
+                  </div>
                 </div>
-                <button class="btn btn-link btn-sm text-primary text-decoration-none fw-bold p-0">Update
-                  Log</button>
               </div>
+            <?php endforeach; ?>
+          <?php else: ?>
+            <div class="col-12">
+              <div class="card sanctuary-card p-4 text-center text-muted small bg-light border-0 shadow-none"> No cases
+                currently receiving active NGO support.</div>
             </div>
-          </div>
-          <div class="col-12">
-            <div class="card sanctuary-card p-3">
-              <div class="d-flex justify-content-between align-items-start mb-2">
-                <span class="text-uppercase text-muted fw-bold"
-                  style="font-size: 10px; letter-spacing: 1px;">Transitioning</span>
-                <span class="badge bg-primary bg-opacity-10 text-primary badge-custom">RE-INTEGRATING</span>
-              </div>
-              <h6 class="fw-bold mb-1">Case #1104-M - Kiambu</h6>
-              <p class="small text-muted text-truncate mb-3">Job placement successful. Monitoring environment.</p>
-              <div class="d-flex justify-content-between align-items-center">
-                <div class="avatar-stack">
-                  <img alt="Staff"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVyxzpNNLlA6lRA4mKlZp89j6KO0Yi-C7oyNze9tn6xxEPxd9iSPf4ujwzo7BWcJ3HAlBFKj2uRoGGwRpEdLhs3fb_sV9DkLCkGKn3kO1swFBLKKWEIgKCh3t_urTyWX3Si9U5WEWpPYnHWilf_ATApTqaBgAIoRHOpHH1LYE7qBjNk-6MpGDamV82ZVgmWsYMRdv567KztoOj_MVKo-jQpH8qK7SuDfG30SE5o5KHPw-NUnmJw-AiqNYRy6wbnZMKNzOA0QbzvgMY" />
-                </div>
-                <button class="btn btn-link btn-sm text-primary text-decoration-none fw-bold p-0">Update
-                  Log</button>
-              </div>
+          <?php endif; ?>
+        </div>
+        <!-- Trust Badge -->
+        <div class="col-12 mt-2">
+          <div class="card sanctuary-card border-0 bg-white p-4 shadow-none">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="material-symbols-outlined text-primary fs-4"
+                style="font-variation-settings: 'FILL' 1;">verified_user</span>
+              <h6 class="fw-bold mb-0">NGO Integrity Protocol</h6>
             </div>
-          </div>
-          <!-- Trust Badge -->
-          <div class="col-12 mt-2">
-            <div class="card sanctuary-card border-0 bg-white p-4 shadow-none">
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <span class="material-symbols-outlined text-primary fs-4"
-                  style="font-variation-settings: 'FILL' 1;">verified_user</span>
-                <h6 class="fw-bold mb-0">NGO Integrity Protocol</h6>
-              </div>
-              <p class="small text-muted lh-base mb-0">Your session is protected by 256-bit encryption. Always use
-                the "Quick Exit" button when leaving your workstation.</p>
-            </div>
+            <p class="small text-muted lh-base mb-0">Your session is protected by 256-bit encryption. Always use
+              the "Quick Exit" button when leaving your workstation.</p>
           </div>
         </div>
       </div>
     </div>
+  </div>
   </div>
 </main>
 

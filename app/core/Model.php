@@ -22,8 +22,12 @@ trait Model
 
     public function findAll()
     {
+        $order_column = $this->order_column;
+        if ($order_column == 'id' && isset($this->primaryKey)) {
+            $order_column = $this->primaryKey;
+        }
 
-        $query = "select * from $this->table order by $this->order_column $this->order_type limit $this->limit offset $this->offset";
+        $query = "select * from $this->table order by $order_column $this->order_type limit $this->limit offset $this->offset";
 
         return $this->query($query);
     }
@@ -44,7 +48,12 @@ trait Model
 
         $query = trim($query, " && ");
 
-        $query .= " order by $this->order_column $this->order_type limit $this->limit offset $this->offset";
+        $order_column = $this->order_column;
+        if ($order_column == 'id' && isset($this->primaryKey)) {
+            $order_column = $this->primaryKey;
+        }
+
+        $query .= " order by $order_column $this->order_type limit $this->limit offset $this->offset";
         $data = array_merge($data, $data_not);
 
         return $this->query($query, $data);

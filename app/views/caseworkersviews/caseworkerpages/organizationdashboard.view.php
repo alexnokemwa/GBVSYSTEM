@@ -293,12 +293,19 @@
                 <span class="material-symbols-outlined">campaign</span> Reports
             </a>
         </nav>
+        <div class="mt-auto p-2">
+            <a href="<?= ROOTCASEWORKERS ?>/caseworkerlogout"
+                class="btn-danger btn btn-quick-exit w-100 d-flex align-items-center justify-content-center gap-2">
+                <span class="material-symbols-outlined">logout</span> Quick Exit
+            </a>
+        </div>
         <div class="mt-4 p-3 bg-white rounded-xl">
             <button
                 class="btn btn-primary w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2 rounded-xl">
                 <span class="material-symbols-outlined fs-6">add</span> New Report
             </button>
         </div>
+
     </aside>
     <div aria-labelledby="mobileSidebarLabel" class="offcanvas offcanvas-start d-lg-none" id="mobileSidebar"
         style="width: 280px; background-color: #f0f4f8;" tabindex="-1">
@@ -369,12 +376,12 @@
                 <div class="vr mx-2 bg-secondary opacity-25" style="height: 30px;"></div>
                 <div class="d-flex align-items-center gap-2">
                     <div class="text-end d-none d-sm-block">
-                        <div class="fw-bold lh-1 small">Admin Profile</div>
-                        <small class="text-muted" style="font-size: 10px;">Super Admin</small>
+                        <div class="fw-bold lh-1 small"><?= esc($data['org_name'] ?? 'Admin Profile') ?></div>
+                        <small class="text-muted" style="font-size: 10px;">Organization Admin</small>
                     </div>
-                    <img class="rounded-xl border shadow-sm"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfu2A3HapAADNgugyFDGEo8i9uhIy9SL0O1ZrXkeENCG4iV54ECZvuphhhw6h5y5l0qGTKOCWMyl_OP3pZDot4dFNiYijLf8KU3d-fgmX0gFJWq2ieKk00T3pb9RbLxzCvtvUDNl4zw26YlcfFdcT-m5R6tWTZzt7Jbd3DgnpTNkKRSHq_RPavw8QOWcKPB0b7Hh6aGl1Pb_zefK2iJ61RQyE3nNVeeD58iuMWM6VAematHtlkLl3U3DkjGASRDOkmL37glUSX7Zm5"
-                        style="width: 38px; height: 38px; object-fit: cover;" />
+                    <div class="avatar-circle bg-primary text-white">
+                        <?= strtoupper(substr($data['org_name'] ?? 'A', 0, 1)) ?>
+                    </div>
                 </div>
             </div>
         </header>
@@ -393,10 +400,10 @@
                             <div class="stat-icon" style="background-color: #d4e3ff; color: #004583;">
                                 <span class="material-symbols-outlined">badge</span>
                             </div>
-                            <span class="badge badge-sanctuary bg-success-subtle text-success">+2 New</span>
+                            <span class="badge badge-sanctuary bg-success-subtle text-success">Verified</span>
                         </div>
                         <div class="text-muted small fw-medium">Active Caseworkers</div>
-                        <h3 class="fw-bold mt-1 mb-0">24</h3>
+                        <h3 class="fw-bold mt-1 mb-0"><?= $data['caseworker_count'] ?? 0 ?></h3>
                     </div>
                 </div>
                 <div class="col-12 col-sm-6 col-xl-3">
@@ -408,7 +415,9 @@
                             <span class="badge badge-sanctuary bg-primary-subtle text-primary">Stable</span>
                         </div>
                         <div class="text-muted small fw-medium">Average Caseload</div>
-                        <h3 class="fw-bold mt-1 mb-0">8.4</h3>
+                        <h3 class="fw-bold mt-1 mb-0">
+                            <?= ($data['caseworker_count'] > 0) ? round($data['active_cases'] / $data['caseworker_count'], 1) : 0 ?>
+                        </h3>
                     </div>
                 </div>
                 <div class="col-12 col-sm-6 col-xl-3">
@@ -417,10 +426,10 @@
                             <div class="stat-icon" style="background-color: #ffdad5; color: #900009;">
                                 <span class="material-symbols-outlined">folder_shared</span>
                             </div>
-                            <span class="badge badge-sanctuary bg-danger-subtle text-danger">+12% MoM</span>
+                            <span class="badge badge-sanctuary bg-danger-subtle text-danger">Area Data</span>
                         </div>
-                        <div class="text-muted small fw-medium">Active Cases</div>
-                        <h3 class="fw-bold mt-1 mb-0">202</h3>
+                        <div class="text-muted small fw-medium">Total Active Cases</div>
+                        <h3 class="fw-bold mt-1 mb-0"><?= $data['active_cases'] ?? 0 ?></h3>
                     </div>
                 </div>
                 <div class="col-12 col-sm-6 col-xl-3">
@@ -429,10 +438,10 @@
                             <div class="stat-icon bg-light text-muted">
                                 <span class="material-symbols-outlined">pending_actions</span>
                             </div>
-                            <span class="badge badge-sanctuary bg-light text-muted border">Urgent</span>
+                            <span class="badge badge-sanctuary bg-light text-muted border">Referrals</span>
                         </div>
-                        <div class="text-muted small fw-medium">Pending Referrals</div>
-                        <h3 class="fw-bold mt-1 mb-0">12</h3>
+                        <div class="text-muted small fw-medium">Community Needs</div>
+                        <h3 class="fw-bold mt-1 mb-0"><?= count($data['recent_activity'] ?? []) ?></h3>
                     </div>
                 </div>
             </div>
@@ -462,45 +471,31 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td class="ps-4 py-3">
-                                            <div class="d-flex align-items-center gap-3">
-                                                <div class="avatar-circle"
-                                                    style="background-color: #d4e3ff; color: #004583;">ER</div>
-                                                <span class="fw-medium">Elena Rodriguez</span>
-                                            </div>
-                                        </td>
-                                        <td class="text-muted small">Lead Counselor</td>
-                                        <td class="fw-bold">12</td>
-                                        <td><span class="badge badge-sanctuary bg-danger-subtle text-danger">Busy</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="ps-4 py-3">
-                                            <div class="d-flex align-items-center gap-3">
-                                                <div class="avatar-circle"
-                                                    style="background-color: #99f894; color: #002204;">MK</div>
-                                                <span class="fw-medium">Marcus Kim</span>
-                                            </div>
-                                        </td>
-                                        <td class="text-muted small">Housing Specialist</td>
-                                        <td class="fw-bold">6</td>
-                                        <td><span
-                                                class="badge badge-sanctuary bg-success-subtle text-success">Ready</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="ps-4 py-3">
-                                            <div class="d-flex align-items-center gap-3">
-                                                <div class="avatar-circle"
-                                                    style="background-color: #ffdad5; color: #410002;">ST</div>
-                                                <span class="fw-medium">Sarah Thompson</span>
-                                            </div>
-                                        </td>
-                                        <td class="text-muted small">Legal Liaison</td>
-                                        <td class="fw-bold">0</td>
-                                        <td><span class="badge badge-sanctuary bg-light text-muted">On Leave</span></td>
-                                    </tr>
+                                    <?php if (!empty($data['caseworkers'])): ?>
+                                        <?php foreach ($data['caseworkers'] as $cw): ?>
+                                            <tr>
+                                                <td class="ps-4 py-3">
+                                                    <div class="d-flex align-items-center gap-3">
+                                                        <div class="avatar-circle"
+                                                            style="background-color: #d4e3ff; color: #004583;">
+                                                            <?= strtoupper(substr($cw->full_name, 0, 2)) ?>
+                                                        </div>
+                                                        <span class="fw-medium"><?= esc($cw->full_name) ?></span>
+                                                    </div>
+                                                </td>
+                                                <td class="text-muted small"><?= esc($cw->professional_role) ?></td>
+                                                <td class="fw-bold">Active</td>
+                                                <td><span
+                                                        class="badge badge-sanctuary bg-success-subtle text-success">Verified</span>
+                                                </td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    <?php else: ?>
+                                        <tr>
+                                            <td colspan="4" class="text-center py-4 text-muted">No caseworkers registered
+                                                yet.</td>
+                                        </tr>
+                                    <?php endif; ?>
                                 </tbody>
                             </table>
                         </div>
@@ -508,45 +503,28 @@
                     <!-- Metrics -->
                     <div class="card border-0 p-4">
                         <h5 class="fw-bold mb-4">Case Metrics by Category</h5>
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between mb-2">
-                                <span class="text-muted small fw-medium">Domestic Incidents</span>
-                                <span class="fw-bold small">42%</span>
+                        <?php
+                        $total = $data['active_cases'] ?: 1;
+                        $types = [
+                            'Physical Incidents' => ['val' => $data['metrics']['physical'], 'color' => 'var(--sanctuary-primary)'],
+                            'Emotional Support' => ['val' => $data['metrics']['emotional'], 'color' => '#005dac'],
+                            'Financial Abuse' => ['val' => $data['metrics']['financial'], 'color' => '#006e1c'],
+                            'Sexual Assault' => ['val' => $data['metrics']['sexual'], 'color' => '#ba1a1a']
+                        ];
+                        foreach ($types as $label => $info):
+                            $percent = round(($info['val'] / $total) * 100);
+                            ?>
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted small fw-medium"><?= $label ?></span>
+                                    <span class="fw-bold small"><?= $percent ?>%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar"
+                                        style="width: <?= $percent ?>%; background-color: <?= $info['color'] ?>;"></div>
+                                </div>
                             </div>
-                            <div class="progress">
-                                <div class="progress-bar" role="progressbar" style="width: 42%;"></div>
-                            </div>
-                        </div>
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between mb-2">
-                                <span class="text-muted small fw-medium">Harassment</span>
-                                <span class="fw-bold small">28%</span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar" role="progressbar"
-                                    style="width: 28%; background-color: #005dac;"></div>
-                            </div>
-                        </div>
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between mb-2">
-                                <span class="text-muted small fw-medium">Financial Abuse</span>
-                                <span class="fw-bold small">15%</span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar" role="progressbar"
-                                    style="width: 15%; background-color: #006e1c;"></div>
-                            </div>
-                        </div>
-                        <div class="mb-2">
-                            <div class="d-flex justify-content-between mb-2">
-                                <span class="text-muted small fw-medium">Emergency Housing</span>
-                                <span class="fw-bold small">15%</span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar" role="progressbar"
-                                    style="width: 15%; background-color: #a6c8ff;"></div>
-                            </div>
-                        </div>
+                        <?php endforeach; ?>
                     </div>
                 </div>
                 <!-- Right Column -->
@@ -571,35 +549,23 @@
                     <div class="card border-0 p-4">
                         <h5 class="fw-bold mb-4">Recent Activity</h5>
                         <div class="timeline">
-                            <div class="timeline-item">
-                                <div class="timeline-icon text-success">
-                                    <span class="material-symbols-outlined fs-7" style="font-size: 14px;">check</span>
-                                </div>
-                                <div class="fw-bold small">Case #4820 Resolved</div>
-                                <div class="text-muted" style="font-size: 11px;">Elena Rodriguez • 12 mins ago</div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-icon text-primary">
-                                    <span class="material-symbols-outlined fs-7" style="font-size: 14px;">add</span>
-                                </div>
-                                <div class="fw-bold small">New Referral: Financial Abuse</div>
-                                <div class="text-muted" style="font-size: 11px;">Automated System • 1 hour ago</div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-icon text-danger">
-                                    <span class="material-symbols-outlined fs-7"
-                                        style="font-size: 14px;">priority_high</span>
-                                </div>
-                                <div class="fw-bold small">Capacity Alert: Emergency Housing</div>
-                                <div class="text-muted" style="font-size: 11px;">System Monitor • 3 hours ago</div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-icon text-muted">
-                                    <span class="material-symbols-outlined fs-7" style="font-size: 14px;">person</span>
-                                </div>
-                                <div class="fw-bold small">New Staff Onboarded</div>
-                                <div class="text-muted" style="font-size: 11px;">HR Dept • 5 hours ago</div>
-                            </div>
+                            <?php if (!empty($data['recent_activity'])): ?>
+                                <?php foreach ($data['recent_activity'] as $activity): ?>
+                                    <div class="timeline-item">
+                                        <div class="timeline-icon text-primary">
+                                            <span class="material-symbols-outlined fs-7" style="font-size: 14px;">history</span>
+                                        </div>
+                                        <div class="fw-bold small">Case <?= esc($activity->case_number) ?>:
+                                            <?= esc($activity->status) ?></div>
+                                        <div class="text-muted small pe-2">
+                                            <?= esc(substr($activity->update_description, 0, 60)) ?>...</div>
+                                        <div class="text-muted" style="font-size: 11px;">
+                                            <?= date('M d, H:i', strtotime($activity->created_at)) ?></div>
+                                    </div>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <p class="text-muted small">No recent activity detected.</p>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>

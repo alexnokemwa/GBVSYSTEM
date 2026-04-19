@@ -89,48 +89,30 @@ rendercaseworkerNav();
                 </tr>
               </thead>
               <tbody>
-                <tr class="border-top border-light">
-                  <td class="py-4"><span class="font-monospace text-muted small fw-bold">#CS-9821</span></td>
-                  <td class="py-4 small">Oct 24, 2023</td>
-                  <td class="py-4 small">Domestic Support</td>
-                  <td class="py-4">
-                    <span class="badge rounded-pill bg-danger-subtle text-danger px-3 py-2 fw-bold text-uppercase"
-                      style="font-size: 10px;">Urgent</span>
-                  </td>
-                  <td class="py-4 text-end">
-                    <button class="btn btn-light btn-sm text-primary">
-                      <span class="material-symbols-outlined fs-6">open_in_new</span>
-                    </button>
-                  </td>
-                </tr>
-                <tr class="border-top border-light">
-                  <td class="py-4"><span class="font-monospace text-muted small fw-bold">#CS-9815</span></td>
-                  <td class="py-4 small">Oct 23, 2023</td>
-                  <td class="py-4 small">Legal Advocacy</td>
-                  <td class="py-4">
-                    <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2 fw-bold text-uppercase"
-                      style="font-size: 10px;">Stable</span>
-                  </td>
-                  <td class="py-4 text-end">
-                    <button class="btn btn-light btn-sm text-primary">
-                      <span class="material-symbols-outlined fs-6">open_in_new</span>
-                    </button>
-                  </td>
-                </tr>
-                <tr class="border-top border-light">
-                  <td class="py-4"><span class="font-monospace text-muted small fw-bold">#CS-9799</span></td>
-                  <td class="py-4 small">Oct 23, 2023</td>
-                  <td class="py-4 small">Trauma Counseling</td>
-                  <td class="py-4">
-                    <span class="badge rounded-pill bg-primary-subtle text-primary px-3 py-2 fw-bold text-uppercase"
-                      style="font-size: 10px;">Normal</span>
-                  </td>
-                  <td class="py-4 text-end">
-                    <button class="btn btn-light btn-sm text-primary">
-                      <span class="material-symbols-outlined fs-6">open_in_new</span>
-                    </button>
-                  </td>
-                </tr>
+                <?php if (!empty($data['new_cases'])): ?>
+                  <?php foreach ($data['new_cases'] as $case): ?>
+                    <tr class="border-top border-light">
+                      <td class="py-4"><span
+                          class="font-monospace text-muted small fw-bold"><?= esc($case->case_number) ?></span></td>
+                      <td class="py-4 small"><?= date("M d, Y", strtotime($case->date_created)) ?></td>
+                      <td class="py-4 small"><?= esc($case->incident_type) ?></td>
+                      <td class="py-4">
+                        <span class="badge rounded-pill bg-danger-subtle text-danger px-3 py-2 fw-bold text-uppercase"
+                          style="font-size: 10px;">Pending</span>
+                      </td>
+                      <td class="py-4 text-end">
+                        <button class="btn btn-light btn-sm text-primary">
+                          <span class="material-symbols-outlined fs-6">open_in_new</span>
+                        </button>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                <?php else: ?>
+                  <tr>
+                    <td colspan="5" class="text-center py-4 text-muted">No new victims needing counseling in your area.
+                    </td>
+                  </tr>
+                <?php endif; ?>
               </tbody>
             </table>
           </div>
@@ -144,25 +126,23 @@ rendercaseworkerNav();
             <div class="card p-4 h-100">
               <h4 class="fw-bold mb-4 fs-5">My Current Sessions</h4>
               <div class="list-group list-group-flush border-0">
-                <div class="list-group-item border-0 px-0 d-flex align-items-center mb-3 bg-transparent">
-                  <img alt="Alice" class="patient-avatar me-3"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBclV7uHTy0tZ0cq-ONqH04bWtpoqOLalFdEJu7Dx-8TdkbyfPkQlz9mT5MRvS8VDzjfvcF3OM3n_rV-oXYvhMK_R1_pgZNnptApgM669EsO89gioVu_GEaNMwgiKOgirvsA1TF0dwSgEtPfGzjVcNes6trjUQ8zpBGvqgFxNyWiS-xIZYlnay0apWC4gGSlpLko0izhzOx5DkQxhQ4wQx6GxCR200m8UithtHdIK73IFFllTcE_GEh7TQAXY2DBzJjz5ubAlusm2DA" />
-                  <div class="flex-grow-1">
-                    <h6 class="fw-bold mb-0">Alice M.</h6>
-                    <small class="text-muted">Step 3: Stabilization</small>
-                  </div>
-                  <div class="bg-success rounded-circle" style="width: 10px; height: 10px;"></div>
-                </div>
-                <div class="list-group-item border-0 px-0 d-flex align-items-center mb-3 bg-transparent">
-                  <img alt="Robert" class="patient-avatar me-3"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA69uEzIhUi_hH7bCoChWt87zUv3A6wY_7sdXYxxyVbS_1i9LOCDaSkBhuUljGSJRkSgMUUN4cY6T7kqiYysrChCo-jUcC5NYvKtZbYur4cXMtF2HSg285YS91rpTNF8Ibw5rbYQEdaPyXSuHrppiqVcU3CIodNMjNQH4jPs7i7-sesU53vtrxTmCV6rSp-u0k-V22S8p2p0QZgdfh8Nb7Q1ugV-dHBBF7TYppE3yAMcMQGvBgHcvf033F5ys5PvpV1MOpIlExzYiKF" />
-                  <div class="flex-grow-1">
-                    <h6 class="fw-bold mb-0">Robert K.</h6>
-                    <small class="text-muted">Step 1: Intake Complete</small>
-                  </div>
-                  <div class="bg-primary-subtle rounded-circle"
-                    style="width: 10px; height: 10px; border: 1px solid var(--bs-primary);"></div>
-                </div>
+                <?php if (!empty($data['active_files'])): ?>
+                  <?php foreach ($data['active_files'] as $file): ?>
+                    <div class="list-group-item border-0 px-0 d-flex align-items-center mb-3 bg-transparent">
+                      <div class="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center me-3"
+                        style="width: 40px; height: 40px;">
+                        <span class="material-symbols-outlined text-primary">person</span>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-0">Case <?= esc($file->case_number) ?></h6>
+                        <small class="text-muted"><?= esc($file->latest_update->status ?? 'Counseling') ?></small>
+                      </div>
+                      <div class="bg-success rounded-circle" style="width: 10px; height: 10px;"></div>
+                    </div>
+                  <?php endforeach; ?>
+                <?php else: ?>
+                  <div class="text-muted small py-3">No active counseling sessions.</div>
+                <?php endif; ?>
               </div>
               <button class="btn btn-outline-primary rounded-pill w-100 py-2 mt-auto fw-bold small">Manage All
                 Sessions</button>

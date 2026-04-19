@@ -35,7 +35,7 @@ rendercaseworkerHeader();
                             class="btn btn-link position-absolute end-0 bottom-0 p-0 mb-2 text-muted text-decoration-none"
                             type="button">
                             <div class="text-danger" id="passwordError">
-                                <?= $organizationsignin->getError('password') ?>
+                                <?= $organizationsignin->getError('password') ?: $caseworkerindividualsignin->getError('password') ?>
                             </div>
                             <div class="invalid-feedback">Please enter a valid password</div>
                         </button>

@@ -126,7 +126,8 @@ rendercaseworkerNav();
             <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
                 <div>
                     <h2 class="h3 fw-bold text-dark">Available Partners</h2>
-                    <p class="text-muted mb-0">Showing 24 verified organizations</p>
+                    <p class="text-muted mb-0">Showing <?= count($organizations ?? []) ?> verified organizations in your
+                        county</p>
                 </div>
                 <div class="d-flex gap-2 mt-2 mt-sm-0">
                     <button
@@ -144,160 +145,56 @@ rendercaseworkerNav();
 
             <!-- Partner Grid -->
             <div class="row g-4">
-                <!-- Partner Card 1 - Medical -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="card border-0 shadow-sm h-100 p-3 p-lg-4 partner-card" style="border-radius: 1rem;">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="bg-primary bg-opacity-10 p-2 rounded-3">
-                                <span class="material-symbols-outlined text-primary">medical_services</span>
+                <?php if (!empty($organizations)): ?>
+                    <?php foreach ($organizations as $org): ?>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card border-0 shadow-sm h-100 p-3 p-lg-4 partner-card" style="border-radius: 1rem;">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="bg-primary bg-opacity-10 p-2 rounded-3">
+                                        <?php
+                                        $icon = 'medical_services';
+                                        $badgeColor = 'bg-success-subtle text-success';
+                                        if (stripos($org->org_type, 'police') !== false) {
+                                            $icon = 'local_police';
+                                            $badgeColor = 'bg-secondary-subtle text-secondary';
+                                        } elseif (stripos($org->org_type, 'legal') !== false || stripos($org->org_type, 'ngo') !== false) {
+                                            $icon = 'gavel';
+                                            $badgeColor = 'bg-info-subtle text-info';
+                                        } elseif (stripos($org->org_type, 'counseling') !== false) {
+                                            $icon = 'psychology';
+                                            $badgeColor = 'bg-warning-subtle text-warning';
+                                        }
+                                        ?>
+                                        <span class="material-symbols-outlined text-primary"><?= $icon ?></span>
+                                    </div>
+                                    <span
+                                        class="badge <?= $badgeColor ?> rounded-pill fw-semibold px-3 py-1 small"><?= esc($org->org_type) ?></span>
+                                </div>
+                                <h5 class="fw-bold mb-1"><?= esc($org->org_name) ?></h5>
+                                <p class="small text-muted mb-3 d-flex align-items-center gap-1">
+                                    <span class="material-symbols-outlined fs-6">location_on</span> <?= esc($org->village) ?>,
+                                    <?= esc($org->ward) ?>
+                                </p>
+                                <div class="d-flex flex-column gap-2 mb-4">
+                                    <div class="d-flex align-items-center gap-2 small text-secondary">
+                                        <span class="material-symbols-outlined fs-6">call</span>
+                                        <?= esc($org->org_phone_number) ?>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 small text-secondary">
+                                        <span class="material-symbols-outlined fs-6">alternate_email</span>
+                                        <?= esc($org->org_email) ?>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary w-100 rounded-pill fw-semibold py-2 mt-auto">Refer
+                                    Survivor</button>
                             </div>
-                            <span
-                                class="badge bg-success-subtle text-success rounded-pill fw-semibold px-3 py-1 small">Medical</span>
                         </div>
-                        <h5 class="fw-bold mb-1">Nairobi Sanctuary Health</h5>
-                        <p class="small text-muted mb-3 d-flex align-items-center gap-1">
-                            <span class="material-symbols-outlined fs-6">location_on</span> Westlands, Nairobi
-                        </p>
-                        <div class="d-flex flex-column gap-2 mb-4">
-                            <div class="d-flex align-items-center gap-2 small text-secondary">
-                                <span class="material-symbols-outlined fs-6">call</span> +254 700 000 000
-                            </div>
-                            <div class="d-flex align-items-center gap-2 small text-secondary">
-                                <span class="material-symbols-outlined fs-6">schedule</span> 24/7 Response
-                            </div>
-                        </div>
-                        <button class="btn btn-primary w-100 rounded-pill fw-semibold py-2 mt-auto">Refer
-                            Survivor</button>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <div class="col-12 text-center py-5">
+                        <p class="text-muted">No verified partners found in your county yet.</p>
                     </div>
-                </div>
-
-                <!-- Partner Card 2 - Legal Aid -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="card border-0 shadow-sm h-100 p-3 p-lg-4 partner-card" style="border-radius: 1rem;">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="bg-primary bg-opacity-10 p-2 rounded-3">
-                                <span class="material-symbols-outlined text-primary">gavel</span>
-                            </div>
-                            <span class="badge bg-info-subtle text-info rounded-pill fw-semibold px-3 py-1 small">Legal
-                                Aid</span>
-                        </div>
-                        <h5 class="fw-bold mb-1">FIDA Kenya</h5>
-                        <p class="small text-muted mb-3 d-flex align-items-center gap-1">
-                            <span class="material-symbols-outlined fs-6">location_on</span> Kilimani, Nairobi
-                        </p>
-                        <div class="d-flex flex-column gap-2 mb-4">
-                            <div class="d-flex align-items-center gap-2 small text-secondary">
-                                <span class="material-symbols-outlined fs-6">call</span> +254 722 000 000
-                            </div>
-                            <div class="d-flex align-items-center gap-2 small text-secondary">
-                                <span class="material-symbols-outlined fs-6">alternate_email</span> legal@fidakenya.org
-                            </div>
-                        </div>
-                        <button class="btn btn-primary w-100 rounded-pill fw-semibold py-2 mt-auto">Refer
-                            Survivor</button>
-                    </div>
-                </div>
-
-                <!-- Partner Card 3 - Counseling -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="card border-0 shadow-sm h-100 p-3 p-lg-4 partner-card" style="border-radius: 1rem;">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="bg-primary bg-opacity-10 p-2 rounded-3">
-                                <span class="material-symbols-outlined text-primary">psychology</span>
-                            </div>
-                            <span
-                                class="badge bg-warning-subtle text-warning rounded-pill fw-semibold px-3 py-1 small">Counseling</span>
-                        </div>
-                        <h5 class="fw-bold mb-1">Hope Healing Center</h5>
-                        <p class="small text-muted mb-3 d-flex align-items-center gap-1">
-                            <span class="material-symbols-outlined fs-6">location_on</span> Ngong Road, Nairobi
-                        </p>
-                        <div class="d-flex flex-column gap-2 mb-4">
-                            <div class="d-flex align-items-center gap-2 small text-secondary">
-                                <span class="material-symbols-outlined fs-6">call</span> +254 711 000 000
-                            </div>
-                            <div class="d-flex align-items-center gap-2 small text-secondary">
-                                <span class="material-symbols-outlined fs-6">verified</span> Trauma-Informed Certified
-                            </div>
-                        </div>
-                        <button class="btn btn-primary w-100 rounded-pill fw-semibold py-2 mt-auto">Refer
-                            Survivor</button>
-                    </div>
-                </div>
-
-                <!-- Partner Card 4 - Law Enforcement -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="card border-0 shadow-sm h-100 p-3 p-lg-4 partner-card" style="border-radius: 1rem;">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="bg-primary bg-opacity-10 p-2 rounded-3">
-                                <span class="material-symbols-outlined text-primary">local_police</span>
-                            </div>
-                            <span
-                                class="badge bg-secondary-subtle text-secondary rounded-pill fw-semibold px-3 py-1 small">Law
-                                Enforcement</span>
-                        </div>
-                        <h5 class="fw-bold mb-1">Gender Desk Unit</h5>
-                        <p class="small text-muted mb-3 d-flex align-items-center gap-1">
-                            <span class="material-symbols-outlined fs-6">location_on</span> Central Police, Nairobi
-                        </p>
-                        <div class="d-flex flex-column gap-2 mb-4">
-                            <div class="d-flex align-items-center gap-2 small text-secondary">
-                                <span class="material-symbols-outlined fs-6">call</span> 999 / 112 / 911
-                            </div>
-                            <div class="d-flex align-items-center gap-2 small text-secondary">
-                                <span class="material-symbols-outlined fs-6">verified</span> Direct Referral Link
-                            </div>
-                        </div>
-                        <button class="btn btn-primary w-100 rounded-pill fw-semibold py-2 mt-auto">Refer
-                            Survivor</button>
-                    </div>
-                </div>
-
-                <!-- Partner Card 5 - Shelter -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="card border-0 shadow-sm h-100 p-3 p-lg-4 partner-card" style="border-radius: 1rem;">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="bg-primary bg-opacity-10 p-2 rounded-3">
-                                <span class="material-symbols-outlined text-primary">night_shelter</span>
-                            </div>
-                            <span
-                                class="badge bg-success-subtle text-success rounded-pill fw-semibold px-3 py-1 small">Shelter</span>
-                        </div>
-                        <h5 class="fw-bold mb-1">Safe Harbor Kenya</h5>
-                        <p class="small text-muted mb-3 d-flex align-items-center gap-1">
-                            <span class="material-symbols-outlined fs-6">location_on</span> Confidential Location
-                        </p>
-                        <div class="d-flex flex-column gap-2 mb-4">
-                            <div class="d-flex align-items-center gap-2 small text-secondary">
-                                <span class="material-symbols-outlined fs-6">call</span> +254 788 000 000
-                            </div>
-                            <div class="d-flex align-items-center gap-2 small text-secondary">
-                                <span class="material-symbols-outlined fs-6">diversity_1</span> Women & Children Only
-                            </div>
-                        </div>
-                        <button class="btn btn-primary w-100 rounded-pill fw-semibold py-2 mt-auto">Refer
-                            Survivor</button>
-                    </div>
-                </div>
-
-                <!-- Trust Call-to-Action Card -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="card border-0 shadow-sm h-100 p-4 text-center text-white position-relative overflow-hidden trust-cta-bg"
-                        style="border-radius: 1rem;">
-                        <div class="position-absolute top-0 start-0 w-100 h-100 bg-white opacity-10"
-                            style="background: radial-gradient(circle at center, white, transparent); transform: scale(1.5);">
-                        </div>
-                        <div class="position-relative z-1">
-                            <span class="material-symbols-outlined fs-1 mb-3"
-                                style="font-variation-settings: 'FILL' 1;">add_moderator</span>
-                            <h5 class="fw-bold mb-2">Partner with Us</h5>
-                            <p class="small text-white-50 mb-4">Join our network of verified responders and help us
-                                build a safer digital sanctuary for all.</p>
-                            <button class="btn btn-light text-primary fw-semibold rounded-pill px-4 py-2">Apply to
-                                Network</button>
-                        </div>
-                    </div>
-                </div>
+                <?php endif; ?>
             </div>
 
             <!-- Secondary CTA / Trust Section -->

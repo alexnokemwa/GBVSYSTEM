@@ -1,3 +1,27 @@
+<?php
+
+use app\models\Session;
+
+$ses = new Session();
+$professional_role = $ses->user('professional_role');
+$org_type = $ses->user('org_type');
+
+$dashboard_link = ROOTCASEWORKERS . '/caseworkerhome'; // Default
+
+if (!empty($professional_role)) {
+  $dashboard_link = ROOTCASEWORKERS . '/' . match (strtolower(trim($professional_role))) {
+    'doctor' => 'Hospital',
+    'police officer' => 'Police',
+    'community worker' => 'Counseling',
+    'legal assistance' => 'Ngos',
+    default => 'Caseworkerhome',
+  };
+} elseif (!empty($org_type)) {
+  $dashboard_link = ROOTCASEWORKERS . '/Organizationdashboard';
+}
+
+?>
+
 <div aria-labelledby="mobileSidebarLabel" class="offcanvas offcanvas-start offcanvas-sidebar" id="mobileSidebar"
   tabindex="-1">
   <div class="offcanvas-header p-4 pb-0">
@@ -15,7 +39,8 @@
   </div>
   <div class="offcanvas-body p-4 d-flex flex-column">
     <nav class="nav flex-column gap-1 mb-4">
-      <a class="nav-link active" href="#"><span class="material-symbols-outlined me-2">dashboard</span>
+      <a class="nav-link active" href="<?= $dashboard_link ?>"><span
+          class="material-symbols-outlined me-2">dashboard</span>
         Dashboard</a>
       <a class="nav-link" href="#"><span class="material-symbols-outlined me-2">description</span> Case
         Records</a>
@@ -50,6 +75,8 @@
   </div>
   <nav class="nav flex-column gap-1">
 
+    <a class="nav-link" href="<?= $dashboard_link ?>"><span class="material-symbols-outlined me-2">description</span>
+      Dashboard</a>
     <a class="nav-link" href="<?= ROOTCASEWORKERS ?>/caserecords"><span
         class="material-symbols-outlined me-2">description</span> Case Records</a>
     <a class="nav-link" href="<?= ROOTCASEWORKERS ?>/medicallogs"><span

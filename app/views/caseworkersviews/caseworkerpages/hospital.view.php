@@ -86,7 +86,8 @@ rendercaseworkerNav();
             <div
               class="card-header bg-white border-bottom py-3 px-3 px-lg-4 d-flex align-items-center justify-content-between">
               <h3 class="h5 fw-bold mb-0">New Referrals</h3>
-              <span class="badge bg-danger rounded-pill status-badge">3 PENDING</span>
+              <span class="badge bg-danger rounded-pill status-badge"><?= count($data['new_cases'] ?? []) ?>
+                PENDING</span>
             </div>
             <div class="table-responsive">
               <table class="table table-hover align-middle mb-0">
@@ -99,30 +100,23 @@ rendercaseworkerNav();
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td class="px-3 px-lg-4 fw-semibold text-primary">#PL-88291</td>
-                    <td class="small text-muted d-none d-sm-table-cell">Oct 24, 09:15 AM</td>
-                    <td><span class="badge bg-success-subtle text-success rounded-pill fw-bold"
-                        style="font-size: 0.65rem;">Domestic</span></td>
-                    <td class="px-3 px-lg-4 text-end"><button
-                        class="btn btn-link text-decoration-none fw-bold p-0 small">Accept</button></td>
-                  </tr>
-                  <tr>
-                    <td class="px-3 px-lg-4 fw-semibold text-primary">#PL-88294</td>
-                    <td class="small text-muted d-none d-sm-table-cell">Oct 24, 11:30 AM</td>
-                    <td><span class="badge bg-info-subtle text-info rounded-pill fw-bold"
-                        style="font-size: 0.65rem;">Assault</span></td>
-                    <td class="px-3 px-lg-4 text-end"><button
-                        class="btn btn-link text-decoration-none fw-bold p-0 small">Accept</button></td>
-                  </tr>
-                  <tr>
-                    <td class="px-3 px-lg-4 fw-semibold text-primary">#PL-88301</td>
-                    <td class="small text-muted d-none d-sm-table-cell">Oct 24, 02:45 PM</td>
-                    <td><span class="badge bg-danger-subtle text-danger rounded-pill fw-bold"
-                        style="font-size: 0.65rem;">Sexual Violence</span></td>
-                    <td class="px-3 px-lg-4 text-end"><button
-                        class="btn btn-link text-decoration-none fw-bold p-0 small">Accept</button></td>
-                  </tr>
+                  <?php if (!empty($data['new_cases'])): ?>
+                    <?php foreach ($data['new_cases'] as $case): ?>
+                      <tr>
+                        <td class="px-3 px-lg-4 fw-semibold text-primary"><?= esc($case->case_number) ?></td>
+                        <td class="small text-muted d-none d-sm-table-cell">
+                          <?= date("M d, H:i", strtotime($case->date_created)) ?></td>
+                        <td><span class="badge bg-success-subtle text-success rounded-pill fw-bold"
+                            style="font-size: 0.65rem;"><?= esc($case->incident_type) ?></span></td>
+                        <td class="px-3 px-lg-4 text-end"><button
+                            class="btn btn-link text-decoration-none fw-bold p-0 small">Accept</button></td>
+                      </tr>
+                    <?php endforeach; ?>
+                  <?php else: ?>
+                    <tr>
+                      <td colspan="4" class="text-center py-4 text-muted">No new referrals in your area.</td>
+                    </tr>
+                  <?php endif; ?>
                 </tbody>
               </table>
             </div>
@@ -138,47 +132,31 @@ rendercaseworkerNav();
               <span class="material-symbols-outlined text-success">clinical_notes</span>
               My Current Patients
             </h3>
-            <div class="patient-card stable bg-light p-3 rounded shadow-sm">
-              <div class="d-flex justify-content-between align-items-start mb-2">
-                <h5 class="small fw-bold mb-0">Mariam Wanjiku</h5>
-                <span class="badge bg-success status-badge">Stable</span>
-              </div>
-              <p class="mb-3 text-muted" style="font-size: 0.75rem;">Post-traumatic care, Observation unit.</p>
-              <div class="progress mb-1">
-                <div class="progress-bar bg-success" role="progressbar" style="width: 75%"></div>
-              </div>
-              <div class="d-flex justify-content-between text-muted" style="font-size: 0.65rem;">
-                <span>Recovery Phase</span>
-                <span>75%</span>
-              </div>
-            </div>
-            <div class="patient-card treatment bg-light p-3 rounded shadow-sm mt-3">
-              <div class="d-flex justify-content-between align-items-start mb-2">
-                <h5 class="small fw-bold mb-0">Sarah Oloo</h5>
-                <span class="badge bg-primary status-badge">Treatment</span>
-              </div>
-              <p class="mb-3 text-muted" style="font-size: 0.75rem;">Diagnostic tests pending results.</p>
-              <div class="progress mb-1">
-                <div class="progress-bar bg-primary" role="progressbar" style="width: 30%"></div>
-              </div>
-              <div class="d-flex justify-content-between text-muted" style="font-size: 0.65rem;">
-                <span>Intake Phase</span>
-                <span>30%</span>
-              </div>
-            </div>
-            <div class="patient-card discharge bg-light p-3 rounded shadow-sm mt-3">
-              <div class="d-flex justify-content-between align-items-start mb-2">
-                <h5 class="small fw-bold mb-0">Grace Adhiambo</h5>
-                <span class="badge bg-secondary status-badge">Discharge</span>
-              </div>
-              <p class="mb-3 text-muted" style="font-size: 0.75rem;">Waiting for social worker clearance.</p>
-              <div class="progress mb-1">
-                <div class="progress-bar bg-secondary" role="progressbar" style="width: 95%"></div>
-              </div>
-              <div class="d-flex justify-content-between text-muted" style="font-size: 0.65rem;">
-                <span>Final Review</span>
-                <span>95%</span>
-              </div>
+            <div class="patient-list d-flex flex-column gap-3">
+              <?php if (!empty($data['active_files'])): ?>
+                <?php foreach ($data['active_files'] as $file): ?>
+                  <div
+                    class="patient-card status-<?= strtolower(str_replace(' ', '-', $file->latest_update->status ?? 'Stable')) ?> bg-light p-3 rounded shadow-sm">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <h5 class="small fw-bold mb-0">Case <?= esc($file->case_number) ?></h5>
+                      <span
+                        class="badge bg-primary status-badge"><?= esc($file->latest_update->status ?? 'Active') ?></span>
+                    </div>
+                    <p class="mb-3 text-muted" style="font-size: 0.75rem;">
+                      <?= esc(substr($file->latest_update->update_description ?? 'Ongoing medical care.', 0, 80)) ?>...</p>
+                    <div class="progress mb-1">
+                      <div class="progress-bar bg-primary" role="progressbar" style="width: 50%"></div>
+                    </div>
+                    <div class="d-flex justify-content-between text-muted" style="font-size: 0.65rem;">
+                      <span>Last Update:
+                        <?= $file->latest_update ? date("M d", strtotime($file->latest_update->created_at)) : 'N/A' ?></span>
+                    </div>
+                  </div>
+                <?php endforeach; ?>
+              <?php else: ?>
+                <div class="card p-3 border-0 text-center text-muted small bg-light rounded"> No patients currently under
+                  active care.</div>
+              <?php endif; ?>
             </div>
             <button class="btn btn-link w-100 mt-4 text-decoration-none fw-bold small">View All Active Cases</button>
           </div>

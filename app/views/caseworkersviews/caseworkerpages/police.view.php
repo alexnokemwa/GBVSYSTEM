@@ -94,7 +94,7 @@ rendercaseworkerNav();
         class="card-header bg-white border-bottom py-3 px-3 px-md-4 d-flex align-items-center justify-content-between">
         <h5 class="mb-0 fw-bold">New Incoming Cases</h5>
         <div class="d-flex align-items-center gap-2 gap-md-3">
-          <span class="badge badge-pending rounded-pill py-2 px-3">4 PENDING</span>
+          <span class="badge badge-pending rounded-pill py-2 px-3"><?= count($data['new_cases'] ?? []) ?> PENDING</span>
           <span class="material-symbols-outlined text-muted cursor-pointer">filter_list</span>
         </div>
       </div>
@@ -110,36 +110,25 @@ rendercaseworkerNav();
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td class="px-3 px-md-4 font-monospace fw-bold small text-primary">#KE-2023-8912</td>
-              <td class="small text-muted d-none d-md-table-cell">Oct 24, 09:15</td>
-              <td><span class="fw-semibold small">Physical Assault</span></td>
-              <td class="small d-none d-lg-table-cell">Nairobi</td>
-              <td class="px-3 px-md-4 text-end">
-                <button class="btn btn-success-soft btn-sm mb-1 mb-md-0">Accept</button>
-                <button class="btn btn-light-soft btn-sm">View</button>
-              </td>
-            </tr>
-            <tr>
-              <td class="px-3 px-md-4 font-monospace fw-bold small text-primary">#KE-2023-8915</td>
-              <td class="small text-muted d-none d-md-table-cell">Oct 24, 11:30</td>
-              <td><span class="fw-semibold small">Domestic Conflict</span></td>
-              <td class="small d-none d-lg-table-cell">Mombasa</td>
-              <td class="px-3 px-md-4 text-end">
-                <button class="btn btn-success-soft btn-sm mb-1 mb-md-0">Accept</button>
-                <button class="btn btn-light-soft btn-sm">View</button>
-              </td>
-            </tr>
-            <tr>
-              <td class="px-3 px-md-4 font-monospace fw-bold small text-primary">#KE-2023-8918</td>
-              <td class="small text-muted d-none d-md-table-cell">Oct 24, 14:02</td>
-              <td><span class="fw-semibold small">Harassment</span></td>
-              <td class="small d-none d-lg-table-cell">Kisumu</td>
-              <td class="px-3 px-md-4 text-end">
-                <button class="btn btn-success-soft btn-sm mb-1 mb-md-0">Accept</button>
-                <button class="btn btn-light-soft btn-sm">View</button>
-              </td>
-            </tr>
+            <?php if (!empty($data['new_cases'])): ?>
+              <?php foreach ($data['new_cases'] as $case): ?>
+                <tr>
+                  <td class="px-3 px-md-4 font-monospace fw-bold small text-primary"><?= esc($case->case_number) ?></td>
+                  <td class="small text-muted d-none d-md-table-cell">
+                    <?= date("M d, H:i", strtotime($case->date_created)) ?></td>
+                  <td><span class="fw-semibold small"><?= esc($case->incident_type) ?></span></td>
+                  <td class="small d-none d-lg-table-cell"><?= esc($case->county) ?></td>
+                  <td class="px-3 px-md-4 text-end">
+                    <button class="btn btn-success-soft btn-sm mb-1 mb-md-0">Accept</button>
+                    <button class="btn btn-light-soft btn-sm">View</button>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            <?php else: ?>
+              <tr>
+                <td colspan="5" class="text-center py-4 text-muted">No new cases in your area.</td>
+              </tr>
+            <?php endif; ?>
           </tbody>
         </table>
       </div>
@@ -152,47 +141,35 @@ rendercaseworkerNav();
           <a class="text-decoration-none small fw-bold text-police-blue" href="#">View All</a>
         </div>
         <div class="d-flex flex-column gap-3">
-          <!-- Case Card -->
-          <div class="card p-3 p-md-4 border-0">
-            <div class="d-flex gap-3 gap-md-4 align-items-start">
-              <div class="icon-box" style="background: rgba(76, 175, 80, 0.1); flex-shrink: 0;">
-                <span class="material-symbols-outlined text-success">work</span>
-              </div>
-              <div class="flex-grow-1 overflow-hidden">
-                <div class="d-flex flex-wrap justify-content-between align-items-center mb-1 gap-2">
-                  <h6 class="mb-0 fw-bold text-truncate">Case #KE-2023-7721</h6>
-                  <span class="status-pill status-in-progress">In Progress</span>
+          <?php if (!empty($data['active_files'])): ?>
+            <?php foreach ($data['active_files'] as $file): ?>
+              <div class="card p-3 p-md-4 border-0 shadow-sm">
+                <div class="d-flex gap-3 gap-md-4 align-items-start">
+                  <div class="icon-box" style="background: rgba(76, 175, 80, 0.1); flex-shrink: 0;">
+                    <span class="material-symbols-outlined text-success">work</span>
+                  </div>
+                  <div class="flex-grow-1 overflow-hidden">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-1 gap-2">
+                      <h6 class="mb-0 fw-bold text-truncate">Case <?= esc($file->case_number) ?></h6>
+                      <span class="status-pill status-in-progress">Active</span>
+                    </div>
+                    <p class="small text-muted mb-3 text-truncate-2">
+                      <?= esc($file->latest_update ? $file->latest_update->update_description : 'No updates recorded') ?>
+                    </p>
+                    <div class="d-flex gap-4 small text-muted">
+                      <span class="d-flex align-items-center gap-1"><span
+                          class="material-symbols-outlined fs-6">schedule</span>
+                        <?= $file->latest_update ? date("M d, H:i", strtotime($file->latest_update->created_at)) : 'N/A' ?></span>
+                    </div>
+                  </div>
                 </div>
-                <p class="small text-muted mb-3 text-truncate-2">Update: Witness statements recorded. DNA results
-                  pending from referral hospital.</p>
-                <div class="d-flex gap-4 small text-muted">
-                  <span class="d-flex align-items-center gap-1"><span
-                      class="material-symbols-outlined fs-6">schedule</span> 2h ago</span>
-                  <span class="d-flex align-items-center gap-1"><span
-                      class="material-symbols-outlined fs-6">chat_bubble</span> 3 Updates</span>
-                </div>
               </div>
+            <?php endforeach; ?>
+          <?php else: ?>
+            <div class="card p-4 border-0 text-center text-muted small shadow-sm">
+              You are not currently assigned to any active files.
             </div>
-          </div>
-          <!-- Case Card -->
-          <div class="card p-3 p-md-4 border-0">
-            <div class="d-flex gap-3 gap-md-4 align-items-start">
-              <div class="icon-box" style="background: rgba(0, 93, 172, 0.1); flex-shrink: 0;">
-                <span class="material-symbols-outlined text-police-blue">emergency</span>
-              </div>
-              <div class="flex-grow-1">
-                <div class="d-flex flex-wrap justify-content-between align-items-center mb-1 gap-2">
-                  <h6 class="mb-0 fw-bold text-truncate">Case #KE-2023-8804</h6>
-                  <span class="status-pill status-new">New</span>
-                </div>
-                <p class="small text-muted mb-3">Assigned: Initial report filed at Central Police Station.</p>
-                <div class="d-flex gap-4 small text-muted">
-                  <span class="d-flex align-items-center gap-1"><span
-                      class="material-symbols-outlined fs-6">schedule</span> 15m ago</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <?php endif; ?>
         </div>
       </div>
       <div class="col-12 col-lg-5">
@@ -202,17 +179,18 @@ rendercaseworkerNav();
           <div class="mb-4">
             <div class="d-flex justify-content-between mb-2 small fw-bold">
               <span class="text-muted">Cases Successfully Closed</span>
-              <span class="text-success">72%</span>
+              <span class="text-success"><?= $data['resolved_percent'] ?? 0 ?>%</span>
             </div>
             <div class="progress" style="height: 8px;">
-              <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="72" class="progress-bar bg-success"
-                role="progressbar" style="width: 72%; box-shadow: 0 0 10px rgba(76,175,80,0.3);"></div>
+              <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="<?= $data['resolved_percent'] ?? 0 ?>"
+                class="progress-bar bg-success" role="progressbar"
+                style="width: <?= $data['resolved_percent'] ?? 0 ?>%; box-shadow: 0 0 10px rgba(76,175,80,0.3);"></div>
             </div>
           </div>
           <div class="mb-5">
             <div class="d-flex justify-content-between mb-2 small fw-bold">
-              <span class="text-muted">Average Response Time</span>
-              <span class="text-police-blue">18 mins</span>
+              <span class="text-muted">Total Active Response</span>
+              <span class="text-police-blue"><?= count($data['active_files'] ?? []) ?> Cases</span>
             </div>
             <div class="progress" style="height: 8px;">
               <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="85" class="progress-bar bg-police-blue"
@@ -222,14 +200,14 @@ rendercaseworkerNav();
           <div class="row g-3">
             <div class="col-6">
               <div class="card p-3 border border-light bg-white shadow-sm">
-                <span class="h4 fw-black d-block mb-1">124</span>
+                <span class="h4 fw-black d-block mb-1"><?= $data['total_reports'] ?? 0 ?></span>
                 <span class="text-uppercase text-muted fw-bold" style="font-size: 0.65rem;">Total Reports</span>
               </div>
             </div>
             <div class="col-6">
               <div class="card p-3 border border-light bg-white shadow-sm">
-                <span class="h4 fw-black d-block mb-1 text-success">42</span>
-                <span class="text-uppercase text-muted fw-bold" style="font-size: 0.65rem;">Saved Lives</span>
+                <span class="h4 fw-black d-block mb-1 text-success"><?= $data['total_resolved'] ?? 0 ?></span>
+                <span class="text-uppercase text-muted fw-bold" style="font-size: 0.65rem;">Resolved</span>
               </div>
             </div>
           </div>

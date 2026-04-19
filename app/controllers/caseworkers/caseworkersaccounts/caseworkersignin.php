@@ -27,9 +27,12 @@ class Caseworkersignin extends Controller
                 $_POST['email'] = $login;
                 $_POST['org_email'] = $login;
 
+                // Attempt individual sign-in
                 $data['caseworkerindividualsignin']->caseworkerindividualsignin($_POST);
 
-                if ($data['organizationsignin']->getError('org_email')) {
+                // If individual sign-in fails (and doesn't redirect), 
+                // attempt organization sign-in only if user was not found among individuals
+                if (!$data['caseworkerindividualsignin']->first(['email' => $login])) {
                     $data['organizationsignin']->caseworkerorganizationsignin($_POST);
                 }
             }

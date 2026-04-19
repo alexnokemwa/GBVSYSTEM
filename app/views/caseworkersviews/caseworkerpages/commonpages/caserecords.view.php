@@ -64,10 +64,12 @@ rendercaseworkerNav();
                 </div>
                 <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1 small fw-bold">+4%</span>
               </div>
-              <p class="text-muted small fw-semibold text-uppercase mb-1" style="letter-spacing: 0.5px;">Open Cases</p>
-              <h2 class="display-5 fw-bold text-dark mb-0">42</h2>
+              <p class="text-muted small fw-semibold text-uppercase mb-1" style="letter-spacing: 0.5px;">Pending Cases
+              </p>
+              <h2 class="display-5 fw-bold text-dark mb-0"><?= $stats['open'] ?? 0 ?></h2>
               <div class="mt-3 bg-light rounded-pill overflow-hidden" style="height: 4px;">
-                <div class="bg-primary h-100 rounded-pill" style="width: 42%;"></div>
+                <div class="bg-primary h-100 rounded-pill"
+                  style="width: <?= min(100, (($stats['open'] ?? 0) * 2)) ?>%;"></div>
               </div>
             </div>
           </div>
@@ -85,9 +87,10 @@ rendercaseworkerNav();
               </div>
               <p class="text-muted small fw-semibold text-uppercase mb-1" style="letter-spacing: 0.5px;">Resolved Cases
               </p>
-              <h2 class="display-5 fw-bold text-dark mb-0">128</h2>
+              <h2 class="display-5 fw-bold text-dark mb-0"><?= $stats['resolved'] ?? 0 ?></h2>
               <div class="mt-3 bg-light rounded-pill overflow-hidden" style="height: 4px;">
-                <div class="bg-success h-100 rounded-pill" style="width: 88%;"></div>
+                <div class="bg-success h-100 rounded-pill"
+                  style="width: <?= min(100, (($stats['resolved'] ?? 0) * 2)) ?>%;"></div>
               </div>
             </div>
           </div>
@@ -103,11 +106,12 @@ rendercaseworkerNav();
                 </div>
                 <span class="badge bg-info-subtle text-info rounded-pill px-2 py-1 small fw-bold">Active</span>
               </div>
-              <p class="text-muted small fw-semibold text-uppercase mb-1" style="letter-spacing: 0.5px;">Active Safety
-                Plans</p>
-              <h2 class="display-5 fw-bold text-dark mb-0">89</h2>
+              <p class="text-muted small fw-semibold text-uppercase mb-1" style="letter-spacing: 0.5px;">Under Review
+              </p>
+              <h2 class="display-5 fw-bold text-dark mb-0"><?= $stats['under_review'] ?? 0 ?></h2>
               <div class="mt-3 bg-light rounded-pill overflow-hidden" style="height: 4px;">
-                <div class="bg-info h-100 rounded-pill" style="width: 65%;"></div>
+                <div class="bg-info h-100 rounded-pill"
+                  style="width: <?= min(100, (($stats['under_review'] ?? 0) * 2)) ?>%;"></div>
               </div>
             </div>
           </div>
@@ -147,71 +151,52 @@ rendercaseworkerNav();
                 </tr>
               </thead>
               <tbody>
-                <!-- Row 1 -->
-                <tr class="border-bottom">
-                  <td class="ps-4 py-3 font-monospace small fw-semibold text-primary">GBV-2023-8821</td>
-                  <td class="px-3 py-3 small fw-medium">A.M.K.</td>
-                  <td class="px-3 py-3 small text-muted">Oct 12, 2023</td>
-                  <td class="px-3 py-3">
-                    <span class="badge bg-light text-secondary rounded-pill px-3 py-1 small fw-semibold">PHYSICAL</span>
-                  </td>
-                  <td class="px-3 py-3">
-                    <span
-                      class="d-inline-flex align-items-center gap-1 small fw-semibold text-warning bg-warning-subtle px-3 py-1 rounded-pill">
-                      <span class="bg-warning rounded-circle" style="width: 6px; height: 6px;"></span>
-                      Open
-                    </span>
-                  </td>
-                  <td class="pe-4 py-3 text-end">
-                    <button class="btn btn-sm btn-link text-secondary p-1 border-0">
-                      <span class="material-symbols-outlined fs-6">visibility</span>
-                    </button>
-                  </td>
-                </tr>
-                <!-- Row 2 -->
-                <tr class="border-bottom">
-                  <td class="ps-4 py-3 font-monospace small fw-semibold text-primary">GBV-2023-8902</td>
-                  <td class="px-3 py-3 small fw-medium">J.D.W.</td>
-                  <td class="px-3 py-3 small text-muted">Oct 10, 2023</td>
-                  <td class="px-3 py-3">
-                    <span
-                      class="badge bg-light text-secondary rounded-pill px-3 py-1 small fw-semibold">EMOTIONAL</span>
-                  </td>
-                  <td class="px-3 py-3">
-                    <span
-                      class="d-inline-flex align-items-center gap-1 small fw-semibold text-success bg-success-subtle px-3 py-1 rounded-pill">
-                      <span class="bg-success rounded-circle" style="width: 6px; height: 6px;"></span>
-                      Resolved
-                    </span>
-                  </td>
-                  <td class="pe-4 py-3 text-end">
-                    <button class="btn btn-sm btn-link text-secondary p-1 border-0">
-                      <span class="material-symbols-outlined fs-6">visibility</span>
-                    </button>
-                  </td>
-                </tr>
-                <!-- Row 3 -->
-                <tr class="border-bottom">
-                  <td class="ps-4 py-3 font-monospace small fw-semibold text-primary">GBV-2023-8945</td>
-                  <td class="px-3 py-3 small fw-medium">S.O.T.</td>
-                  <td class="px-3 py-3 small text-muted">Oct 08, 2023</td>
-                  <td class="px-3 py-3">
-                    <span
-                      class="badge bg-light text-secondary rounded-pill px-3 py-1 small fw-semibold">FINANCIAL</span>
-                  </td>
-                  <td class="px-3 py-3">
-                    <span
-                      class="d-inline-flex align-items-center gap-1 small fw-semibold text-primary bg-primary-subtle px-3 py-1 rounded-pill">
-                      <span class="bg-primary rounded-circle" style="width: 6px; height: 6px;"></span>
-                      Under Review
-                    </span>
-                  </td>
-                  <td class="pe-4 py-3 text-end">
-                    <button class="btn btn-sm btn-link text-secondary p-1 border-0">
-                      <span class="material-symbols-outlined fs-6">visibility</span>
-                    </button>
-                  </td>
-                </tr>
+                <?php if (!empty($cases)): ?>
+                  <?php foreach ($cases as $case): ?>
+                    <tr class="border-bottom">
+                      <td class="ps-4 py-3 font-monospace small fw-semibold text-primary"><?= esc($case->case_number) ?>
+                      </td>
+                      <td class="px-3 py-3 small fw-medium">
+                        <?php
+                        // Simple initials generator or just use a placeholder if name isn't available
+                        echo "V.I.";
+                        ?>
+                      </td>
+                      <td class="px-3 py-3 small text-muted"><?= date("M d, Y", strtotime($case->incident_date)) ?></td>
+                      <td class="px-3 py-3">
+                        <span
+                          class="badge bg-light text-secondary rounded-pill px-3 py-1 small fw-semibold"><?= strtoupper(esc($case->incident_type)) ?></span>
+                      </td>
+                      <td class="px-3 py-3">
+                        <?php
+                        $statusClass = 'text-warning bg-warning-subtle';
+                        $bulletClass = 'bg-warning';
+                        if ($case->status == 'Resolved') {
+                          $statusClass = 'text-success bg-success-subtle';
+                          $bulletClass = 'bg-success';
+                        } elseif ($case->status == 'Under Review') {
+                          $statusClass = 'text-primary bg-primary-subtle';
+                          $bulletClass = 'bg-primary';
+                        }
+                        ?>
+                        <span
+                          class="d-inline-flex align-items-center gap-1 small fw-semibold <?= $statusClass ?> px-3 py-1 rounded-pill">
+                          <span class="<?= $bulletClass ?> rounded-circle" style="width: 6px; height: 6px;"></span>
+                          <?= esc($case->status) ?>
+                        </span>
+                      </td>
+                      <td class="pe-4 py-3 text-end">
+                        <button class="btn btn-sm btn-link text-secondary p-1 border-0">
+                          <span class="material-symbols-outlined fs-6">visibility</span>
+                        </button>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                <?php else: ?>
+                  <tr>
+                    <td colspan="6" class="text-center py-5 text-muted small">No cases found in your locality.</td>
+                  </tr>
+                <?php endif; ?>
               </tbody>
             </table>
           </div>
@@ -219,7 +204,7 @@ rendercaseworkerNav();
 
         <!-- Pagination -->
         <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 px-2">
-          <span class="small text-muted mb-2 mb-sm-0">Showing 1-10 of 259 cases</span>
+          <span class="small text-muted mb-2 mb-sm-0">Showing <?= count($cases ?? []) ?> cases in your locality</span>
           <div class="d-flex gap-1">
             <button class="btn btn-light border rounded-3 d-flex align-items-center justify-content-center"
               style="width: 32px; height: 32px;">

@@ -122,7 +122,7 @@ class Caseworkersindividualsignup
                 $ses->auth($row);
                 redirectcaseworker($this->getProfessionalRoleRoute($row->professional_role ?? ''));
             } else {
-                $this->errors[$this->loginUniqueColumn] = "Wrong $this->loginUniqueColumn or password";
+                $this->errors['password'] = "Wrong password";
             }
         } else {
             $this->errors[$this->loginUniqueColumn] = "Wrong $this->loginUniqueColumn or password";

@@ -63,9 +63,9 @@ rendercaseworkerNav();
                             <span class="badge bg-danger px-3 py-1 rounded-pill small fw-bold">URGENT</span>
                         </div>
                         <h5 class="fw-bold text-dark mb-1">Critical Priority</h5>
-                        <p class="display-4 fw-bold text-dark mt-1 mb-1">07</p>
-                        <p class="small text-dark opacity-75 mb-0">Unassigned high-risk cases requiring immediate
-                            advocate dispatch.</p>
+                        <p class="display-4 fw-bold text-dark mt-1 mb-1"><?= sprintf("%02d", $stats['critical'] ?? 0) ?>
+                        </p>
+                        <p class="small text-dark opacity-75 mb-0">Unassigned high-risk cases in your area.</p>
                     </div>
                 </div>
 
@@ -78,8 +78,9 @@ rendercaseworkerNav();
                                 style="font-size: 2rem;">pending_actions</span>
                         </div>
                         <h5 class="fw-bold text-dark mb-1">Pending Triage</h5>
-                        <p class="display-4 fw-bold text-primary mt-1 mb-1">24</p>
-                        <p class="small text-muted mb-0">Cases in verification queue. Average wait time: 14 mins.</p>
+                        <p class="display-4 fw-bold text-primary mt-1 mb-1">
+                            <?= sprintf("%02d", $stats['pending'] ?? 0) ?></p>
+                        <p class="small text-muted mb-0">Cases awaiting review in your locality.</p>
                     </div>
                 </div>
 
@@ -92,9 +93,9 @@ rendercaseworkerNav();
                                 style="font-size: 2rem; font-variation-settings: 'FILL' 1;">check_circle</span>
                         </div>
                         <h5 class="fw-bold text-dark mb-1">Resolved Today</h5>
-                        <p class="display-4 fw-bold text-dark mt-1 mb-1">52</p>
-                        <p class="small text-dark opacity-75 mb-0">Cases successfully transitioned to support pathways
-                            since 00:00.</p>
+                        <p class="display-4 fw-bold text-dark mt-1 mb-1"><?= sprintf("%02d", $stats['resolved'] ?? 0) ?>
+                        </p>
+                        <p class="small text-dark opacity-75 mb-0">Successfully closed cases in your region.</p>
                     </div>
                 </div>
             </div>
@@ -126,66 +127,40 @@ rendercaseworkerNav();
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr class="border-bottom">
-                                        <td class="ps-4 py-3 fw-semibold text-primary">#GBV-9012</td>
-                                        <td class="px-3 py-3">Physical Assault</td>
-                                        <td class="px-3 py-3">Nairobi West</td>
-                                        <td class="px-3 py-3">
-                                            <span
-                                                class="badge bg-danger-subtle text-danger rounded-pill px-3 py-1 fw-semibold"
-                                                style="font-size: 0.65rem;">CRITICAL</span>
-                                        </td>
-                                        <td class="px-3 py-3 text-muted">04m ago</td>
-                                        <td class="pe-4 py-3">
-                                            <button
-                                                class="btn btn-link text-primary text-decoration-none fw-semibold p-0">Review</button>
-                                        </td>
-                                    </tr>
-                                    <tr class="border-bottom">
-                                        <td class="ps-4 py-3 fw-semibold text-primary">#GBV-8845</td>
-                                        <td class="px-3 py-3">Domestic Harm</td>
-                                        <td class="px-3 py-3">Mombasa Central</td>
-                                        <td class="px-3 py-3">
-                                            <span
-                                                class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-semibold"
-                                                style="font-size: 0.65rem;">HIGH</span>
-                                        </td>
-                                        <td class="px-3 py-3 text-muted">18m ago</td>
-                                        <td class="pe-4 py-3">
-                                            <button
-                                                class="btn btn-link text-primary text-decoration-none fw-semibold p-0">Review</button>
-                                        </td>
-                                    </tr>
-                                    <tr class="border-bottom">
-                                        <td class="ps-4 py-3 fw-semibold text-primary">#GBV-8842</td>
-                                        <td class="px-3 py-3">Threat of Violence</td>
-                                        <td class="px-3 py-3">Kisumu</td>
-                                        <td class="px-3 py-3">
-                                            <span
-                                                class="badge bg-secondary-subtle text-secondary rounded-pill px-3 py-1 fw-semibold"
-                                                style="font-size: 0.65rem;">MEDIUM</span>
-                                        </td>
-                                        <td class="px-3 py-3 text-muted">42m ago</td>
-                                        <td class="pe-4 py-3">
-                                            <button
-                                                class="btn btn-link text-primary text-decoration-none fw-semibold p-0">Review</button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="ps-4 py-3 fw-semibold text-primary">#GBV-8839</td>
-                                        <td class="px-3 py-3">Emotional Abuse</td>
-                                        <td class="px-3 py-3">Eldoret</td>
-                                        <td class="px-3 py-3">
-                                            <span
-                                                class="badge bg-secondary-subtle text-secondary rounded-pill px-3 py-1 fw-semibold"
-                                                style="font-size: 0.65rem;">MEDIUM</span>
-                                        </td>
-                                        <td class="px-3 py-3 text-muted">1h ago</td>
-                                        <td class="pe-4 py-3">
-                                            <button
-                                                class="btn btn-link text-primary text-decoration-none fw-semibold p-0">Review</button>
-                                        </td>
-                                    </tr>
+                                    <?php if (!empty($cases)): ?>
+                                        <?php foreach ($cases as $case): ?>
+                                            <tr class="border-bottom">
+                                                <td class="ps-4 py-3 fw-semibold text-primary"><?= esc($case->case_number) ?>
+                                                </td>
+                                                <td class="px-3 py-3 small"><?= esc($case->incident_type) ?></td>
+                                                <td class="px-3 py-3 small"><?= esc($case->village) ?></td>
+                                                <td class="px-3 py-3">
+                                                    <?php
+                                                    $priority = 'MEDIUM';
+                                                    $priorityClass = 'bg-secondary-subtle text-secondary';
+                                                    // Example logic for priority
+                                                    if (stripos($case->incident_type, 'sexual') !== false || stripos($case->incident_type, 'physical') !== false) {
+                                                        $priority = 'CRITICAL';
+                                                        $priorityClass = 'bg-danger-subtle text-danger';
+                                                    }
+                                                    ?>
+                                                    <span class="badge <?= $priorityClass ?> rounded-pill px-3 py-1 fw-semibold"
+                                                        style="font-size: 0.65rem;"><?= $priority ?></span>
+                                                </td>
+                                                <td class="px-3 py-3 text-muted small">
+                                                    <?= date("M d, H:i", strtotime($case->incident_date)) ?></td>
+                                                <td class="pe-4 py-3">
+                                                    <button
+                                                        class="btn btn-link text-primary text-decoration-none fw-semibold p-0">Review</button>
+                                                </td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    <?php else: ?>
+                                        <tr>
+                                            <td colspan="6" class="text-center py-5 text-muted small">No incidents reported
+                                                in your locality.</td>
+                                        </tr>
+                                    <?php endif; ?>
                                 </tbody>
                             </table>
                         </div>
