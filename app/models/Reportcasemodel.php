@@ -29,6 +29,8 @@ class Reportcasemodel
     'evidence_file_path',
     'reporting_mode',
     'userid',
+    'latitude',
+    'longitude',
   ];
 
   protected $validationRules = [

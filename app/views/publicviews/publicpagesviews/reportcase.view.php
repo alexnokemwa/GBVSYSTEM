@@ -4,6 +4,21 @@
  */
 renderpublicHeader();
 ?>
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<style>
+    #map {
+        height: 350px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        border: 2px solid #e0e0e0;
+    }
+
+    .location-btn-group {
+        margin-bottom: 15px;
+    }
+</style>
 <?php
 /**
  * nav  inclusion.
@@ -261,7 +276,7 @@ renderpublicNav();
                             </div>
                             <input value="<?= old_value('incident_date') ?>" name="incident_date"
                                 class="form-control form-control-custom" id="dateofincidentinput"
-                                placeholder="Date of Incident" type="date" />
+                                placeholder="Date of Incident" type="date" max="<?= date('Y-m-d'); ?>" />
                             <div class="text-danger"> <?= $reportcase->getError('incident_date') ?></div>
                             <div class="invalid-feedback">Please enter the date of the incident</div>
                         </div>
@@ -284,6 +299,20 @@ renderpublicNav();
                         </div>
                         <h2 class="h5 fw-bold mb-0">Incident Location</h2>
                     </div>
+
+                    <div class="location-btn-group">
+                        <button type="button" class="btn btn-outline-primary d-flex align-items-center gap-2 mb-3"
+                            id="btn-get-location">
+                            <span class="material-symbols-outlined">my_location</span>
+                            Capture My Exact Location (GPS)
+                        </button>
+                    </div>
+
+                    <div id="map"></div>
+
+                    <input type="hidden" name="latitude" id="latitude">
+                    <input type="hidden" name="longitude" id="longitude">
+
                     <div class="row g-4">
                         <div class="col-md-4">
                             <label class="form-label-custom">County</label>
@@ -421,6 +450,82 @@ renderpublicNav();
 </main>
 <script>
     let evidenceFiles = [];   // Store files for form submission if needed
+
+    // --- Map and Geolocation ---
+    let map, marker;
+    const defaultLat = -1.286389; // Nairobi default
+    const defaultLng = 36.817223;
+
+    function initMap() {
+        map = L.map('map').setView([defaultLat, defaultLng], 13);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Click to place marker
+        map.on('click', function (e) {
+            updateMarker(e.latlng.lat, e.latlng.lng);
+        });
+    }
+
+    function updateMarker(lat, lng) {
+        if (marker) {
+            marker.setLatLng([lat, lng]);
+        } else {
+            marker = L.marker([lat, lng], { draggable: true }).addTo(map);
+            marker.on('dragend', function (e) {
+                const position = marker.getLatLng();
+                updateInputs(position.lat, position.lng);
+            });
+        }
+        updateInputs(lat, lng);
+        map.setView([lat, lng]);
+    }
+
+    function updateInputs(lat, lng) {
+        document.getElementById('latitude').value = lat;
+        document.getElementById('longitude').value = lng;
+
+        // Update progress since location is being set
+        if (typeof window.updateProgress === 'function') {
+            window.updateProgress();
+        }
+    }
+
+    document.getElementById('btn-get-location').addEventListener('click', function () {
+        const btn = this;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Capturing...';
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    updateMarker(lat, lng);
+                    map.setZoom(17);
+                    btn.disabled = false;
+                    btn.innerHTML = '<span class="material-symbols-outlined">my_location</span> Location Captured';
+                    btn.classList.replace('btn-outline-primary', 'btn-success');
+                },
+                (error) => {
+                    console.error("Error capturing location:", error);
+                    alert("Unable to retrieve your location. Please select it manually on the map.");
+                    btn.disabled = false;
+                    btn.innerHTML = '<span class="material-symbols-outlined">my_location</span> Retry Capture';
+                },
+                { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
+            );
+        } else {
+            alert("Geolocation is not supported by your browser.");
+            btn.disabled = false;
+        }
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        initMap();
+    });
 
     function handleEvidenceFiles(files) {
         const container = document.getElementById('evidence-preview-container');
@@ -623,6 +728,9 @@ renderpublicNav();
         window.updateProgress();
     });
 </script>
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <?php
 /**
  *footer inclusion.

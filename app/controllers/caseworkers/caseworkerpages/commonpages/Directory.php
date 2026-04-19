@@ -17,6 +17,10 @@ class Directory extends Controller
   public function index()
   {
     $ses = new Session();
+    if (!$ses->isLoggedIn()) {
+      redirectcaseworker('caseworkersignin');
+    }
+
     $orgModel = new Caseworkersorganizationsignup();
 
     // Get locality from session or org

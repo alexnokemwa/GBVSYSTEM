@@ -17,6 +17,10 @@ class userloggedinhome extends Controller
   public function index()
   {
     $ses = new Session();
+    if (!$ses->isLoggedIn()) {
+        redirect('login');
+    }
+
     $data = [];
 
     if ($ses->isLoggedIn()) {

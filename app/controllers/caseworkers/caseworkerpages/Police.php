@@ -19,6 +19,10 @@ class Police extends Controller
   public function index()
   {
     $ses = new Session();
+    if (!$ses->isLoggedIn()) {
+      redirectcaseworker('caseworkersignin');
+    }
+
     $caseModel = new Reportcasemodel();
     $orgModel = new Caseworkersorganizationsignup();
     $caseUpdateModel = new Caseupdatemodel();
