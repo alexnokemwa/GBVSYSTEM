@@ -57,6 +57,11 @@ function redirect($path)
     header("Location: " . ROOT . "/" . $path);
     die;
 }
+function redirectcaseworker($path)
+{
+    header("Location: " . ROOTCASEWORKERS . "/" . $path);
+    die;
+}
 
 /** load image. if not exist, load placeholder **/
 function get_image(mixed $file = '', string $type = 'post'): string
@@ -397,6 +402,18 @@ function rendercaseworkerNav()
         include($caseworkernav);
     } else {
         echo "Navigation file not found: " . $caseworkernav;
+    }
+}
+function rendercaseworkerTopNavnotsignedin()
+{
+    // Define the path to the top nav file
+    $caseworkertopnavnotsignedin = '../app/views/caseworkersviews/caseworkerpartials/caseworkernotsignedintopnav.view.php';
+
+    // Check if the file exists before including it
+    if (file_exists($caseworkertopnavnotsignedin)) {
+        include($caseworkertopnavnotsignedin);
+    } else {
+        echo "Top Navigation file not found: " . $caseworkertopnavnotsignedin;
     }
 }
 function rendercaseworkerFooter()

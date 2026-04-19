@@ -1,0 +1,132 @@
+<?php
+
+namespace app\models;
+
+// deny acess to app files and folders access.
+defined('ROOTPATH') or exit('Access Denied!');
+use app\core\Model;
+
+use app\models\Session;
+
+/**
+ * Caseworkerindividualsignup class
+ */
+class Caseworkersindividualsignup
+{
+    use Model;
+
+    protected $table = 'caseworkers';
+    protected $primaryKey = 'caseworkerid';
+    protected $loginUniqueColumn = 'email';
+
+    protected $allowedColumns = [
+
+
+        'full_name',
+        'staff_id',
+        'department',
+        'organization',
+        'orgid',
+        'professional_role',
+        'email',
+        'phone_number',
+        'password'
+    ];
+
+    /*****************************
+     * 	rules include:
+        required
+        alpha
+        email
+        numeric
+        unique
+        symbol
+        longer_than_8_chars
+        alpha_numeric_symbol
+        alpha_numeric
+        alpha_symbol
+     *
+     ****************************/
+    protected $validationRules = [
+
+
+        'full_name' => [
+            'alpha_space',
+            'required',
+        ],
+        'staff_id' => [
+            'numeric',
+            'unique',
+            'required',
+        ],
+        'department' => [
+            'alpha_space',
+            'required',
+        ],
+        'organization' => [
+            'alpha_space',
+            'required',
+        ],
+        'orgid' => [
+            'numeric',
+            'required',
+        ],
+        'professional_role' => [
+            'alpha_space',
+            'required',
+        ],
+        'email' => [
+            'email',
+            'unique',
+            'required',
+        ],
+        'phone_number' => [
+            'numeric',
+            'unique',
+            'required',
+        ],
+        'password' => [
+            'not_less_than_8_chars',
+            'required',
+        ],
+        'confirm_password' => [
+            'not_less_than_8_chars',
+            'passwordmatch',
+            'required',
+        ],
+        'terms' => [
+            'requiredterms',
+        ],
+    ];
+
+    public function individualcaseworkersignup($data)
+    {
+        if ($this->validate($data)) {
+            //add extra user columns here
+            $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+
+            $this->insert($data);
+            redirectcaseworker('caseworkersignin');
+        }
+    }
+
+    public function caseworkerindividualsignin($data)
+    {
+        $row = $this->first([$this->loginUniqueColumn => $data[$this->loginUniqueColumn]]);
+
+        if ($row) {
+
+            //confirm password
+            if (password_verify($data['password'], $row->password)) {
+                $ses = new Session();
+                $ses->auth($row);
+                redirectcaseworker('Organizationdashboard');
+            } else {
+                $this->errors[$this->loginUniqueColumn] = "Wrong $this->loginUniqueColumn or password";
+            }
+        } else {
+            $this->errors[$this->loginUniqueColumn] = "Wrong $this->loginUniqueColumn or password";
+        }
+    }
+
+}
