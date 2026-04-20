@@ -8,13 +8,17 @@ $caseworkerses = new Session();
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                    © 2024 Digital Sanctuary. Atmospheric Professionalism for Care.
+                    © 2024
+                    <?= __('digital_sanctuary_tagline', 'Digital Sanctuary. Atmospheric Professionalism for Care.') ?>
                 </div>
                 <div class="col-md-6 text-center text-md-end">
                     <nav class="d-flex justify-content-center justify-content-md-end gap-4">
-                        <a class="text-muted text-decoration-none" href="#">Privacy Policy</a>
-                        <a class="text-muted text-decoration-none" href="#">Terms of Service</a>
-                        <a class="text-muted text-decoration-none" href="#">Agency Support</a>
+                        <a class="text-muted text-decoration-none"
+                            href="#"><?= __('privacy_policy', 'Privacy Policy') ?></a>
+                        <a class="text-muted text-decoration-none"
+                            href="#"><?= __('terms_of_service', 'Terms of Service') ?></a>
+                        <a class="text-muted text-decoration-none"
+                            href="#"><?= __('agency_support', 'Agency Support') ?></a>
                     </nav>
                 </div>
             </div>
@@ -28,19 +32,19 @@ $caseworkerses = new Session();
                 <div class="d-flex align-items-center gap-4">
                     <div class="d-flex align-items-center gap-2">
                         <div class="bg-success rounded-circle" style="width: 8px; height: 8px;"></div>
-                        <span class="text-uppercase fw-bold text-muted" style="font-size: 10px;">System
-                            Operational</span>
+                        <span class="text-uppercase fw-bold text-muted"
+                            style="font-size: 10px;"><?= __('system_operational', 'System Operational') ?></span>
                     </div>
                     <span class="text-uppercase fw-bold opacity-50" style="font-size: 10px;">v4.2.0-secure</span>
                 </div>
                 <div class="text-uppercase fw-bold text-muted text-center" style="font-size: 10px;">
-                    © 2024 THE SANCTUARY ORGANIZATION. ALL RIGHTS RESERVED.
+                    © 2026 THE GBV SYSTEM. ALL RIGHTS RESERVED.
                 </div>
                 <div class="d-flex gap-4">
                     <a class="text-decoration-none text-primary text-uppercase fw-bold" href="#"
-                        style="font-size: 10px;">Privacy Policy</a>
+                        style="font-size: 10px;"><?= __('privacy_policy', 'Privacy Policy') ?></a>
                     <a class="text-decoration-none text-primary text-uppercase fw-bold" href="#"
-                        style="font-size: 10px;">Security Protocols</a>
+                        style="font-size: 10px;"><?= __('security_protocols', 'Security Protocols') ?></a>
                 </div>
             </div>
         </div>

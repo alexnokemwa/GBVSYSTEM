@@ -18,8 +18,9 @@ rendercaseworkerNav();
         data-bs-toggle="offcanvas" type="button">
         <span class="material-symbols-outlined fs-2">menu</span>
       </button>
-      <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">Welcome, Counselor</h2>
-      <h2 class="h6 fw-bold mb-0 text-primary d-sm-none">Dashboard</h2>
+      <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block"><?= __('welcome_counselor', 'Welcome, Counselor') ?>
+      </h2>
+      <h2 class="h6 fw-bold mb-0 text-primary d-sm-none"><?= __('dashboard', 'Dashboard') ?></h2>
     </div>
     <div class="d-flex align-items-center gap-2 gap-md-4">
       <div class="search-bar d-none d-md-flex align-items-center">
@@ -46,8 +47,10 @@ rendercaseworkerNav();
           <div class="icon-box text-primary">
             <span class="material-symbols-outlined fs-2">person_add</span>
           </div>
-          <h4 class="fw-bold mb-2">Receive Victim</h4>
-          <p class="text-muted small">Onboard new individuals and initiate the intake process securely.</p>
+          <h4 class="fw-bold mb-2"><?= __('receive_victim', 'Receive Victim') ?></h4>
+          <p class="text-muted small">
+            <?= __('receive_victim_desc', 'Onboard new individuals and initiate the intake process securely.') ?>
+          </p>
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-4">
@@ -55,8 +58,10 @@ rendercaseworkerNav();
           <div class="icon-box text-success">
             <span class="material-symbols-outlined fs-2">play_circle</span>
           </div>
-          <h4 class="fw-bold mb-2">Start Session</h4>
-          <p class="text-muted small">Access active management tools for ongoing counseling sessions.</p>
+          <h4 class="fw-bold mb-2"><?= __('start_session', 'Start Session') ?></h4>
+          <p class="text-muted small">
+            <?= __('start_session_desc', 'Access active management tools for ongoing counseling sessions.') ?>
+          </p>
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-4">
@@ -64,8 +69,10 @@ rendercaseworkerNav();
           <div class="icon-box text-dark">
             <span class="material-symbols-outlined fs-2">task_alt</span>
           </div>
-          <h4 class="fw-bold mb-2">Close Case</h4>
-          <p class="text-muted small">Finalize documentation and transition cases to resource library.</p>
+          <h4 class="fw-bold mb-2"><?= __('close_case_dash', 'Close Case') ?></h4>
+          <p class="text-muted small">
+            <?= __('close_case_desc', 'Finalize documentation and transition cases to resource library.') ?>
+          </p>
         </div>
       </div>
     </div>
@@ -74,18 +81,18 @@ rendercaseworkerNav();
       <div class="col-12 col-xl-8">
         <div class="card p-3 p-md-4">
           <div class="d-flex justify-content-between align-items-center mb-4">
-            <h3 class="fw-bold fs-4 mb-0">New Victims Needing Counseling</h3>
-            <a class="text-primary text-decoration-none fw-bold small" href="#">View All</a>
+            <h3 class="fw-bold fs-4 mb-0"><?= __('new_victims_counseling', 'New Victims Needing Counseling') ?></h3>
+            <a class="text-primary text-decoration-none fw-bold small" href="#"><?= __('view_all', 'View All') ?></a>
           </div>
           <div class="table-responsive">
             <table class="table table-borderless align-middle" style="min-width: 600px;">
               <thead class="text-muted small fw-bold">
                 <tr>
-                  <th class="pb-3">Case Number</th>
-                  <th class="pb-3">Date</th>
-                  <th class="pb-3">Case Type</th>
-                  <th class="pb-3">Priority</th>
-                  <th class="pb-3 text-end">Action</th>
+                  <th class="pb-3"><?= __('case_number', 'Case Number') ?></th>
+                  <th class="pb-3"><?= __('date', 'Date') ?></th>
+                  <th class="pb-3"><?= __('case_type', 'Case Type') ?></th>
+                  <th class="pb-3"><?= __('priority', 'Priority') ?></th>
+                  <th class="pb-3 text-end"><?= __('action', 'Action') ?></th>
                 </tr>
               </thead>
               <tbody>
@@ -97,8 +104,8 @@ rendercaseworkerNav();
                       <td class="py-4 small"><?= date("M d, Y", strtotime($case->date_created)) ?></td>
                       <td class="py-4 small"><?= esc($case->incident_type) ?></td>
                       <td class="py-4">
-                        <span class="badge rounded-pill bg-danger-subtle text-danger px-3 py-2 fw-bold text-uppercase"
-                          style="font-size: 10px;">Pending</span>
+                        <span class="badge bg-danger rounded-pill px-3 py-1 rounded-pill small fw-bold"
+                          style="font-size: 0.6rem;"><?= __('urgent', 'URGENT') ?></span>
                       </td>
                       <td class="py-4 text-end">
                         <button class="btn btn-light btn-sm text-primary">
@@ -109,7 +116,8 @@ rendercaseworkerNav();
                   <?php endforeach; ?>
                 <?php else: ?>
                   <tr>
-                    <td colspan="5" class="text-center py-4 text-muted">No new victims needing counseling in your area.
+                    <td colspan="5" class="text-center py-4 text-muted">
+                      <?= __('no_new_victims_counseling', 'No new victims needing counseling in your area.') ?>
                     </td>
                   </tr>
                 <?php endif; ?>
@@ -124,7 +132,7 @@ rendercaseworkerNav();
           <!-- Current Sessions -->
           <div class="col-12 col-md-6 col-xl-12">
             <div class="card p-4 h-100">
-              <h4 class="fw-bold mb-4 fs-5">My Current Sessions</h4>
+              <h4 class="fw-bold mb-4 fs-5"><?= __('my_current_sessions', 'My Current Sessions') ?></h4>
               <div class="list-group list-group-flush border-0">
                 <?php if (!empty($data['active_files'])): ?>
                   <?php foreach ($data['active_files'] as $file): ?>
@@ -133,6 +141,10 @@ rendercaseworkerNav();
                         style="width: 40px; height: 40px;">
                         <span class="material-symbols-outlined text-primary">person</span>
                       </div>
+                      <h5 class="fw-bold text-dark mb-1"><?= __('critical_priority', 'Critical Priority') ?></h5>
+                      <p class="display-5 fw-bold text-dark mt-1 mb-1"><?= sprintf("%02d", $stats['critical'] ?? 0) ?></p>
+                      <p class="small text-dark opacity-75 mb-0"><?= __('unassigned_high_risk', 'Unassigned high-risk.') ?>
+                      </p>
                       <div class="flex-grow-1">
                         <h6 class="fw-bold mb-0">Case <?= esc($file->case_number) ?></h6>
                         <small class="text-muted"><?= esc($file->latest_update->status ?? 'Counseling') ?></small>
@@ -141,11 +153,12 @@ rendercaseworkerNav();
                     </div>
                   <?php endforeach; ?>
                 <?php else: ?>
-                  <div class="text-muted small py-3">No active counseling sessions.</div>
+                  <div class="text-muted small py-3"><?= __('no_active_sessions', 'No active counseling sessions.') ?>
+                  </div>
                 <?php endif; ?>
               </div>
-              <button class="btn btn-outline-primary rounded-pill w-100 py-2 mt-auto fw-bold small">Manage All
-                Sessions</button>
+              <button
+                class="btn btn-outline-primary rounded-pill w-100 py-2 mt-auto fw-bold small"><?= __('manage_all_sessions', 'Manage All Sessions') ?></button>
             </div>
           </div>
           <!-- Upcoming Task -->
@@ -153,10 +166,11 @@ rendercaseworkerNav();
             <div class="card p-4 bg-primary text-white shadow-lg h-100 d-flex flex-column">
               <span
                 class="badge bg-white bg-opacity-25 rounded-pill text-uppercase fw-bold ls-wider mb-3 align-self-start"
-                style="font-size: 10px;">Upcoming Task</span>
-              <h3 class="fw-bold mb-2">Weekly Case Review</h3>
-              <p class="text-white-50 small mb-4">Collaborative review with the legal advocacy team regarding
-                high-priority intakes.</p>
+                style="font-size: 10px;"><?= __('upcoming_task', 'Upcoming Task') ?></span>
+              <h3 class="fw-bold mb-2"><?= __('weekly_case_review', 'Weekly Case Review') ?></h3>
+              <p class="text-white-50 small mb-4">
+                <?= __('weekly_case_review_desc', 'Collaborative review with the legal advocacy team regarding high-priority intakes.') ?>
+              </p>
               <div class="d-flex align-items-center gap-2 small fw-medium mt-auto">
                 <span class="material-symbols-outlined fs-5">schedule</span>
                 Today, 4:30 PM

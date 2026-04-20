@@ -18,13 +18,16 @@ rendercaseworkerNav();
         data-bs-toggle="offcanvas" type="button">
         <span class="material-symbols-outlined fs-2">menu</span>
       </button>
-      <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">Case Records Repository</h2>
-      <h2 class="h6 fw-bold mb-0 text-primary d-sm-none">Repository</h2>
+      <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">
+        <?= __('case_records_repository', 'Case Records Repository') ?>
+      </h2>
+      <h2 class="h6 fw-bold mb-0 text-primary d-sm-none"><?= __('repository_short', 'Repository') ?></h2>
     </div>
     <div class="d-flex align-items-center gap-2 gap-md-4">
       <div class="search-bar d-none d-md-flex align-items-center">
         <span class="material-symbols-outlined text-muted fs-5">search</span>
-        <input class="form-control form-control-sm" placeholder="Search case ID..." type="text" />
+        <input class="form-control form-control-sm" placeholder="<?= __('search_case_id', 'Search case ID...') ?>"
+          type="text" />
       </div>
       <div class="d-flex align-items-center gap-2 gap-md-3">
         <button class="btn p-0 text-muted border-0"><span
@@ -44,11 +47,12 @@ rendercaseworkerNav();
 
       <!-- Page Heading & Breadcrumb -->
       <div class="mb-4 mb-lg-5">
-        <h1 class="display-6 fw-bold text-dark mb-2">Case Records Repository</h1>
+        <h1 class="display-6 fw-bold text-dark mb-2"><?= __('case_records_repository', 'Case Records Repository') ?>
+        </h1>
         <div class="d-flex align-items-center gap-2 text-muted small">
-          <span class="fw-medium">Vault</span>
+          <span class="fw-medium"><?= __('vault_label', 'Vault') ?></span>
           <span class="material-symbols-outlined fs-6">chevron_right</span>
-          <span class="text-primary fw-semibold">Active Monitoring</span>
+          <span class="text-primary fw-semibold"><?= __('active_monitoring', 'Active Monitoring') ?></span>
         </div>
       </div>
 
@@ -64,7 +68,8 @@ rendercaseworkerNav();
                 </div>
                 <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1 small fw-bold">+4%</span>
               </div>
-              <p class="text-muted small fw-semibold text-uppercase mb-1" style="letter-spacing: 0.5px;">Pending Cases
+              <p class="text-muted small fw-semibold text-uppercase mb-1" style="letter-spacing: 0.5px;">
+                <?= __('pending_cases', 'Pending Cases') ?>
               </p>
               <h2 class="display-5 fw-bold text-dark mb-0"><?= $stats['open'] ?? 0 ?></h2>
               <div class="mt-3 bg-light rounded-pill overflow-hidden" style="height: 4px;">
@@ -85,7 +90,8 @@ rendercaseworkerNav();
                 </div>
                 <span class="badge bg-success-subtle text-success rounded-pill px-2 py-1 small fw-bold">Secure</span>
               </div>
-              <p class="text-muted small fw-semibold text-uppercase mb-1" style="letter-spacing: 0.5px;">Resolved Cases
+              <p class="text-muted small fw-semibold text-uppercase mb-1" style="letter-spacing: 0.5px;">
+                <?= __('resolved_cases', 'Resolved Cases') ?>
               </p>
               <h2 class="display-5 fw-bold text-dark mb-0"><?= $stats['resolved'] ?? 0 ?></h2>
               <div class="mt-3 bg-light rounded-pill overflow-hidden" style="height: 4px;">
@@ -106,7 +112,8 @@ rendercaseworkerNav();
                 </div>
                 <span class="badge bg-info-subtle text-info rounded-pill px-2 py-1 small fw-bold">Active</span>
               </div>
-              <p class="text-muted small fw-semibold text-uppercase mb-1" style="letter-spacing: 0.5px;">Under Review
+              <p class="text-muted small fw-semibold text-uppercase mb-1" style="letter-spacing: 0.5px;">
+                <?= __('under_review', 'Under Review') ?>
               </p>
               <h2 class="display-5 fw-bold text-dark mb-0"><?= $stats['under_review'] ?? 0 ?></h2>
               <div class="mt-3 bg-light rounded-pill overflow-hidden" style="height: 4px;">
@@ -122,126 +129,131 @@ rendercaseworkerNav();
       <div class="card border-0 shadow-sm p-3 p-lg-4" style="border-radius: 0.75rem; background-color: #f8f9fa;">
         <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
           <div>
-            <h5 class="fw-bold text-dark mb-1">Active Surveillance Registry</h5>
-            <p class="small text-muted mb-0">Real-time encryption enabled for all visual fields.</p>
+            <h5 class="fw-bold text-dark mb-1"><?= __('active_surveillance_registry', 'Active Surveillance Registry') ?>
+            </h5>
+            <p class="small text-muted mb-0">
+              <?= __('real_time_encryption_enabled', 'Real-time encryption enabled for all visual fields.') ?>
+            </p>
           </div>
           <div class="d-flex gap-2 mt-3 mt-sm-0">
             <button
               class="btn btn-light border rounded-pill d-flex align-items-center gap-2 px-3 py-1 small fw-semibold">
-              <span class="material-symbols-outlined fs-6">filter_list</span> Filter
+              <span class="material-symbols-outlined fs-6">filter_list</span> <?= __('filter', 'Filter') ?>
             </button>
             <button class="btn btn-primary rounded-pill px-4 py-1 small fw-bold shadow-sm">
-              Generate Secure Report
-            </button>
+              <?= __('generate_secure_report', 'Generate Secure Report') ?>
           </div>
-        </div>
 
-        <!-- Table Container -->
-        <div class="bg-white rounded-3 overflow-hidden">
-          <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-              <thead class="bg-light">
-                <tr class="small text-muted text-uppercase fw-bold" style="letter-spacing: 0.5px; font-size: 0.65rem;">
-                  <th class="ps-4 py-3 border-0">Case ID</th>
-                  <th class="px-3 py-3 border-0">Victim Initials</th>
-                  <th class="px-3 py-3 border-0">Incident Date</th>
-                  <th class="px-3 py-3 border-0">Category</th>
-                  <th class="px-3 py-3 border-0">Status</th>
-                  <th class="pe-4 py-3 border-0 text-end">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <?php if (!empty($cases)): ?>
-                  <?php foreach ($cases as $case): ?>
-                    <tr class="border-bottom">
-                      <td class="ps-4 py-3 font-monospace small fw-semibold text-primary"><?= esc($case->case_number) ?>
-                      </td>
-                      <td class="px-3 py-3 small fw-medium">
-                        <?php
-                        // Simple initials generator or just use a placeholder if name isn't available
-                        echo "V.I.";
-                        ?>
-                      </td>
-                      <td class="px-3 py-3 small text-muted"><?= date("M d, Y", strtotime($case->incident_date)) ?></td>
-                      <td class="px-3 py-3">
-                        <span
-                          class="badge bg-light text-secondary rounded-pill px-3 py-1 small fw-semibold"><?= strtoupper(esc($case->incident_type)) ?></span>
-                      </td>
-                      <td class="px-3 py-3">
-                        <?php
-                        $statusClass = 'text-warning bg-warning-subtle';
-                        $bulletClass = 'bg-warning';
-                        if ($case->status == 'Resolved') {
-                          $statusClass = 'text-success bg-success-subtle';
-                          $bulletClass = 'bg-success';
-                        } elseif ($case->status == 'Under Review') {
-                          $statusClass = 'text-primary bg-primary-subtle';
-                          $bulletClass = 'bg-primary';
-                        }
-                        ?>
-                        <span
-                          class="d-inline-flex align-items-center gap-1 small fw-semibold <?= $statusClass ?> px-3 py-1 rounded-pill">
-                          <span class="<?= $bulletClass ?> rounded-circle" style="width: 6px; height: 6px;"></span>
-                          <?= esc($case->status) ?>
-                        </span>
-                      </td>
-                      <td class="pe-4 py-3 text-end">
-                        <button class="btn btn-sm btn-link text-secondary p-1 border-0">
-                          <span class="material-symbols-outlined fs-6">visibility</span>
-                        </button>
+          <!-- Table Container -->
+          <div class="bg-white rounded-3 overflow-hidden">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                  <tr class="small text-muted text-uppercase fw-bold"
+                    style="letter-spacing: 0.5px; font-size: 0.65rem;">
+                    <th class="ps-4 py-3 border-0"><?= __('case_id', 'Case ID') ?></th>
+                    <th class="px-3 py-3 border-0"><?= __('victim_initials', 'Victim Initials') ?></th>
+                    <th class="px-3 py-3 border-0"><?= __('incident_date', 'Incident Date') ?></th>
+                    <th class="px-3 py-3 border-0"><?= __('category', 'Category') ?></th>
+                    <th class="px-3 py-3 border-0"><?= __('status', 'Status') ?></th>
+                    <th class="pe-4 py-3 border-0 text-end"><?= __('actions', 'Actions') ?></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php if (!empty($cases)): ?>
+                    <?php foreach ($cases as $case): ?>
+                      <tr class="border-bottom">
+                        <td class="ps-4 py-3 font-monospace small fw-semibold text-primary"><?= esc($case->case_number) ?>
+                        </td>
+                        <td class="px-3 py-3 small fw-medium">
+                          <?php
+                          // Simple initials generator or just use a placeholder if name isn't available
+                          echo "V.I.";
+                          ?>
+                        </td>
+                        <td class="px-3 py-3 small text-muted"><?= date("M d, Y", strtotime($case->incident_date)) ?></td>
+                        <td class="px-3 py-3">
+                          <span
+                            class="badge bg-light text-secondary rounded-pill px-3 py-1 small fw-semibold"><?= strtoupper(esc($case->incident_type)) ?></span>
+                        </td>
+                        <td class="px-3 py-3">
+                          <?php
+                          $statusClass = 'text-warning bg-warning-subtle';
+                          $bulletClass = 'bg-warning';
+                          if ($case->status == 'Resolved') {
+                            $statusClass = 'text-success bg-success-subtle';
+                            $bulletClass = 'bg-success';
+                          } elseif ($case->status == 'Under Review') {
+                            $statusClass = 'text-primary bg-primary-subtle';
+                            $bulletClass = 'bg-primary';
+                          }
+                          ?>
+                          <span
+                            class="d-inline-flex align-items-center gap-1 small fw-semibold <?= $statusClass ?> px-3 py-1 rounded-pill">
+                            <span class="<?= $bulletClass ?> rounded-circle" style="width: 6px; height: 6px;"></span>
+                            <?= __(strtolower(str_replace(' ', '_', $case->status)), esc($case->status)) ?>
+                          </span>
+                        </td>
+                        <td class="pe-4 py-3 text-end">
+                          <button class="btn btn-sm btn-link text-secondary p-1 border-0">
+                            <span class="material-symbols-outlined fs-6">visibility</span>
+                          </button>
+                        </td>
+                      </tr>
+                    <?php endforeach; ?>
+                  <?php else: ?>
+                    <tr>
+                      <td colspan="6" class="text-center py-5 text-muted small">
+                        <?= __('no_cases_found', 'No cases found in your locality.') ?>
                       </td>
                     </tr>
-                  <?php endforeach; ?>
-                <?php else: ?>
-                  <tr>
-                    <td colspan="6" class="text-center py-5 text-muted small">No cases found in your locality.</td>
-                  </tr>
-                <?php endif; ?>
-              </tbody>
-            </table>
+                  <?php endif; ?>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 px-2">
+            <span
+              class="small text-muted mb-2 mb-sm-0"><?= sprintf(__('showing_cases_in_locality', 'Showing %d cases in your locality'), count($cases ?? [])) ?></span>
+            <div class="d-flex gap-1">
+              <button class="btn btn-light border rounded-3 d-flex align-items-center justify-content-center"
+                style="width: 32px; height: 32px;">
+                <span class="material-symbols-outlined fs-6">chevron_left</span>
+              </button>
+              <button class="btn btn-primary rounded-3 d-flex align-items-center justify-content-center mx-1 shadow-sm"
+                style="width: 32px; height: 32px;">1</button>
+              <button class="btn btn-light border rounded-3 d-flex align-items-center justify-content-center"
+                style="width: 32px; height: 32px;">2</button>
+              <button class="btn btn-light border rounded-3 d-flex align-items-center justify-content-center"
+                style="width: 32px; height: 32px;">3</button>
+              <button class="btn btn-light border rounded-3 d-flex align-items-center justify-content-center"
+                style="width: 32px; height: 32px;">
+                <span class="material-symbols-outlined fs-6">chevron_right</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Pagination -->
-        <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 px-2">
-          <span class="small text-muted mb-2 mb-sm-0">Showing <?= count($cases ?? []) ?> cases in your locality</span>
-          <div class="d-flex gap-1">
-            <button class="btn btn-light border rounded-3 d-flex align-items-center justify-content-center"
-              style="width: 32px; height: 32px;">
-              <span class="material-symbols-outlined fs-6">chevron_left</span>
-            </button>
-            <button class="btn btn-primary rounded-3 d-flex align-items-center justify-content-center mx-1 shadow-sm"
-              style="width: 32px; height: 32px;">1</button>
-            <button class="btn btn-light border rounded-3 d-flex align-items-center justify-content-center"
-              style="width: 32px; height: 32px;">2</button>
-            <button class="btn btn-light border rounded-3 d-flex align-items-center justify-content-center"
-              style="width: 32px; height: 32px;">3</button>
-            <button class="btn btn-light border rounded-3 d-flex align-items-center justify-content-center"
-              style="width: 32px; height: 32px;">
-              <span class="material-symbols-outlined fs-6">chevron_right</span>
-            </button>
+        <!-- Security Footer -->
+        <footer class="mt-5 d-flex justify-content-center">
+          <div class="bg-light bg-opacity-50 backdrop-blur-sm px-4 py-2 rounded-pill d-flex align-items-center gap-2">
+            <span class="material-symbols-outlined text-success fs-6"
+              style="font-variation-settings: 'FILL' 1;">verified_user</span>
+            <p class="small fw-bold text-muted text-uppercase mb-0" style="letter-spacing: 0.5px; font-size: 0.65rem;">
+              <?= __('session_encrypted_monitored', 'Your Session is Encrypted & Monitored for Anomalies') ?>
+            </p>
+            <div class="d-flex gap-1 ms-2">
+              <div class="bg-success rounded-circle" style="width: 5px; height: 5px;"></div>
+              <div class="bg-success opacity-50 rounded-circle" style="width: 5px; height: 5px;"></div>
+              <div class="bg-success opacity-25 rounded-circle" style="width: 5px; height: 5px;"></div>
+            </div>
           </div>
-        </div>
+        </footer>
+
       </div>
-
-      <!-- Security Footer -->
-      <footer class="mt-5 d-flex justify-content-center">
-        <div class="bg-light bg-opacity-50 backdrop-blur-sm px-4 py-2 rounded-pill d-flex align-items-center gap-2">
-          <span class="material-symbols-outlined text-success fs-6"
-            style="font-variation-settings: 'FILL' 1;">verified_user</span>
-          <p class="small fw-bold text-muted text-uppercase mb-0" style="letter-spacing: 0.5px; font-size: 0.65rem;">
-            Your Session is Encrypted & Monitored for Anomalies
-          </p>
-          <div class="d-flex gap-1 ms-2">
-            <div class="bg-success rounded-circle" style="width: 5px; height: 5px;"></div>
-            <div class="bg-success opacity-50 rounded-circle" style="width: 5px; height: 5px;"></div>
-            <div class="bg-success opacity-25 rounded-circle" style="width: 5px; height: 5px;"></div>
-          </div>
-        </div>
-      </footer>
-
     </div>
-  </div>
 </main>
 <?php
 

@@ -29,3 +29,7 @@ define('APP_CASEWORKERNAME', 'GBV Case Workers');
 define('APP_CASEWORKERDESCRIPTION', 'A confidential and secure platform for GBV case workers in Kenya to manage cases, access resources, and connect with survivors. Our mission is to empower case workers, raise awareness, and contribute to the Fight against Gender-Based Violence in Kenya.');
 //true shows errors
 define('DEBUG', true);
+
+/** Email Configuration **/
+define('EMAIL_FROM', 'noreply@gbvsupport.ke');
+define('EMAIL_FROM_NAME', 'GBV Support Kenya');

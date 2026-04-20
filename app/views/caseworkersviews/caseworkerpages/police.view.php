@@ -23,8 +23,10 @@ rendercaseworkerNav();
         data-bs-toggle="offcanvas" type="button">
         <span class="material-symbols-outlined fs-2">menu</span>
       </button>
-      <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">Welcome, police Officer</h2>
-      <h2 class="h6 fw-bold mb-0 text-primary d-sm-none">Dashboard</h2>
+      <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">
+        <?= sprintf(__('welcome_officer', 'Welcome, police Officer %s'), esc($user->full_name ?? 'Officer')) ?>
+      </h2>
+      <h2 class="h6 fw-bold mb-0 text-primary d-sm-none"><?= __('dashboard', 'Dashboard') ?></h2>
     </div>
     <div class="d-flex align-items-center gap-2 gap-md-4">
       <div class="search-bar d-none d-md-flex align-items-center">
@@ -56,10 +58,12 @@ rendercaseworkerNav();
           <div class="icon-box mb-4" style="background: rgba(255,255,255,0.2);">
             <span class="material-symbols-outlined">create_new_folder</span>
           </div>
-          <h3 class="h5 fw-bold mb-2">Receive New Case</h3>
-          <p class="small text-white-50 mb-4">Initiate official intake for a walk-in or emergency report.</p>
+          <h3 class="h5 fw-bold mb-2"><?= __('receive_new_case', 'Receive New Case') ?></h3>
+          <p class="small text-white-50 mb-4">
+            <?= __('receive_new_case_desc', 'Initiate official intake for a walk-in or emergency report.') ?>
+          </p>
           <button class="btn text-white p-0 d-flex align-items-center gap-2 fw-bold mt-auto border-0">
-            Start Intake <span class="material-symbols-outlined fs-6">arrow_forward</span>
+            <?= __('start_intake', 'Start Intake') ?> <span class="material-symbols-outlined fs-6">arrow_forward</span>
           </button>
         </div>
       </div>
@@ -68,10 +72,12 @@ rendercaseworkerNav();
           <div class="icon-box mb-4" style="background: rgba(76, 175, 80, 0.1);">
             <span class="material-symbols-outlined text-success">local_hospital</span>
           </div>
-          <h3 class="h5 fw-bold mb-2">Refer to Hospital/NGO</h3>
-          <p class="small text-muted mb-4">Coordinate immediate care or specialized counseling services.</p>
+          <h3 class="h5 fw-bold mb-2"><?= __('refer_to_medical_ngo', 'Refer to Hospital/NGO') ?></h3>
+          <p class="small text-muted mb-4">
+            <?= __('refer_to_medical_ngo_desc', 'Coordinate immediate care or specialized counseling services.') ?>
+          </p>
           <button class="btn text-success p-0 d-flex align-items-center gap-2 fw-bold mt-auto border-0">
-            Find Resources <span class="material-symbols-outlined fs-6">map</span>
+            <?= __('find_resources', 'Find Resources') ?> <span class="material-symbols-outlined fs-6">map</span>
           </button>
         </div>
       </div>
@@ -80,10 +86,12 @@ rendercaseworkerNav();
           <div class="icon-box mb-4" style="background: rgba(0, 93, 172, 0.1);">
             <span class="material-symbols-outlined text-police-blue">search_check</span>
           </div>
-          <h3 class="h5 fw-bold mb-2">Start Investigation</h3>
-          <p class="small text-muted mb-4">Formalize a docket and assign investigating officers.</p>
+          <h3 class="h5 fw-bold mb-2"><?= __('start_investigation', 'Start Investigation') ?></h3>
+          <p class="small text-muted mb-4">
+            <?= __('start_investigation_desc', 'Formalize a docket and assign investigating officers.') ?>
+          </p>
           <button class="btn text-police-blue p-0 d-flex align-items-center gap-2 fw-bold mt-auto border-0">
-            Open File <span class="material-symbols-outlined fs-6">history_edu</span>
+            <?= __('open_file', 'Open File') ?> <span class="material-symbols-outlined fs-6">history_edu</span>
           </button>
         </div>
       </div>
@@ -92,9 +100,10 @@ rendercaseworkerNav();
     <div class="card border-0 mb-4 mb-md-5">
       <div
         class="card-header bg-white border-bottom py-3 px-3 px-md-4 d-flex align-items-center justify-content-between">
-        <h5 class="mb-0 fw-bold">New Incoming Cases</h5>
+        <h5 class="mb-0 fw-bold"><?= __('new_incoming_cases', 'New Incoming Cases') ?></h5>
         <div class="d-flex align-items-center gap-2 gap-md-3">
-          <span class="badge badge-pending rounded-pill py-2 px-3"><?= count($data['new_cases'] ?? []) ?> PENDING</span>
+          <span
+            class="badge badge-pending rounded-pill py-2 px-3"><?= sprintf(__('%d_pending', '%d PENDING'), count($data['new_cases'] ?? [])) ?></span>
           <span class="material-symbols-outlined text-muted cursor-pointer">filter_list</span>
         </div>
       </div>
@@ -102,11 +111,11 @@ rendercaseworkerNav();
         <table class="table align-middle mb-0">
           <thead>
             <tr>
-              <th class="px-3 px-md-4 py-3">Case Number</th>
-              <th class="py-3 d-none d-md-table-cell">Date</th>
-              <th class="py-3">Case Type</th>
-              <th class="py-3 d-none d-lg-table-cell">County</th>
-              <th class="px-3 px-md-4 py-3 text-end">Actions</th>
+              <th class="px-3 px-md-4 py-3"><?= __('case_number', 'Case Number') ?></th>
+              <th class="py-3 d-none d-md-table-cell"><?= __('date', 'Date') ?></th>
+              <th class="py-3"><?= __('case_type', 'Case Type') ?></th>
+              <th class="py-3 d-none d-lg-table-cell"><?= __('county', 'County') ?></th>
+              <th class="px-3 px-md-4 py-3 text-end"><?= __('actions', 'Actions') ?></th>
             </tr>
           </thead>
           <tbody>
@@ -115,18 +124,21 @@ rendercaseworkerNav();
                 <tr>
                   <td class="px-3 px-md-4 font-monospace fw-bold small text-primary"><?= esc($case->case_number) ?></td>
                   <td class="small text-muted d-none d-md-table-cell">
-                    <?= date("M d, H:i", strtotime($case->date_created)) ?></td>
+                    <?= date("M d, H:i", strtotime($case->created_at)) ?>
+                  </td>
                   <td><span class="fw-semibold small"><?= esc($case->incident_type) ?></span></td>
                   <td class="small d-none d-lg-table-cell"><?= esc($case->county) ?></td>
                   <td class="px-3 px-md-4 text-end">
-                    <button class="btn btn-success-soft btn-sm mb-1 mb-md-0">Accept</button>
-                    <button class="btn btn-light-soft btn-sm">View</button>
+                    <button class="btn btn-success-soft btn-sm mb-1 mb-md-0"><?= __('accept', 'Accept') ?></button>
+                    <button class="btn btn-light-soft btn-sm"><?= __('view', 'View') ?></button>
                   </td>
                 </tr>
               <?php endforeach; ?>
             <?php else: ?>
               <tr>
-                <td colspan="5" class="text-center py-4 text-muted">No new cases in your area.</td>
+                <td colspan="5" class="text-center py-4 text-muted">
+                  <?= __('no_new_cases_area', 'No new cases in your area.') ?>
+                </td>
               </tr>
             <?php endif; ?>
           </tbody>
@@ -137,8 +149,8 @@ rendercaseworkerNav();
     <div class="row g-4">
       <div class="col-12 col-lg-7">
         <div class="d-flex align-items-center justify-content-between mb-3 mb-md-4">
-          <h5 class="mb-0 fw-bold">My Active Files</h5>
-          <a class="text-decoration-none small fw-bold text-police-blue" href="#">View All</a>
+          <h5 class="mb-0 fw-bold"><?= __('my_active_files', 'My Active Files') ?></h5>
+          <a class="text-decoration-none small fw-bold text-police-blue" href="#"><?= __('view_all', 'View All') ?></a>
         </div>
         <div class="d-flex flex-column gap-3">
           <?php if (!empty($data['active_files'])): ?>
@@ -150,8 +162,10 @@ rendercaseworkerNav();
                   </div>
                   <div class="flex-grow-1 overflow-hidden">
                     <div class="d-flex flex-wrap justify-content-between align-items-center mb-1 gap-2">
-                      <h6 class="mb-0 fw-bold text-truncate">Case <?= esc($file->case_number) ?></h6>
-                      <span class="status-pill status-in-progress">Active</span>
+                      <h6 class="mb-0 fw-bold text-truncate">
+                        <?= sprintf(__('case_x', 'Case %s'), esc($file->case_number)) ?>
+                      </h6>
+                      <span class="status-pill status-in-progress"><?= __('active', 'Active') ?></span>
                     </div>
                     <p class="small text-muted mb-3 text-truncate-2">
                       <?= esc($file->latest_update ? $file->latest_update->update_description : 'No updates recorded') ?>
@@ -167,7 +181,7 @@ rendercaseworkerNav();
             <?php endforeach; ?>
           <?php else: ?>
             <div class="card p-4 border-0 text-center text-muted small shadow-sm">
-              You are not currently assigned to any active files.
+              <?= __('no_active_files', 'You are not currently assigned to any active files.') ?>
             </div>
           <?php endif; ?>
         </div>
@@ -175,10 +189,10 @@ rendercaseworkerNav();
       <div class="col-12 col-lg-5">
         <div class="card h-100 p-4 border-0 bg-white position-relative overflow-hidden"
           style="background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);">
-          <h5 class="fw-bold mb-4">Monthly Impact Overview</h5>
+          <h5 class="fw-bold mb-4"><?= __('monthly_impact_overview', 'Monthly Impact Overview') ?></h5>
           <div class="mb-4">
             <div class="d-flex justify-content-between mb-2 small fw-bold">
-              <span class="text-muted">Cases Successfully Closed</span>
+              <span class="text-muted"><?= __('cases_successfully_closed', 'Cases Successfully Closed') ?></span>
               <span class="text-success"><?= $data['resolved_percent'] ?? 0 ?>%</span>
             </div>
             <div class="progress" style="height: 8px;">
@@ -189,8 +203,9 @@ rendercaseworkerNav();
           </div>
           <div class="mb-5">
             <div class="d-flex justify-content-between mb-2 small fw-bold">
-              <span class="text-muted">Total Active Response</span>
-              <span class="text-police-blue"><?= count($data['active_files'] ?? []) ?> Cases</span>
+              <span class="text-muted"><?= __('total_active_response', 'Total Active Response') ?></span>
+              <span
+                class="text-police-blue"><?= sprintf(__('cases_count', '%d Cases'), count($data['active_files'] ?? [])) ?></span>
             </div>
             <div class="progress" style="height: 8px;">
               <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="85" class="progress-bar bg-police-blue"
@@ -200,14 +215,17 @@ rendercaseworkerNav();
           <div class="row g-3">
             <div class="col-6">
               <div class="card p-3 border border-light bg-white shadow-sm">
-                <span class="h4 fw-black d-block mb-1"><?= $data['total_reports'] ?? 0 ?></span>
-                <span class="text-uppercase text-muted fw-bold" style="font-size: 0.65rem;">Total Reports</span>
+                <h5 class="fw-bold text-dark mb-1"><?= __('critical_priority', 'Critical Priority') ?></h5>
+                <p class="display-5 fw-bold text-dark mt-1 mb-1"><?= sprintf("%02d", $stats['critical'] ?? 0) ?></p>
+                <p class="small text-dark opacity-75 mb-0"><?= __('unassigned_high_risk', 'Unassigned high-risk.') ?>
+                </p>
               </div>
             </div>
             <div class="col-6">
               <div class="card p-3 border border-light bg-white shadow-sm">
                 <span class="h4 fw-black d-block mb-1 text-success"><?= $data['total_resolved'] ?? 0 ?></span>
-                <span class="text-uppercase text-muted fw-bold" style="font-size: 0.65rem;">Resolved</span>
+                <span class="text-uppercase text-muted fw-bold"
+                  style="font-size: 0.65rem;"><?= __('resolved', 'Resolved') ?></span>
               </div>
             </div>
           </div>

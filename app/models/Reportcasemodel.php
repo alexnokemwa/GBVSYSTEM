@@ -8,6 +8,8 @@ use app\core\Model;
 use app\models\Session;
 use app\models\Image;
 use app\models\Caseupdatemodel;
+use app\models\Email;
+use app\models\User;
 
 /**
  * User class
@@ -197,6 +199,20 @@ class Reportcasemodel
 
         $caseupdate_model = new Caseupdatemodel();
         $caseupdate_model->insert($update_data);
+
+        // Send email notification if user is registered
+        if (!empty($data['userid'])) {
+          $user_model = new User();
+          $user = $user_model->first(['userid' => $data['userid']]);
+          if ($user && !empty($user->email)) {
+            $email_model = new Email();
+            $case_details = [
+              'case_number' => $case_number,
+              'incident_type' => $data['incident_type']
+            ];
+            $email_model->sendCaseReportConfirmation($user->email, $user->name, $case_details);
+          }
+        }
 
         return [
           'caseid' => $insert_id,

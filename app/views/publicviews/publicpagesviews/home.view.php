@@ -16,41 +16,40 @@ renderpublicNav();
         <div class="container">
             <div class="row align-items-center gy-5">
                 <div class="col-lg-7">
-                    <div class="hero-badge mb-4">Secure &amp; Help for Survivors</div>
+                    <div class="hero-badge mb-4"><?= __('secure_help', 'Secure & Help for Survivors') ?></div>
                     <h1 class="display-1 fw-black text-on-surface mb-4 tracking-tighter">
-                        You Are Not <span class="text-primary fst-italic">Alone</span>
+                        <?= __('hero_title', 'You Are Not <span class="text-primary fst-italic">Alone</span>') ?>
                     </h1>
                     <p class="lead text-on-surface-variant fw-medium mb-5 col-xl-10">
-                        Report safely and anonymously. Access the support you deserve in a space designed for your
-                        protection.
+                        <?= __('hero_subtitle', 'Report safely and anonymously. Access the support you deserve in a space designed for your protection.') ?>
                     </p>
                     <div class="d-flex flex-column flex-sm-row gap-3 mb-5">
                         <a href="<?= ROOT ?>/reportcase"
                             class="btn btn-report-anon d-flex align-items-center justify-content-center gap-2">
                             <span class="material-symbols-outlined">shield_with_heart</span>
-                            Report Now (Anonymous)
+                            <?= __('report_now_anon', 'Report Now (Anonymous)') ?>
                         </a>
                         <a href="<?= ROOT ?>/signup"
                             class="btn btn-register-report d-flex align-items-center justify-content-center gap-2">
                             <span class="material-symbols-outlined">person_add</span>
-                            Register &amp; Report
+                            <?= __('register_report', 'Register & Report') ?>
                         </a>
                     </div>
                     <div class="d-flex flex-wrap gap-4 border-top pt-4 border-light-subtle">
                         <div class="d-flex align-items-center gap-2 small fw-bold text-on-surface-variant">
                             <span class="material-symbols-outlined text-secondary"
                                 style="font-variation-settings: 'FILL' 1;">verified_user</span>
-                            Confidential
+                            <?= __('confidential', 'Confidential') ?>
                         </div>
                         <div class="d-flex align-items-center gap-2 small fw-bold text-on-surface-variant">
                             <span class="material-symbols-outlined text-secondary"
                                 style="font-variation-settings: 'FILL' 1;">support_agent</span>
-                            24/7 Support
+                            <?= __('support_24_7', '24/7 Support') ?>
                         </div>
                         <div class="d-flex align-items-center gap-2 small fw-bold text-on-surface-variant">
                             <span class="material-symbols-outlined text-secondary"
                                 style="font-variation-settings: 'FILL' 1;">lock</span>
-                            End-to-End Encrypted
+                            <?= __('encrypted', 'End-to-End Encrypted') ?>
                         </div>
                     </div>
                 </div>
@@ -68,9 +67,10 @@ renderpublicNav();
     <section class="process-section">
         <div class="container">
             <div class="text-center mb-5 pb-3">
-                <h2 class="display-5 fw-bold mb-3">How It Works</h2>
-                <p class="text-on-surface-variant fw-medium mx-auto" style="max-width: 600px;">Our streamlined process
-                    is built with your safety as the highest priority.</p>
+                <h2 class="display-5 fw-bold mb-3"><?= __('how_it_works', 'How It Works') ?></h2>
+                <p class="text-on-surface-variant fw-medium mx-auto" style="max-width: 600px;">
+                    <?= __('process_subtitle', 'Our streamlined process is built with your safety as the highest priority.') ?>
+                </p>
             </div>
             <div class="row g-4">
                 <div class="col-md-4">
@@ -78,11 +78,13 @@ renderpublicNav();
                         <div class="step-icon-bg" style="background-color: rgba(0, 93, 172, 0.1);">
                             <span class="material-symbols-outlined text-primary fs-2">edit_document</span>
                         </div>
-                        <h3 class="h4 fw-bold mb-3">1. Submit Report</h3>
-                        <p class="text-on-surface-variant mb-4">Provide details of the incident through our encrypted
-                            form. You choose how much information to share.</p>
+                        <h3 class="h4 fw-bold mb-3"><?= __('step1_title', '1. Submit Report') ?></h3>
+                        <p class="text-on-surface-variant mb-4">
+                            <?= __('step1_desc', 'Provide details of the incident through our encrypted form. You choose how much information to share.') ?>
+                        </p>
                         <div class="text-primary small fw-bold d-flex align-items-center gap-2">
-                            SECURE SUBMISSION <span class="material-symbols-outlined fs-6">lock</span>
+                            <?= __('secure_submission', 'SECURE SUBMISSION') ?> <span
+                                class="material-symbols-outlined fs-6">lock</span>
                         </div>
                         <span class="material-symbols-outlined bg-pattern-icon">description</span>
                     </div>
@@ -92,11 +94,13 @@ renderpublicNav();
                         <div class="step-icon-bg" style="background-color: rgba(145, 249, 144, 0.15);">
                             <span class="material-symbols-outlined text-secondary fs-2">key</span>
                         </div>
-                        <h3 class="h4 fw-bold mb-3">2. Get Case ID</h3>
-                        <p class="text-on-surface-variant mb-4">Receive a unique, anonymous code. This is your only
-                            access key—keep it safe to check updates later.</p>
+                        <h3 class="h4 fw-bold mb-3"><?= __('step2_title', '2. Get Case ID') ?></h3>
+                        <p class="text-on-surface-variant mb-4">
+                            <?= __('step2_desc', 'Receive a unique, anonymous code. This is your only access key—keep it safe to check updates later.') ?>
+                        </p>
                         <div class="text-secondary small fw-bold d-flex align-items-center gap-2">
-                            ANONYMITY GUARANTEED <span class="material-symbols-outlined fs-6">incognito</span>
+                            <?= __('anonymity_guaranteed', 'ANONYMITY GUARANTEED') ?> <span
+                                class="material-symbols-outlined fs-6">incognito</span>
                         </div>
                         <span class="material-symbols-outlined bg-pattern-icon">fingerprint</span>
                     </div>
@@ -106,11 +110,13 @@ renderpublicNav();
                         <div class="step-icon-bg" style="background-color: rgba(80, 94, 104, 0.1);">
                             <span class="material-symbols-outlined text-muted fs-2">monitoring</span>
                         </div>
-                        <h3 class="h4 fw-bold mb-3">3. Track Progress</h3>
-                        <p class="text-on-surface-variant mb-4">Stay updated on investigations and available support.
-                            Connect with professional advocates securely.</p>
+                        <h3 class="h4 fw-bold mb-3"><?= __('step3_title', '3. Track Progress') ?></h3>
+                        <p class="text-on-surface-variant mb-4">
+                            <?= __('step3_desc', 'Stay updated on investigations and available support. Connect with professional advocates securely.') ?>
+                        </p>
                         <div class="text-muted small fw-bold d-flex align-items-center gap-2">
-                            REAL-TIME UPDATES <span class="material-symbols-outlined fs-6">update</span>
+                            <?= __('real_time_updates', 'REAL-TIME UPDATES') ?> <span
+                                class="material-symbols-outlined fs-6">update</span>
                         </div>
                         <span class="material-symbols-outlined bg-pattern-icon">track_changes</span>
                     </div>
@@ -125,12 +131,14 @@ renderpublicNav();
                 <div class="cta-accent"></div>
                 <div class="row align-items-center g-5 position-relative">
                     <div class="col-lg-7">
-                        <h2 class="display-4 fw-bold mb-4">Your safety is our priority.</h2>
-                        <p class="lead mb-5 opacity-75 fw-medium">We are committed to providing a secure, dignified
-                            experience for every survivor. No judgment, just support.</p>
+                        <h2 class="display-4 fw-bold mb-4"><?= __('safety_priority', 'Your safety is our priority.') ?>
+                        </h2>
+                        <p class="lead mb-5 opacity-75 fw-medium">
+                            <?= __('safety_desc', 'We are committed to providing a secure, dignified experience for every survivor. No judgment, just support.') ?>
+                        </p>
                         <a href="tel:1195"
                             class="btn btn-light btn-lg px-5 py-3 rounded-pill fw-black text-primary shadow-lg border-0">
-                            Emergency? Call 1195 Now
+                            <?= __('emergency_call', 'Emergency? Call 1195 Now') ?>
                         </a>
                     </div>
                     <div class="col-lg-5">
@@ -138,21 +146,24 @@ renderpublicNav();
                             <div class="col-6">
                                 <div class="stat-card">
                                     <div class="display-6 fw-black">100%</div>
-                                    <div class="small text-uppercase fw-bold opacity-75 tracking-widest">Confidential
+                                    <div class="small text-uppercase fw-bold opacity-75 tracking-widest">
+                                        <?= __('confidential', 'Confidential') ?>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="stat-card">
                                     <div class="display-6 fw-black">24h</div>
-                                    <div class="small text-uppercase fw-bold opacity-75 tracking-widest">Turnaround
+                                    <div class="small text-uppercase fw-bold opacity-75 tracking-widest">
+                                        <?= __('turnaround', 'Turnaround') ?>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="stat-card d-flex align-items-center gap-2">
                                     <span class="material-symbols-outlined">verified</span>
-                                    <span class="small fw-bold">Government Accredited System</span>
+                                    <span
+                                        class="small fw-bold"><?= __('government_accredited', 'Government Accredited System') ?></span>
                                 </div>
                             </div>
                         </div>

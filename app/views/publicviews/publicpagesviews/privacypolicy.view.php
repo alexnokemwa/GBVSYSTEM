@@ -16,11 +16,12 @@ renderpublicNav();
     <div class="container text-center text-md-start">
         <div class="row align-items-center">
             <div class="col-lg-7">
-                <span class="badge-privacy">Privacy Policy</span>
-                <h1 class="display-4 fw-extrabold mb-3">Your safety and confidentiality are our top priority</h1>
-                <p class="lead text-muted mb-0">At GBV Support Kenya, we understand that seeking help requires immense
-                    trust. This policy outlines how we handle your information with the highest standards of digital
-                    sanctuary and legal protection.</p>
+                <span class="badge-privacy"><?= __('privacy_policy', 'Privacy Policy') ?></span>
+                <h1 class="display-4 fw-extrabold mb-3">
+                    <?= __('privacy_hero_title', 'Your safety and confidentiality are our top priority') ?></h1>
+                <p class="lead text-muted mb-0">
+                    <?= __('privacy_hero_desc', 'At GBV Support Kenya, we understand that seeking help requires immense trust. This policy outlines how we handle your information with the highest standards of digital sanctuary and legal protection.') ?>
+                </p>
             </div>
             <div class="col-lg-5 d-none d-lg-block">
                 <img alt="Privacy Illustration" class="img-fluid rounded-4 shadow-sm"
@@ -39,14 +40,13 @@ renderpublicNav();
                 <div class="card-body">
                     <h2 class="section-title h3">
                         <span class="material-symbols-outlined accent-icon">favorite</span>
-                        Introduction
+                        <?= __('intro_title', 'Introduction') ?>
                     </h2>
-                    <p>This Privacy Policy describes how GBV Support Kenya collects, uses, and protects your personal
-                        information when you use our platform. Our mission is to provide a safe space for survivors of
-                        gender-based violence (GBV) to report incidents, access resources, and find support without
-                        fear.</p>
-                    <p class="mb-0">We are committed to transparency. This policy is written in simple language because
-                        we believe you deserve to understand exactly what happens to the data you share with us.</p>
+                    <p><?= __('intro_desc1', 'This Privacy Policy describes how GBV Support Kenya collects, uses, and protects your personal information when you use our platform. Our mission is to provide a safe space for survivors of gender-based violence (GBV) to report incidents, access resources, and find support without fear.') ?>
+                    </p>
+                    <p class="mb-0">
+                        <?= __('intro_desc2', 'We are committed to transparency. This policy is written in simple language because we believe you deserve to understand exactly what happens to the data you share with us.') ?>
+                    </p>
                 </div>
             </div>
             <div class="row">
@@ -56,20 +56,20 @@ renderpublicNav();
                         <div class="card-body">
                             <h3 class="section-title h5">
                                 <span class="material-symbols-outlined accent-icon">database</span>
-                                Information We Collect
+                                <?= __('info_collect_title', 'Information We Collect') ?>
                             </h3>
                             <ul class="list-unstyled">
                                 <li class="mb-3 d-flex align-items-start">
                                     <span class="material-symbols-outlined text-success me-2">check_circle</span>
-                                    <span>Anonymous metadata for platform optimization.</span>
+                                    <span><?= __('info_collect_item1', 'Anonymous metadata for platform optimization.') ?></span>
                                 </li>
                                 <li class="mb-3 d-flex align-items-start">
                                     <span class="material-symbols-outlined text-success me-2">check_circle</span>
-                                    <span>Contact details (only if you choose to provide them).</span>
+                                    <span><?= __('info_collect_item2', 'Contact details (only if you choose to provide them).') ?></span>
                                 </li>
                                 <li class="d-flex align-items-start">
                                     <span class="material-symbols-outlined text-success me-2">check_circle</span>
-                                    <span>Incident reports (encrypted and pseudonymized).</span>
+                                    <span><?= __('info_collect_item3', 'Incident reports (encrypted and pseudonymized).') ?></span>
                                 </li>
                             </ul>
                         </div>
@@ -81,20 +81,20 @@ renderpublicNav();
                         <div class="card-body">
                             <h3 class="section-title h5">
                                 <span class="material-symbols-outlined accent-icon">hub</span>
-                                How We Use Your Info
+                                <?= __('how_use_info_title', 'How We Use Your Info') ?>
                             </h3>
                             <ul class="list-unstyled">
                                 <li class="mb-3 d-flex align-items-start">
                                     <span class="material-symbols-outlined text-success me-2">check_circle</span>
-                                    <span>To facilitate emergency response services.</span>
+                                    <span><?= __('how_use_item1', 'To facilitate emergency response services.') ?></span>
                                 </li>
                                 <li class="mb-3 d-flex align-items-start">
                                     <span class="material-symbols-outlined text-success me-2">check_circle</span>
-                                    <span>To improve support resources and legal advice.</span>
+                                    <span><?= __('how_use_item2', 'To improve support resources and legal advice.') ?></span>
                                 </li>
                                 <li class="d-flex align-items-start">
                                     <span class="material-symbols-outlined text-success me-2">check_circle</span>
-                                    <span>For non-identifiable statistical reporting.</span>
+                                    <span><?= __('how_use_item3', 'For non-identifiable statistical reporting.') ?></span>
                                 </li>
                             </ul>
                         </div>
@@ -108,17 +108,18 @@ renderpublicNav();
                         <div class="col-md-8">
                             <h2 class="section-title h3">
                                 <span class="material-symbols-outlined text-white">security</span>
-                                Data Security &amp; Anonymity
+                                <?= __('security_anonymity_title', 'Data Security & Anonymity') ?>
                             </h2>
-                            <p class="mb-4 opacity-90">We utilize military-grade end-to-end encryption for all incident
-                                reports. Your data is fragmented across secure servers so that no single piece of
-                                information can be used to identify you without your explicit consent.</p>
+                            <p class="mb-4 opacity-90">
+                                <?= __('security_anonymity_desc', 'We utilize military-grade end-to-end encryption for all incident reports. Your data is fragmented across secure servers so that no single piece of information can be used to identify you without your explicit consent.') ?>
+                            </p>
                             <div class="d-flex flex-wrap gap-2">
-                                <span class="badge bg-white text-primary rounded-pill px-3 py-2">End-to-End
-                                    Encryption</span>
-                                <span class="badge bg-white text-primary rounded-pill px-3 py-2">Zero-Log Policy</span>
-                                <span class="badge bg-white text-primary rounded-pill px-3 py-2">Multi-Factor
-                                    Auth</span>
+                                <span
+                                    class="badge bg-white text-primary rounded-pill px-3 py-2"><?= __('encrypted', 'End-to-End Encryption') ?></span>
+                                <span
+                                    class="badge bg-white text-primary rounded-pill px-3 py-2"><?= __('zero_log_policy', 'Zero-Log Policy') ?></span>
+                                <span
+                                    class="badge bg-white text-primary rounded-pill px-3 py-2"><?= __('mfa_auth', 'Multi-Factor Auth') ?></span>
                             </div>
                         </div>
                         <div class="col-md-4 text-center d-none d-md-block">
@@ -132,10 +133,10 @@ renderpublicNav();
                 <div class="col-md-6">
                     <div class="card p-4 h-100" id="retention">
                         <div class="card-body">
-                            <h3 class="section-title h5">Data Retention</h3>
-                            <p class="text-muted mb-0">We only keep your data for as long as necessary to provide
-                                requested services. Inactive reports are purged after 24 months unless legal proceedings
-                                require a longer hold. You may request immediate deletion at any time.</p>
+                            <h3 class="section-title h5"><?= __('data_retention_title', 'Data Retention') ?></h3>
+                            <p class="text-muted mb-0">
+                                <?= __('data_retention_desc', 'We only keep your data for as long as necessary to provide requested services. Inactive reports are purged after 24 months unless legal proceedings require a longer hold. You may request immediate deletion at any time.') ?>
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -143,10 +144,10 @@ renderpublicNav();
                 <div class="col-md-6">
                     <div class="card p-4 h-100" id="rights">
                         <div class="card-body">
-                            <h3 class="section-title h5">Your Rights</h3>
-                            <p class="text-muted mb-0">You have the right to access your data, correct inaccuracies, and
-                                withdraw consent. You also have the "Right to be Forgotten," allowing you to wipe all
-                                traces of your identity from our systems with a single request.</p>
+                            <h3 class="section-title h5"><?= __('your_rights_title', 'Your Rights') ?></h3>
+                            <p class="text-muted mb-0">
+                                <?= __('your_rights_desc', 'You have the right to access your data, correct inaccuracies, and withdraw consent. You also have the "Right to be Forgotten," allowing you to wipe all traces of your identity from our systems with a single request.') ?>
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -154,13 +155,14 @@ renderpublicNav();
             <!-- Contact Section -->
             <div class="card p-4 p-md-5 text-center bg-light" id="contact">
                 <div class="card-body">
-                    <h2 class="h3 fw-bold mb-3">Privacy Concerns?</h2>
-                    <p class="text-muted mb-4 mx-auto" style="max-width: 600px;">Our dedicated Privacy Advocacy Team is
-                        here to listen and assist with any questions regarding your data safety and anonymity.</p>
+                    <h2 class="h3 fw-bold mb-3"><?= __('privacy_concerns_title', 'Privacy Concerns?') ?></h2>
+                    <p class="text-muted mb-4 mx-auto" style="max-width: 600px;">
+                        <?= __('privacy_concerns_desc', 'Our dedicated Privacy Advocacy Team is here to listen and assist with any questions regarding your data safety and anonymity.') ?>
+                    </p>
                     <button onclick="location.href='<?= ROOT ?>/contactus'"
                         class="btn btn-green shadow-sm d-inline-flex align-items-center gap-2">
                         <span class="material-symbols-outlined">mail</span>
-                        Contact Privacy Support
+                        <?= __('contact_privacy_support', 'Contact Privacy Support') ?>
                     </button>
                 </div>
             </div>

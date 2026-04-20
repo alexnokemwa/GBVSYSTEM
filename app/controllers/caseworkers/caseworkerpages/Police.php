@@ -65,6 +65,7 @@ class Police extends Controller
 
     $data['total_reports'] = $allCases ? count($allCases) : 0;
     $data['resolved_percent'] = ($data['total_reports'] > 0) ? round(($data['total_resolved'] / $data['total_reports']) * 100) : 0;
+    $data['user'] = $ses->user();
 
     $this->view('caseworkersviews/caseworkerpages/police', $data);
   }

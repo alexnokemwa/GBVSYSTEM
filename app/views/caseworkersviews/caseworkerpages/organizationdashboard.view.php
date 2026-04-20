@@ -5,7 +5,9 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>The Sanctuary | Organization Admin Dashboard</title>
+    <title><?= __('the_sanctuary', 'The Sanctuary') ?> |
+        <?= __('org_admin_dashboard', 'Organization Admin Dashboard') ?>
+    </title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
     <!-- Google Fonts -->
@@ -271,38 +273,38 @@
                 <span class="material-symbols-outlined">security</span>
             </div>
             <div>
-                <h6 class="mb-0 fw-black text-primary">The Sanctuary</h6>
-                <small class="text-uppercase fw-bold text-muted" style="font-size: 10px; letter-spacing: 1px;">Admin
-                    Console</small>
+                <h6 class="mb-0 fw-black text-primary"><?= __('the_sanctuary', 'The Sanctuary') ?></h6>
+                <small class="text-uppercase fw-bold text-muted"
+                    style="font-size: 10px; letter-spacing: 1px;"><?= __('admin_console', 'Admin Console') ?></small>
             </div>
         </div>
         <nav class="nav flex-column mb-auto">
             <a class="nav-link active" href="#">
-                <span class="material-symbols-outlined">dashboard</span> Dashboard
+                <span class="material-symbols-outlined">dashboard</span> <?= __('dashboard', 'Dashboard') ?>
             </a>
             <a class="nav-link" href="#">
-                <span class="material-symbols-outlined">groups</span> Team Management
+                <span class="material-symbols-outlined">groups</span> <?= __('team_management', 'Team Management') ?>
             </a>
             <a class="nav-link" href="#">
-                <span class="material-symbols-outlined">analytics</span> Case Metrics
+                <span class="material-symbols-outlined">analytics</span> <?= __('case_metrics', 'Case Metrics') ?>
             </a>
             <a class="nav-link" href="#">
-                <span class="material-symbols-outlined">table_chart</span> Workload
+                <span class="material-symbols-outlined">table_chart</span> <?= __('workload', 'Workload') ?>
             </a>
             <a class="nav-link" href="#">
-                <span class="material-symbols-outlined">campaign</span> Reports
+                <span class="material-symbols-outlined">campaign</span> <?= __('caseworker_reports', 'Reports') ?>
             </a>
         </nav>
         <div class="mt-auto p-2">
             <a href="<?= ROOTCASEWORKERS ?>/caseworkerlogout"
                 class="btn-danger btn btn-quick-exit w-100 d-flex align-items-center justify-content-center gap-2">
-                <span class="material-symbols-outlined">logout</span> Quick Exit
+                <span class="material-symbols-outlined">logout</span> <?= __('quick_exit', 'Quick Exit') ?>
             </a>
         </div>
         <div class="mt-4 p-3 bg-white rounded-xl">
             <button
                 class="btn btn-primary w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2 rounded-xl">
-                <span class="material-symbols-outlined fs-6">add</span> New Report
+                <span class="material-symbols-outlined fs-6">add</span> <?= __('new_report', 'New Report') ?>
             </button>
         </div>
 
@@ -315,9 +317,9 @@
                     <span class="material-symbols-outlined">security</span>
                 </div>
                 <div>
-                    <h6 class="mb-0 fw-black text-primary">The Sanctuary</h6>
-                    <small class="text-uppercase fw-bold text-muted" style="font-size: 10px; letter-spacing: 1px;">Admin
-                        Console</small>
+                    <h6 class="mb-0 fw-black text-primary"><?= __('the_sanctuary', 'The Sanctuary') ?></h6>
+                    <small class="text-uppercase fw-bold text-muted"
+                        style="font-size: 10px; letter-spacing: 1px;"><?= __('admin_console', 'Admin Console') ?></small>
                 </div>
             </div>
             <button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" type="button"></button>
@@ -325,25 +327,26 @@
         <div class="offcanvas-body">
             <nav class="nav flex-column">
                 <a class="nav-link active" href="#">
-                    <span class="material-symbols-outlined">dashboard</span> Dashboard
+                    <span class="material-symbols-outlined">dashboard</span> <?= __('dashboard', 'Dashboard') ?>
                 </a>
                 <a class="nav-link" href="#">
-                    <span class="material-symbols-outlined">groups</span> Team Management
+                    <span class="material-symbols-outlined">groups</span>
+                    <?= __('team_management', 'Team Management') ?>
                 </a>
                 <a class="nav-link" href="#">
-                    <span class="material-symbols-outlined">analytics</span> Case Metrics
+                    <span class="material-symbols-outlined">analytics</span> <?= __('case_metrics', 'Case Metrics') ?>
                 </a>
                 <a class="nav-link" href="#">
-                    <span class="material-symbols-outlined">table_chart</span> Workload
+                    <span class="material-symbols-outlined">table_chart</span> <?= __('workload', 'Workload') ?>
                 </a>
                 <a class="nav-link" href="#">
-                    <span class="material-symbols-outlined">campaign</span> Reports
+                    <span class="material-symbols-outlined">campaign</span> <?= __('caseworker_reports', 'Reports') ?>
                 </a>
             </nav>
             <div class="mt-4">
                 <button
                     class="btn btn-primary w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2 rounded-xl">
-                    <span class="material-symbols-outlined fs-6">add</span> New Report
+                    <span class="material-symbols-outlined fs-6">add</span> <?= __('new_report', 'New Report') ?>
                 </button>
             </div>
         </div>
@@ -363,7 +366,7 @@
                         <span class="material-symbols-outlined">search</span>
                     </span>
                     <input class="form-control bg-transparent border-0 py-2 fs-7"
-                        placeholder="Search organization data..." type="text" />
+                        placeholder="<?= __('search_org_data', 'Search organization data...') ?>" type="text" />
                 </div>
             </div>
             <div class="d-flex align-items-center gap-3">
@@ -376,8 +379,11 @@
                 <div class="vr mx-2 bg-secondary opacity-25" style="height: 30px;"></div>
                 <div class="d-flex align-items-center gap-2">
                     <div class="text-end d-none d-sm-block">
-                        <div class="fw-bold lh-1 small"><?= esc($data['org_name'] ?? 'Admin Profile') ?></div>
-                        <small class="text-muted" style="font-size: 10px;">Organization Admin</small>
+                        <div class="fw-bold lh-1 small">
+                            <?= esc($data['org_name'] ?? __('admin_profile', 'Admin Profile')) ?>
+                        </div>
+                        <small class="text-muted"
+                            style="font-size: 10px;"><?= __('organization_admin', 'Organization Admin') ?></small>
                     </div>
                     <div class="avatar-circle bg-primary text-white">
                         <?= strtoupper(substr($data['org_name'] ?? 'A', 0, 1)) ?>
@@ -388,9 +394,10 @@
         <!-- Main Content -->
         <main class="main-content container-fluid px-4 pb-5">
             <div class="mb-5 pt-4">
-                <h2 class="fw-black tracking-tight mb-1">Organization Overview</h2>
-                <p class="text-muted mb-0">System-wide performance monitoring and resource deployment metrics for The
-                    Sanctuary's active care network.</p>
+                <h2 class="fw-black tracking-tight mb-1"><?= __('org_overview', 'Organization Overview') ?></h2>
+                <p class="text-muted mb-0">
+                    <?= __('org_overview_desc', "System-wide performance monitoring and resource deployment metrics for The Sanctuary's active care network.") ?>
+                </p>
             </div>
             <!-- Stat Cards -->
             <div class="row g-4 mb-5">
@@ -400,9 +407,11 @@
                             <div class="stat-icon" style="background-color: #d4e3ff; color: #004583;">
                                 <span class="material-symbols-outlined">badge</span>
                             </div>
-                            <span class="badge badge-sanctuary bg-success-subtle text-success">Verified</span>
+                            <span
+                                class="badge badge-sanctuary bg-success-subtle text-success"><?= __('verified', 'Verified') ?></span>
                         </div>
-                        <div class="text-muted small fw-medium">Active Caseworkers</div>
+                        <div class="text-muted small fw-medium"><?= __('active_caseworkers', 'Active Caseworkers') ?>
+                        </div>
                         <h3 class="fw-bold mt-1 mb-0"><?= $data['caseworker_count'] ?? 0 ?></h3>
                     </div>
                 </div>
@@ -412,9 +421,10 @@
                             <div class="stat-icon" style="background-color: #7edb7b44; color: #006e1c;">
                                 <span class="material-symbols-outlined">assignment_ind</span>
                             </div>
-                            <span class="badge badge-sanctuary bg-primary-subtle text-primary">Stable</span>
+                            <span
+                                class="badge badge-sanctuary bg-primary-subtle text-primary"><?= __('stable', 'Stable') ?></span>
                         </div>
-                        <div class="text-muted small fw-medium">Average Caseload</div>
+                        <div class="text-muted small fw-medium"><?= __('average_caseload', 'Average Caseload') ?></div>
                         <h3 class="fw-bold mt-1 mb-0">
                             <?= ($data['caseworker_count'] > 0) ? round($data['active_cases'] / $data['caseworker_count'], 1) : 0 ?>
                         </h3>
@@ -426,9 +436,11 @@
                             <div class="stat-icon" style="background-color: #ffdad5; color: #900009;">
                                 <span class="material-symbols-outlined">folder_shared</span>
                             </div>
-                            <span class="badge badge-sanctuary bg-danger-subtle text-danger">Area Data</span>
+                            <span
+                                class="badge badge-sanctuary bg-danger-subtle text-danger"><?= __('area_data', 'Area Data') ?></span>
                         </div>
-                        <div class="text-muted small fw-medium">Total Active Cases</div>
+                        <div class="text-muted small fw-medium"><?= __('total_active_cases', 'Total Active Cases') ?>
+                        </div>
                         <h3 class="fw-bold mt-1 mb-0"><?= $data['active_cases'] ?? 0 ?></h3>
                     </div>
                 </div>
@@ -438,9 +450,10 @@
                             <div class="stat-icon bg-light text-muted">
                                 <span class="material-symbols-outlined">pending_actions</span>
                             </div>
-                            <span class="badge badge-sanctuary bg-light text-muted border">Referrals</span>
+                            <span
+                                class="badge badge-sanctuary bg-light text-muted border"><?= __('referrals', 'Referrals') ?></span>
                         </div>
-                        <div class="text-muted small fw-medium">Community Needs</div>
+                        <div class="text-muted small fw-medium"><?= __('community_needs', 'Community Needs') ?></div>
                         <h3 class="fw-bold mt-1 mb-0"><?= count($data['recent_activity'] ?? []) ?></h3>
                     </div>
                 </div>
@@ -453,21 +466,28 @@
                     <div class="card border-0 mb-4 overflow-hidden">
                         <div
                             class="card-header bg-white border-0 p-4 d-flex justify-content-between align-items-center">
-                            <h5 class="fw-bold mb-0">Caseworker Workload</h5>
-                            <a class="text-primary text-decoration-none small fw-bold" href="#">View All Staff</a>
+                            <h5 class="fw-bold mb-0"><?= __('caseworker_workload', 'Caseworker Workload') ?></h5>
+                            <a class="text-primary text-decoration-none small fw-bold"
+                                href="#"><?= __('view_all_staff', 'View All Staff') ?></a>
                         </div>
                         <div class="table-responsive">
                             <table class="table align-middle mb-0">
                                 <thead class="bg-light">
                                     <tr>
                                         <th class="ps-4 py-3 text-uppercase small text-muted fw-bold"
-                                            style="font-size: 10px; letter-spacing: 0.05em;">Name</th>
+                                            style="font-size: 10px; letter-spacing: 0.05em;"><?= __('name', 'Name') ?>
+                                        </th>
                                         <th class="py-3 text-uppercase small text-muted fw-bold"
-                                            style="font-size: 10px; letter-spacing: 0.05em;">Role</th>
+                                            style="font-size: 10px; letter-spacing: 0.05em;"><?= __('role', 'Role') ?>
+                                        </th>
                                         <th class="py-3 text-uppercase small text-muted fw-bold"
-                                            style="font-size: 10px; letter-spacing: 0.05em;">Active Cases</th>
+                                            style="font-size: 10px; letter-spacing: 0.05em;">
+                                            <?= __('active_cases', 'Active Cases') ?>
+                                        </th>
                                         <th class="py-3 text-uppercase small text-muted fw-bold"
-                                            style="font-size: 10px; letter-spacing: 0.05em;">Status</th>
+                                            style="font-size: 10px; letter-spacing: 0.05em;">
+                                            <?= __('status', 'Status') ?>
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -484,16 +504,17 @@
                                                     </div>
                                                 </td>
                                                 <td class="text-muted small"><?= esc($cw->professional_role) ?></td>
-                                                <td class="fw-bold">Active</td>
+                                                <td class="fw-bold"><?= __('active', 'Active') ?></td>
                                                 <td><span
-                                                        class="badge badge-sanctuary bg-success-subtle text-success">Verified</span>
+                                                        class="badge badge-sanctuary bg-success-subtle text-success"><?= __('verified', 'Verified') ?></span>
                                                 </td>
                                             </tr>
                                         <?php endforeach; ?>
                                     <?php else: ?>
                                         <tr>
-                                            <td colspan="4" class="text-center py-4 text-muted">No caseworkers registered
-                                                yet.</td>
+                                            <td colspan="4" class="text-center py-4 text-muted">
+                                                <?= __('no_caseworkers_registered', 'No caseworkers registered yet.') ?>
+                                            </td>
                                         </tr>
                                     <?php endif; ?>
                                 </tbody>
@@ -502,21 +523,21 @@
                     </div>
                     <!-- Metrics -->
                     <div class="card border-0 p-4">
-                        <h5 class="fw-bold mb-4">Case Metrics by Category</h5>
+                        <h5 class="fw-bold mb-4"><?= __('case_metrics_category', 'Case Metrics by Category') ?></h5>
                         <?php
                         $total = $data['active_cases'] ?: 1;
                         $types = [
-                            'Physical Incidents' => ['val' => $data['metrics']['physical'], 'color' => 'var(--sanctuary-primary)'],
-                            'Emotional Support' => ['val' => $data['metrics']['emotional'], 'color' => '#005dac'],
-                            'Financial Abuse' => ['val' => $data['metrics']['financial'], 'color' => '#006e1c'],
-                            'Sexual Assault' => ['val' => $data['metrics']['sexual'], 'color' => '#ba1a1a']
+                            'physical_incidents' => ['label' => __('physical_incidents', 'Physical Incidents'), 'val' => $data['metrics']['physical'], 'color' => 'var(--sanctuary-primary)'],
+                            'emotional_support' => ['label' => __('emotional_support', 'Emotional Support'), 'val' => $data['metrics']['emotional'], 'color' => '#005dac'],
+                            'financial_abuse' => ['label' => __('financial_abuse', 'Financial Abuse'), 'val' => $data['metrics']['financial'], 'color' => '#006e1c'],
+                            'sexual_assault' => ['label' => __('sexual_assault', 'Sexual Assault'), 'val' => $data['metrics']['sexual'], 'color' => '#ba1a1a']
                         ];
-                        foreach ($types as $label => $info):
+                        foreach ($types as $key => $info):
                             $percent = round(($info['val'] / $total) * 100);
                             ?>
                             <div class="mb-4">
                                 <div class="d-flex justify-content-between mb-2">
-                                    <span class="text-muted small fw-medium"><?= $label ?></span>
+                                    <span class="text-muted small fw-medium"><?= $info['label'] ?></span>
                                     <span class="fw-bold small"><?= $percent ?>%</span>
                                 </div>
                                 <div class="progress">
@@ -533,21 +554,23 @@
                     <div class="card hero-gradient-card border-0 p-4 mb-4">
                         <div class="d-flex align-items-center gap-2 mb-3">
                             <span class="material-symbols-outlined">campaign</span>
-                            <h5 class="fw-bold mb-0">Quick Broadcast</h5>
+                            <h5 class="fw-bold mb-0"><?= __('quick_broadcast', 'Quick Broadcast') ?></h5>
                         </div>
-                        <p class="small opacity-75 mb-3">Send a secure update to all active caseworkers currently on
-                            duty.</p>
+                        <p class="small opacity-75 mb-3">
+                            <?= __('quick_broadcast_desc', 'Send a secure update to all active caseworkers currently on duty.') ?>
+                        </p>
                         <textarea
                             class="form-control bg-white bg-opacity-10 border-white border-opacity-25 text-white placeholder-white p-3 rounded-xl mb-3"
-                            placeholder="Type your secure message here..." rows="4" style="resize: none;"></textarea>
+                            placeholder="<?= __('type_secure_msg', 'Type your secure message here...') ?>" rows="4"
+                            style="resize: none;"></textarea>
                         <button class="btn btn-light w-100 py-2 fw-bold rounded-xl text-primary-dark"
                             style="background-color: #96f592; border-color: #96f592; color: #002204;">
-                            Send Secure Message
+                            <?= __('send_secure_msg', 'Send Secure Message') ?>
                         </button>
                     </div>
                     <!-- Recent Activity -->
                     <div class="card border-0 p-4">
-                        <h5 class="fw-bold mb-4">Recent Activity</h5>
+                        <h5 class="fw-bold mb-4"><?= __('recent_activity', 'Recent Activity') ?></h5>
                         <div class="timeline">
                             <?php if (!empty($data['recent_activity'])): ?>
                                 <?php foreach ($data['recent_activity'] as $activity): ?>
@@ -556,15 +579,19 @@
                                             <span class="material-symbols-outlined fs-7" style="font-size: 14px;">history</span>
                                         </div>
                                         <div class="fw-bold small">Case <?= esc($activity->case_number) ?>:
-                                            <?= esc($activity->status) ?></div>
+                                            <?= esc($activity->status) ?>
+                                        </div>
                                         <div class="text-muted small pe-2">
-                                            <?= esc(substr($activity->update_description, 0, 60)) ?>...</div>
+                                            <?= esc(substr($activity->update_description, 0, 60)) ?>...
+                                        </div>
                                         <div class="text-muted" style="font-size: 11px;">
-                                            <?= date('M d, H:i', strtotime($activity->created_at)) ?></div>
+                                            <?= date('M d, H:i', strtotime($activity->created_at)) ?>
+                                        </div>
                                     </div>
                                 <?php endforeach; ?>
                             <?php else: ?>
-                                <p class="text-muted small">No recent activity detected.</p>
+                                <p class="text-muted small"><?= __('no_recent_activity', 'No recent activity detected.') ?>
+                                </p>
                             <?php endif; ?>
                         </div>
                     </div>

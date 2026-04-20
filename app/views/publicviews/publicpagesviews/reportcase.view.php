@@ -37,28 +37,30 @@ renderpublicNav();
                     <div class="mb-3">
                         <span class="material-symbols-outlined text-success" style="font-size: 64px;">check_circle</span>
                     </div>
-                    <h2 class="fw-bold mb-3">Report Successful</h2>
+                    <h2 class="fw-bold mb-3"><?= __('report_successful', 'Report Successful') ?></h2>
                     <p class="fs-5 text-dark mb-1">
-                        Thank you, <strong><?= htmlspecialchars($reporter_name) ?></strong>.
+                        <?= __('thank_you', 'Thank you') ?>, <strong><?= htmlspecialchars($reporter_name) ?></strong>.
                     </p>
-                    <p class="text-muted mb-4">Your case has been securely logged.</p>
+                    <p class="text-muted mb-4"><?= __('case_logged_securely', 'Your case has been securely logged.') ?></p>
 
                     <div class="bg-light p-3 rounded-3 mb-4 border">
-                        <span class="d-block small text-muted text-uppercase fw-bold mb-1">Your Case Number</span>
+                        <span
+                            class="d-block small text-muted text-uppercase fw-bold mb-1"><?= __('your_case_number', 'Your Case Number') ?></span>
                         <span class="fs-4 fw-bold text-primary"
                             style="letter-spacing: 1px;"><?= htmlspecialchars($success_case_id) ?></span>
                     </div>
 
                     <p class="small text-danger mb-4 mx-3">
-                        <span class="fw-bold">Important:</span> Please save or download this case number. You will need it
-                        to follow up on your case later.
+                        <span class="fw-bold"><?= __('important', 'Important') ?>:</span>
+                        <?= __('save_download_case_number', 'Please save or download this case number. You will need it to follow up on your case later.') ?>
                     </p>
 
                     <div class="d-flex justify-content-center gap-3 flex-wrap">
                         <button type="button"
                             class="btn btn-outline-primary px-4 py-2 fw-bold d-flex align-items-center gap-2 no-print-btns"
                             onclick="window.print()">
-                            <span class="material-symbols-outlined">download</span> Print Record
+                            <span class="material-symbols-outlined">download</span>
+                            <?= __('print_record', 'Print Record') ?>
                         </button>
 
                         <?php
@@ -66,20 +68,22 @@ renderpublicNav();
                         if ($ses->isLoggedIn()): ?>
                             <a href="<?= ROOT ?>/reportcase"
                                 class="btn btn-primary px-4 py-2 fw-bold d-flex align-items-center gap-2 no-print-btns">
-                                <span class="material-symbols-outlined">add</span> Make Another Report
+                                <span class="material-symbols-outlined">add</span>
+                                <?= __('make_another_report', 'Make Another Report') ?>
                             </a>
                             <a href="<?= ROOT ?>/userloggedinhome"
                                 class="btn btn-secondary px-4 py-2 fw-bold d-flex align-items-center gap-2 no-print-btns">
-                                <span class="material-symbols-outlined">home</span> Return to Home
+                                <span class="material-symbols-outlined">home</span> <?= __('return_home', 'Return to Home') ?>
                             </a>
                         <?php else: ?>
                             <a href="<?= ROOT ?>/reportcase"
                                 class="btn btn-primary px-4 py-2 fw-bold d-flex align-items-center gap-2 no-print-btns">
-                                <span class="material-symbols-outlined">add</span> Make Another Report
+                                <span class="material-symbols-outlined">add</span>
+                                <?= __('make_another_report', 'Make Another Report') ?>
                             </a>
                             <a href="<?= ROOT ?>/userloggedinhome"
                                 class="btn btn-secondary px-4 py-2 fw-bold d-flex align-items-center gap-2 no-print-btns">
-                                <span class="material-symbols-outlined">home</span> Return to Home
+                                <span class="material-symbols-outlined">home</span> <?= __('return_home', 'Return to Home') ?>
                             </a>
                         <?php endif; ?>
                     </div>
@@ -198,10 +202,11 @@ renderpublicNav();
 <main class="container py-5" style="max-width: 900px;">
     <!-- Header -->
     <header class="mb-5 text-center text-md-start">
-        <h1 class="display-5 fw-black text-primary mb-3">Report Gender-Based Violence</h1>
+        <h1 class="display-5 fw-black text-primary mb-3"><?= __('report_gbv', 'Report Gender-Based Violence') ?></h1>
         <p class="fs-5 text-on-surface-variant fw-medium">
-            Your safety is our priority. Please provide as much detail as you feel comfortable sharing.
-            <span class="text-secondary fw-bold">Your report is completely confidential.</span>
+            <?= __('report_hero_desc', 'Your safety is our priority. Please provide as much detail as you feel comfortable sharing.') ?>
+            <span
+                class="text-secondary fw-bold"><?= __('report_confidential', 'Your report is completely confidential.') ?></span>
         </p>
     </header>
     <!-- Reporting Mode Tabs -->
@@ -209,12 +214,12 @@ renderpublicNav();
         <button onclick="window.location.href='<?= ROOT ?>/reportcase'"
             class="tab-btn active d-flex align-items-center justify-content-center gap-2">
             <span class="material-symbols-outlined">visibility_off</span>
-            Report Anonymously
+            <?= __('report_anonymously', 'Report Anonymously') ?>
         </button>
         <button onclick="window.location.href='<?= ROOT ?>/login'"
             class="tab-btn d-flex align-items-center justify-content-center gap-2">
             <span class="material-symbols-outlined">person</span>
-            Report as Registered User
+            <?= __('report_as_registered', 'Report as Registered User') ?>
         </button>
     </div>
     <!-- Form Canvas -->
@@ -223,10 +228,11 @@ renderpublicNav();
             <!-- Progress -->
             <div class="mb-5">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span id="dynamic-step-text" class="small fw-bold text-secondary text-uppercase tracking-wider">Step
-                        1 of 3: Incident
-                        Details</span>
-                    <span id="dynamic-progress-text" class="small fw-bold text-muted">5% Complete</span>
+                    <span id="dynamic-step-text" class="small fw-bold text-secondary text-uppercase tracking-wider">
+                        <?= sprintf(__('step_x_of_y', 'Step %d of %d: %s'), 1, 3, __('step_incident_details', 'Incident Details')) ?>
+                    </span>
+                    <span id="dynamic-progress-text"
+                        class="small fw-bold text-muted"><?= sprintf(__('percent_complete', '%d%% Complete'), 5) ?></span>
                 </div>
                 <div class="progress-bar-custom">
                     <div id="dynamic-progress-fill" class="progress-fill" style="width: 5%"></div>
@@ -240,28 +246,28 @@ renderpublicNav();
                         <div class="icon-box">
                             <span class="material-symbols-outlined">info</span>
                         </div>
-                        <h2 class="h5 fw-bold mb-0">Incident Details</h2>
+                        <h2 class="h5 fw-bold mb-0"><?= __('step_incident_details', 'Incident Details') ?></h2>
                     </div>
                     <div class="row g-4 mb-4">
                         <div class="col-md-6">
                             <div class="d-flex justify-content-between mb-1">
-                                <label class="form-label mb-0">Incident Type</label>
-                                <a class="text-decoration-underline small text-primary" href="#">Why we ask this?</a>
+                                <label class="form-label mb-0"><?= __('incident_type', 'Incident Type') ?></label>
+                                <a class="text-decoration-underline small text-primary"
+                                    href="#"><?= __('why_ask_this', 'Why we ask this?') ?></a>
                             </div>
                             <select class="form-select" id="incidentTypeinput" name="incident_type" required>
-                                <option value="" disabled <?= old_value('incident_type') == '' ? 'selected' : '' ?>>Select
-                                    type of incident
-
+                                <option value="" disabled <?= old_value('incident_type') == '' ? 'selected' : '' ?>>
+                                    <?= __('select_incident_type', 'Select type of incident') ?>
                                 </option>
                                 <option value="Emotional/Psychological Abuse"
                                     <?= old_value('incident_type') == 'Emotional/Psychological Abuse' ? 'selected' : '' ?>>
-                                    Emotional/Psychological Abuse
+                                    <?= __('emotional_abuse', 'Emotional/Psychological Abuse') ?>
                                 </option>
                                 <option value="Sexual Harassment" <?= old_value('incident_type') == 'Sexual Harassment' ? 'selected' : '' ?>>
-                                    Sexual Harassment
+                                    <?= __('sexual_harassment', 'Sexual Harassment') ?>
                                 </option>
                                 <option value="Economic Abuse" <?= old_value('incident_type') == 'Economic Abuse' ? 'selected' : '' ?>>
-                                    Economic Abuse
+                                    <?= __('economic_abuse', 'Economic Abuse') ?>
                                 </option>
                             </select>
                             <div class="text-danger" id="incidentTypeError">
@@ -271,21 +277,24 @@ renderpublicNav();
                         </div>
                         <div class="col-md-6">
                             <div class="d-flex justify-content-between mb-1">
-                                <label class="form-label mb-0">Date of Incident</label>
-                                <a class="text-decoration-underline small text-primary" href="#">Why we ask this?</a>
+                                <label class="form-label mb-0"><?= __('date_of_incident', 'Date of Incident') ?></label>
+                                <a class="text-decoration-underline small text-primary"
+                                    href="#"><?= __('why_ask_this', 'Why we ask this?') ?></a>
                             </div>
                             <input value="<?= old_value('incident_date') ?>" name="incident_date"
                                 class="form-control form-control-custom" id="dateofincidentinput"
-                                placeholder="Date of Incident" type="date" max="<?= date('Y-m-d'); ?>" />
+                                placeholder="<?= __('date_of_incident_placeholder', 'Date of Incident') ?>" type="date"
+                                max="<?= date('Y-m-d'); ?>" />
                             <div class="text-danger"> <?= $reportcase->getError('incident_date') ?></div>
                             <div class="invalid-feedback">Please enter the date of the incident</div>
                         </div>
                     </div>
                     <div class="mb-4">
-                        <label class="form-label mb-2">Description of what happened</label>
+                        <label
+                            class="form-label mb-2"><?= __('description_happened', 'Description of what happened') ?></label>
                         <textarea name="description" id="descriptioninput"
                             class="form-control textarea-custom shadow-none"
-                            placeholder="Share as much as you can. Your story is safe with us."
+                            placeholder="<?= __('share_as_much', 'Share as much as you can. Your story is safe with us.') ?>"
                             rows="5"><?= old_value('description') ?></textarea>
                         <div class="text-danger"> <?= $reportcase->getError('description') ?></div>
                         <div class="invalid-feedback">Please provide a description of the incident</div>
@@ -297,14 +306,14 @@ renderpublicNav();
                         <div class="icon-box">
                             <span class="material-symbols-outlined">location_on</span>
                         </div>
-                        <h2 class="h5 fw-bold mb-0">Incident Location</h2>
+                        <h2 class="h5 fw-bold mb-0"><?= __('step_incident_location', 'Incident Location') ?></h2>
                     </div>
 
                     <div class="location-btn-group">
                         <button type="button" class="btn btn-outline-primary d-flex align-items-center gap-2 mb-3"
                             id="btn-get-location">
                             <span class="material-symbols-outlined">my_location</span>
-                            Capture My Exact Location (GPS)
+                            <?= __('capture_location_gps', 'Capture My Exact Location (GPS)') ?>
                         </button>
                     </div>
 
@@ -315,9 +324,10 @@ renderpublicNav();
 
                     <div class="row g-4">
                         <div class="col-md-4">
-                            <label class="form-label-custom">County</label>
+                            <label class="form-label-custom"><?= __('county', 'County') ?></label>
                             <select class="form-select" id="countyinput" name="county" required>
-                                <option value="" disabled <?= old_value('county') == '' ? 'selected' : '' ?>>Select County
+                                <option value="" disabled <?= old_value('county') == '' ? 'selected' : '' ?>>
+                                    <?= __('select_county', 'Select County') ?>
                                 </option>
                                 <option value="Nairobi" <?= old_value('county') == 'Nairobi' ? 'selected' : '' ?>>Nairobi
                                 </option>
@@ -332,9 +342,10 @@ renderpublicNav();
                             <div class="invalid-feedback">Please select a county</div>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label-custom">ward</label>
+                            <label class="form-label-custom"><?= __('ward', 'Ward') ?></label>
                             <select class="form-select" id="wardinput" name="ward" required>
-                                <option value="" disabled <?= old_value('ward') == '' ? 'selected' : '' ?>>Select Ward
+                                <option value="" disabled <?= old_value('ward') == '' ? 'selected' : '' ?>>
+                                    <?= __('select_ward', 'Select Ward') ?>
                                 </option>
                                 <option value="Nairobi" <?= old_value('ward') == 'Nairobi' ? 'selected' : '' ?>>Nairobi
                                 </option>
@@ -349,10 +360,10 @@ renderpublicNav();
                             <div class="invalid-feedback">Please select a ward</div>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">Village/Street</label>
+                            <label class="form-label"><?= __('village_street', 'Village/Street') ?></label>
                             <input value="<?= old_value('village') ?>" name="village" id="villageinput"
-                                class="form-control form-control-custom shadow-none" placeholder="Enter Village"
-                                type="text" />
+                                class="form-control form-control-custom shadow-none"
+                                placeholder="<?= __('enter_village', 'Enter Village') ?>" type="text" />
                             <div class="text-danger" id="villageError">
                                 <?= $reportcase->getError('village') ?>
                             </div>
@@ -366,7 +377,7 @@ renderpublicNav();
                         <div class="icon-box">
                             <span class="material-symbols-outlined">attach_file</span>
                         </div>
-                        <h2 class="h5 fw-bold mb-0">Evidence (Optional)</h2>
+                        <h2 class="h5 fw-bold mb-0"><?= __('evidence_optional', 'Evidence (Optional)') ?></h2>
                     </div>
 
                     <div class="upload-area position-relative">
@@ -381,10 +392,14 @@ renderpublicNav();
                                 <div class="upload-icon mb-3">
                                     <span class="material-symbols-outlined fs-2">cloud_upload</span>
                                 </div>
-                                <p class="fw-bold mb-1">Upload Photos, Documents, or Audio Files</p>
-                                <p class="text-muted small">Drag and drop or click to browse</p>
+                                <p class="fw-bold mb-1">
+                                    <?= __('upload_placeholder_title', 'Upload Photos, Documents, or Audio Files') ?>
+                                </p>
+                                <p class="text-muted small">
+                                    <?= __('drag_drop_browse', 'Drag and drop or click to browse') ?>
+                                </p>
                                 <p class="text-muted small mt-2">
-                                    JPG, JPEG, PNG, PDF, MP3, WAV • Maximum 10MB per file
+                                    <?= __('upload_formats_limit', 'JPG, JPEG, PNG, PDF, MP3, WAV • Maximum 10MB per file') ?>
                                 </p>
                             </div>
                         </label>
@@ -399,8 +414,7 @@ renderpublicNav();
                     </div>
 
                     <p class="small text-muted mt-3">
-                        <strong>Note:</strong> You can upload multiple files. Images will show previews.
-                        Suggested image size: 600px × 450px.
+                        <?= __('upload_multiple_note', '<strong>Note:</strong> You can upload multiple files. Images will show previews. Suggested image size: 600px × 450px.') ?>
                     </p>
                 </section>
                 <!-- Footer Action -->
@@ -410,11 +424,12 @@ renderpublicNav();
                         <div class="bg-success-subtle p-3 rounded-circle text-success">
                             <span class="material-symbols-outlined">verified_user</span>
                         </div>
-                        <p class="small text-muted mb-0">Your data is encrypted and handled by trained professionals. We
-                            never share your identity without your explicit consent.</p>
+                        <p class="small text-muted mb-0">
+                            <?= __('security_note', 'Your data is encrypted and handled by trained professionals. We never share your identity without your explicit consent.') ?>
+                        </p>
                     </div>
                     <button class="submit-btn d-flex align-items-center gap-2" type="submit">
-                        Submit Report
+                        <?= __('submit_report', 'Submit Report') ?>
                         <span class="material-symbols-outlined">send</span>
                     </button>
                 </div>
@@ -427,10 +442,12 @@ renderpublicNav();
             <div class="resource-card-primary d-flex gap-4">
                 <span class="material-symbols-outlined text-primary fs-2">call</span>
                 <div>
-                    <h3 class="h6 fw-bold mb-1">Immediate Danger?</h3>
-                    <p class="small text-dark opacity-75 mb-3">Call the National GBV Helpline 1195. Available 24/7,
-                        toll-free.</p>
-                    <a class="btn btn-primary rounded-pill px-4 py-1 small fw-bold" href="tel:1195">Call Now</a>
+                    <h3 class="h6 fw-bold mb-1"><?= __('immediate_danger', 'Immediate Danger?') ?></h3>
+                    <p class="small text-dark opacity-75 mb-3">
+                        <?= __('danger_desc', 'Call the National GBV Helpline 1195. Available 24/7, toll-free.') ?>
+                    </p>
+                    <a class="btn btn-primary rounded-pill px-4 py-1 small fw-bold"
+                        href="tel:1195"><?= __('call_now', 'Call Now') ?></a>
                 </div>
             </div>
         </div>
@@ -438,11 +455,12 @@ renderpublicNav();
             <div class="resource-card-secondary d-flex gap-4">
                 <span class="material-symbols-outlined text-success fs-2">shield</span>
                 <div>
-                    <h3 class="h6 fw-bold mb-1">Stay Safe Online</h3>
-                    <p class="small text-dark opacity-75 mb-3">Use the "Emergency Exit" button to quickly leave this
-                        page if needed.</p>
+                    <h3 class="h6 fw-bold mb-1"><?= __('stay_safe_online', 'Stay Safe Online') ?></h3>
+                    <p class="small text-dark opacity-75 mb-3">
+                        <?= __('emergency_exit_desc', 'Use the "Emergency Exit" button to quickly leave this page if needed.') ?>
+                    </p>
                     <button class="btn btn-success rounded-pill px-4 py-1 small fw-bold"
-                        onclick="emergencyExit()">Emergency Exit</button>
+                        onclick="emergencyExit()"><?= __('emergency_exit_btn', 'Emergency Exit') ?></button>
                 </div>
             </div>
         </div>
@@ -496,7 +514,7 @@ renderpublicNav();
     document.getElementById('btn-get-location').addEventListener('click', function () {
         const btn = this;
         btn.disabled = true;
-        btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Capturing...';
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> <?= __('capturing', 'Capturing...') ?>';
 
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
@@ -506,19 +524,19 @@ renderpublicNav();
                     updateMarker(lat, lng);
                     map.setZoom(17);
                     btn.disabled = false;
-                    btn.innerHTML = '<span class="material-symbols-outlined">my_location</span> Location Captured';
+                    btn.innerHTML = '<span class="material-symbols-outlined">my_location</span> <?= __('location_captured', 'Location Captured') ?>';
                     btn.classList.replace('btn-outline-primary', 'btn-success');
                 },
                 (error) => {
                     console.error("Error capturing location:", error);
-                    alert("Unable to retrieve your location. Please select it manually on the map.");
+                    alert("<?= __('location_error_manual', 'Unable to retrieve your location. Please select it manually on the map.') ?>");
                     btn.disabled = false;
-                    btn.innerHTML = '<span class="material-symbols-outlined">my_location</span> Retry Capture';
+                    btn.innerHTML = '<span class="material-symbols-outlined">my_location</span> <?= __('retry_capture', 'Retry Capture') ?>';
                 },
                 { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
             );
         } else {
-            alert("Geolocation is not supported by your browser.");
+            alert("<?= __('geolocation_not_supported', 'Geolocation is not supported by your browser.') ?>");
             btn.disabled = false;
         }
     });
@@ -703,15 +721,20 @@ renderpublicNav();
             if (percentage === 0) percentage = 5; // Start baseline 
 
             if (progressBarFill) progressBarFill.style.width = percentage + '%';
-            if (progressBarText) progressBarText.textContent = percentage + '% Complete';
+            if (progressBarText) progressBarText.textContent = percentage + '% <?= __('complete', 'Complete') ?>';
 
             if (stepText) {
+                const stepXofY = "<?= __('step_x_of_y', 'Step %d of %d: %s') ?>";
+                const step1Name = "<?= __('step_incident_details', 'Incident Details') ?>";
+                const step2Name = "<?= __('step_incident_location', 'Incident Location') ?>";
+                const step3Name = "<?= __('step_evidence', 'Evidence') ?>";
+
                 if (step1Count < 3) {
-                    stepText.textContent = "Step 1 of 3: Incident Details";
+                    stepText.textContent = stepXofY.replace('%d', '1').replace('%d', '3').replace('%s', step1Name);
                 } else if (step2Count < 3) {
-                    stepText.textContent = "Step 2 of 3: Incident Location";
+                    stepText.textContent = stepXofY.replace('%d', '2').replace('%d', '3').replace('%s', step2Name);
                 } else {
-                    stepText.textContent = "Step 3 of 3: Evidence";
+                    stepText.textContent = stepXofY.replace('%d', '3').replace('%d', '3').replace('%s', step3Name);
                 }
             }
         };

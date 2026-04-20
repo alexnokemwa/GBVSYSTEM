@@ -7,6 +7,7 @@ defined('ROOTPATH') or exit('Access Denied!');
 use app\core\Model;
 
 use app\models\Session;
+use app\models\Email;
 
 /**
  * User class
@@ -102,6 +103,11 @@ class User
             $data['date'] = date("Y-m-d H:i:s");
             $data['date_created'] = date("Y-m-d H:i:s");
             $this->insert($data);
+
+            // Send welcome email
+            $email_model = new Email();
+            $email_model->sendSignupWelcome($data);
+
             redirect('login');
         }
     }

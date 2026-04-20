@@ -18,13 +18,15 @@ rendercaseworkerNav();
                 data-bs-target="#mobileSidebar" data-bs-toggle="offcanvas" type="button">
                 <span class="material-symbols-outlined fs-2">menu</span>
             </button>
-            <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">Network of Support</h2>
-            <h2 class="h6 fw-bold mb-0 text-primary d-sm-none">Support Network</h2>
+            <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">
+                <?= __('network_of_support', 'Network of Support') ?></h2>
+            <h2 class="h6 fw-bold mb-0 text-primary d-sm-none"><?= __('support_network', 'Support Network') ?></h2>
         </div>
         <div class="d-flex align-items-center gap-2 gap-md-4">
             <div class="search-bar d-none d-md-flex align-items-center">
                 <span class="material-symbols-outlined text-muted fs-5">search</span>
-                <input class="form-control form-control-sm" placeholder="Search partners..." type="text" />
+                <input class="form-control form-control-sm"
+                    placeholder="<?= __('search_partners', 'Search partners...') ?>" type="text" />
             </div>
             <div class="d-flex align-items-center gap-2 gap-md-3">
                 <button class="btn p-0 text-muted border-0"><span
@@ -44,9 +46,10 @@ rendercaseworkerNav();
 
             <!-- Header Section -->
             <div class="mb-4 mb-lg-5">
-                <h1 class="display-5 fw-bold text-dark mb-2">Network of Support</h1>
-                <p class="text-muted fs-5" style="max-width: 650px;">Connect with trusted medical, legal, and counseling
-                    partners across Kenya dedicated to survivor safety and recovery.</p>
+                <h1 class="display-5 fw-bold text-dark mb-2"><?= __('network_of_support', 'Network of Support') ?></h1>
+                <p class="text-muted fs-5" style="max-width: 650px;">
+                    <?= __('directory_intro', 'Connect with trusted medical, legal, and counseling partners across Kenya dedicated to survivor safety and recovery.') ?>
+                </p>
             </div>
 
             <!-- Bento Layout: Filters + Proximity Map -->
@@ -56,37 +59,43 @@ rendercaseworkerNav();
                     <div class="card border-0 h-100 shadow-sm p-3 p-lg-4" style="border-radius: 1rem;">
                         <h3 class="h6 fw-bold text-secondary mb-3 d-flex align-items-center gap-2">
                             <span class="material-symbols-outlined text-primary fs-5">filter_list</span>
-                            Category Filters
+                            <?= __('category_filters', 'Category Filters') ?>
                         </h3>
                         <div class="d-flex flex-column gap-2">
                             <button
                                 class="filter-btn active w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-primary text-white fw-semibold">
-                                All Resources <span class="material-symbols-outlined fs-6">chevron_right</span>
+                                <?= __('all_resources', 'All Resources') ?> <span
+                                    class="material-symbols-outlined fs-6">chevron_right</span>
                             </button>
                             <button
                                 class="filter-btn w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-white text-secondary hover-bg-light">
-                                Medical <span class="material-symbols-outlined fs-6">medical_services</span>
+                                <?= __('medical', 'Medical') ?> <span
+                                    class="material-symbols-outlined fs-6">medical_services</span>
                             </button>
                             <button
                                 class="filter-btn w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-white text-secondary hover-bg-light">
-                                Counseling <span class="material-symbols-outlined fs-6">psychology</span>
+                                <?= __('counseling', 'Counseling') ?> <span
+                                    class="material-symbols-outlined fs-6">psychology</span>
                             </button>
                             <button
                                 class="filter-btn w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-white text-secondary hover-bg-light">
-                                Legal Aid <span class="material-symbols-outlined fs-6">gavel</span>
+                                <?= __('legal_aid', 'Legal Aid') ?> <span
+                                    class="material-symbols-outlined fs-6">gavel</span>
                             </button>
                             <button
                                 class="filter-btn w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-white text-secondary hover-bg-light">
-                                Law Enforcement <span class="material-symbols-outlined fs-6">local_police</span>
+                                <?= __('law_enforcement', 'Law Enforcement') ?> <span
+                                    class="material-symbols-outlined fs-6">local_police</span>
                             </button>
                         </div>
                         <div class="mt-4 p-3 bg-light rounded-3 mt-auto">
                             <p class="small fw-bold text-dark mb-1 d-flex align-items-center gap-2">
                                 <span class="material-symbols-outlined text-success fs-6">verified_user</span>
-                                Verified Partners
+                                <?= __('verified_partners', 'Verified Partners') ?>
                             </p>
-                            <p class="small text-muted mb-0">All partners listed have undergone strict vetting protocols
-                                for trauma-informed care.</p>
+                            <p class="small text-muted mb-0">
+                                <?= __('verified_partners_desc', 'All partners listed have undergone strict vetting protocols for trauma-informed care.') ?>
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -107,10 +116,14 @@ rendercaseworkerNav();
                                 <div class="bg-white bg-opacity-90 backdrop-blur-sm p-3 rounded-3 shadow-sm"
                                     style="max-width: 280px; pointer-events: auto;">
                                     <p class="small fw-bold text-uppercase text-secondary mb-1"
-                                        style="letter-spacing: 0.5px;">Proximity Mapping</p>
-                                    <h5 class="fw-bold text-primary mb-1">Nearby Services</h5>
-                                    <p class="small text-muted mb-0">3 Medical centers and 5 Legal clinics found within
-                                        10km of your current focal point.</p>
+                                        style="letter-spacing: 0.5px;">
+                                        <?= __('proximity_mapping', 'Proximity Mapping') ?></p>
+                                    <h5 class="fw-bold text-primary mb-1">
+                                        <?= __('nearby_services', 'Nearby Services') ?>
+                                    </h5>
+                                    <p class="small text-muted mb-0">
+                                        <?= __('nearby_services_desc', '3 Medical centers and 5 Legal clinics found within 10km of your current focal point.') ?>
+                                    </p>
                                 </div>
                                 <div class="bg-primary text-white p-2 rounded-circle shadow-sm"
                                     style="pointer-events: auto; cursor: pointer;">
@@ -125,20 +138,21 @@ rendercaseworkerNav();
             <!-- Available Partners Header -->
             <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
                 <div>
-                    <h2 class="h3 fw-bold text-dark">Available Partners</h2>
-                    <p class="text-muted mb-0">Showing <?= count($organizations ?? []) ?> verified organizations in your
-                        county</p>
+                    <h2 class="h3 fw-bold text-dark"><?= __('available_partners', 'Available Partners') ?></h2>
+                    <p class="text-muted mb-0">
+                        <?= sprintf(__('showing_verified_orgs', 'Showing %d verified organizations in your county'), count($organizations ?? [])) ?>
+                    </p>
                 </div>
                 <div class="d-flex gap-2 mt-2 mt-sm-0">
                     <button
                         class="btn btn-light border-0 shadow-sm d-flex align-items-center gap-1 px-3 py-2 rounded-3">
                         <span class="material-symbols-outlined fs-6">sort</span>
-                        <span class="small fw-semibold">Distance</span>
+                        <span class="small fw-semibold"><?= __('distance', 'Distance') ?></span>
                     </button>
                     <button
                         class="btn btn-light border-0 shadow-sm d-flex align-items-center gap-1 px-3 py-2 rounded-3">
                         <span class="material-symbols-outlined fs-6">grid_view</span>
-                        <span class="small fw-semibold">Layout</span>
+                        <span class="small fw-semibold"><?= __('layout', 'Layout') ?></span>
                     </button>
                 </div>
             </div>
@@ -185,14 +199,16 @@ rendercaseworkerNav();
                                         <?= esc($org->org_email) ?>
                                     </div>
                                 </div>
-                                <button class="btn btn-primary w-100 rounded-pill fw-semibold py-2 mt-auto">Refer
-                                    Survivor</button>
+                                <button
+                                    class="btn btn-primary w-100 rounded-pill fw-semibold py-2 mt-auto"><?= __('refer_survivor', 'Refer Survivor') ?></button>
                             </div>
                         </div>
                     <?php endforeach; ?>
                 <?php else: ?>
                     <div class="col-12 text-center py-5">
-                        <p class="text-muted">No verified partners found in your county yet.</p>
+                        <p class="text-muted">
+                            <?= __('no_verified_partners', 'No verified partners found in your county yet.') ?>
+                        </p>
                     </div>
                 <?php endif; ?>
             </div>
@@ -211,26 +227,27 @@ rendercaseworkerNav();
                                 </div>
                             </div>
                             <div class="col-md-8">
-                                <h2 class="h3 fw-bold text-dark mb-3">Our Integrity Commitment</h2>
-                                <p class="text-muted fs-6 mb-4">The Sanctuary Ethos ensures that every partner in our
-                                    directory adheres to the highest standards of confidentiality, trauma-informed care,
-                                    and survivor-centered response. If you encounter any issues with a partner, please
-                                    report it immediately via the Guardian portal.</p>
+                                <h2 class="h3 fw-bold text-dark">
+                                    <?= __('our_integrity_commitment', 'Our Integrity Commitment') ?>
+                                </h2>
+                                <p class="text-muted fs-6 mb-4">
+                                    <?= __('our_integrity_commitment_desc', 'The Sanctuary Ethos ensures that every partner in our directory adheres to the highest standards of confidentiality, trauma-informed care, and survivor-centered response. If you encounter any issues with a partner, please report it immediately via the Guardian portal.') ?>
+                                </p>
                                 <div class="d-flex flex-wrap gap-3">
                                     <div
                                         class="d-flex align-items-center gap-2 px-3 py-2 bg-white rounded-pill shadow-sm small fw-semibold text-secondary">
                                         <span class="material-symbols-outlined text-success fs-6">check_circle</span>
-                                        Vetted Identity
+                                        <?= __('vetted_identity', 'Vetted Identity') ?>
                                     </div>
                                     <div
                                         class="d-flex align-items-center gap-2 px-3 py-2 bg-white rounded-pill shadow-sm small fw-semibold text-secondary">
                                         <span class="material-symbols-outlined text-success fs-6">check_circle</span>
-                                        Privacy Compliant
+                                        <?= __('privacy_compliant', 'Privacy Compliant') ?>
                                     </div>
                                     <div
                                         class="d-flex align-items-center gap-2 px-3 py-2 bg-white rounded-pill shadow-sm small fw-semibold text-secondary">
                                         <span class="material-symbols-outlined text-success fs-6">check_circle</span>
-                                        24/7 Monitoring
+                                        <?= __('monitoring_24_7', '24/7 Monitoring') ?>
                                     </div>
                                 </div>
                             </div>

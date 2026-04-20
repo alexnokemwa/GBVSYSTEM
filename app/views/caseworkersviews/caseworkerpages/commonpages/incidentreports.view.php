@@ -21,13 +21,16 @@ rendercaseworkerNav();
                 data-bs-target="#mobileSidebar" data-bs-toggle="offcanvas" type="button">
                 <span class="material-symbols-outlined fs-2">menu</span>
             </button>
-            <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">Incident Reports Triage</h2>
-            <h2 class="h6 fw-bold mb-0 text-primary d-sm-none">Triage</h2>
+            <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">
+                <?= __('incident_reports_triage_label', 'Incident Reports Triage') ?>
+            </h2>
+            <h2 class="h6 fw-bold mb-0 text-primary d-sm-none"><?= __('incident_reports_triage_short', 'Triage') ?></h2>
         </div>
         <div class="d-flex align-items-center gap-2 gap-md-4">
             <div class="search-bar d-none d-md-flex align-items-center">
                 <span class="material-symbols-outlined text-muted fs-5">search</span>
-                <input class="form-control form-control-sm" placeholder="Search case ID..." type="text" />
+                <input class="form-control form-control-sm"
+                    placeholder="<?= __('search_case_id', 'Search case ID...') ?>" type="text" />
             </div>
             <div class="d-flex align-items-center gap-2 gap-md-3">
                 <button class="btn p-0 text-muted border-0"><span
@@ -47,9 +50,11 @@ rendercaseworkerNav();
 
             <!-- Header Section -->
             <div class="mb-4 mb-lg-5">
-                <h1 class="display-6 fw-bold text-dark">Incident Reports Triage</h1>
-                <p class="text-muted mt-2 fs-5">Real-time surveillance and rapid response coordination for Kenya
-                    regions.</p>
+                <h1 class="display-6 fw-bold text-dark"><?= __('incident_reports_triage', 'Incident Reports Triage') ?>
+                </h1>
+                <p class="text-muted mt-2 fs-5">
+                    <?= __('incident_reports_triage_desc', 'Real-time surveillance and rapid response coordination for Kenya regions.') ?>
+                </p>
             </div>
 
             <!-- Triage Bento Grid - 3 Cards -->
@@ -60,12 +65,14 @@ rendercaseworkerNav();
                         style="border-radius: 0.75rem; background-color: #fce4e4; border-left: 6px solid #dc3545;">
                         <div class="d-flex justify-content-between align-items-start mb-3">
                             <span class="material-symbols-outlined text-danger" style="font-size: 2rem;">warning</span>
-                            <span class="badge bg-danger px-3 py-1 rounded-pill small fw-bold">URGENT</span>
+                            <span
+                                class="badge bg-danger px-3 py-1 rounded-pill small fw-bold"><?= __('urgent', 'URGENT') ?></span>
                         </div>
-                        <h5 class="fw-bold text-dark mb-1">Critical Priority</h5>
+                        <h5 class="fw-bold text-dark mb-1"><?= __('critical_priority', 'Critical Priority') ?></h5>
                         <p class="display-4 fw-bold text-dark mt-1 mb-1"><?= sprintf("%02d", $stats['critical'] ?? 0) ?>
                         </p>
-                        <p class="small text-dark opacity-75 mb-0">Unassigned high-risk cases in your area.</p>
+                        <p class="small text-dark opacity-75 mb-0">
+                            <?= __('unassigned_high_risk_cases', 'Unassigned high-risk cases in your area.') ?></p>
                     </div>
                 </div>
 
@@ -77,10 +84,13 @@ rendercaseworkerNav();
                             <span class="material-symbols-outlined text-primary"
                                 style="font-size: 2rem;">pending_actions</span>
                         </div>
-                        <h5 class="fw-bold text-dark mb-1">Pending Triage</h5>
+                        <h5 class="fw-bold text-dark mb-1"><?= __('pending_triage', 'Pending Triage') ?></h5>
                         <p class="display-4 fw-bold text-primary mt-1 mb-1">
-                            <?= sprintf("%02d", $stats['pending'] ?? 0) ?></p>
-                        <p class="small text-muted mb-0">Cases awaiting review in your locality.</p>
+                            <?= sprintf("%02d", $stats['pending'] ?? 0) ?>
+                        </p>
+                        <p class="small text-muted mb-0">
+                            <?= __('pending_triage_desc', 'Cases awaiting review in your locality.') ?>
+                        </p>
                     </div>
                 </div>
 
@@ -92,10 +102,12 @@ rendercaseworkerNav();
                             <span class="material-symbols-outlined text-success"
                                 style="font-size: 2rem; font-variation-settings: 'FILL' 1;">check_circle</span>
                         </div>
-                        <h5 class="fw-bold text-dark mb-1">Resolved Today</h5>
+                        <h5 class="fw-bold text-dark mb-1"><?= __('resolved_today', 'Resolved Today') ?></h5>
                         <p class="display-4 fw-bold text-dark mt-1 mb-1"><?= sprintf("%02d", $stats['resolved'] ?? 0) ?>
                         </p>
-                        <p class="small text-dark opacity-75 mb-0">Successfully closed cases in your region.</p>
+                        <p class="small text-dark opacity-75 mb-0">
+                            <?= __('resolved_today_desc', 'Successfully closed cases in your region.') ?>
+                        </p>
                     </div>
                 </div>
             </div>
@@ -107,23 +119,23 @@ rendercaseworkerNav();
                     <div class="card border-0 shadow-sm" style="border-radius: 1rem;">
                         <div
                             class="card-header bg-white border-0 pt-4 pb-3 px-4 d-flex flex-wrap justify-content-between align-items-center">
-                            <h5 class="fw-bold mb-0">Incoming Pipeline</h5>
+                            <h5 class="fw-bold mb-0"><?= __('incoming_pipeline', 'Incoming Pipeline') ?></h5>
                             <button
                                 class="btn btn-link text-primary text-decoration-none fw-semibold d-flex align-items-center gap-1 p-0">
                                 <span class="material-symbols-outlined fs-6">filter_list</span>
-                                Filter View
+                                <?= __('filter_view', 'Filter View') ?>
                             </button>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-hover align-middle mb-0">
                                 <thead class="bg-light">
                                     <tr class="small text-muted fw-semibold">
-                                        <th class="ps-4 py-3 border-0">Reporter ID</th>
-                                        <th class="px-3 py-3 border-0">Category</th>
-                                        <th class="px-3 py-3 border-0">Location</th>
-                                        <th class="px-3 py-3 border-0">Priority</th>
-                                        <th class="px-3 py-3 border-0">Time</th>
-                                        <th class="pe-4 py-3 border-0">Action</th>
+                                        <th class="ps-4 py-3 border-0"><?= __('reporter_id', 'Reporter ID') ?></th>
+                                        <th class="px-3 py-3 border-0"><?= __('category', 'Category') ?></th>
+                                        <th class="px-3 py-3 border-0"><?= __('location', 'Location') ?></th>
+                                        <th class="px-3 py-3 border-0"><?= __('priority', 'Priority') ?></th>
+                                        <th class="px-3 py-3 border-0"><?= __('time', 'Time') ?></th>
+                                        <th class="pe-4 py-3 border-0"><?= __('action', 'Action') ?></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -148,17 +160,19 @@ rendercaseworkerNav();
                                                         style="font-size: 0.65rem;"><?= $priority ?></span>
                                                 </td>
                                                 <td class="px-3 py-3 text-muted small">
-                                                    <?= date("M d, H:i", strtotime($case->incident_date)) ?></td>
+                                                    <?= date("M d, H:i", strtotime($case->incident_date)) ?>
+                                                </td>
                                                 <td class="pe-4 py-3">
                                                     <button
-                                                        class="btn btn-link text-primary text-decoration-none fw-semibold p-0">Review</button>
+                                                        class="btn btn-link text-primary text-decoration-none fw-semibold p-0"><?= __('review', 'Review') ?></button>
                                                 </td>
                                             </tr>
                                         <?php endforeach; ?>
                                     <?php else: ?>
                                         <tr>
-                                            <td colspan="6" class="text-center py-5 text-muted small">No incidents reported
-                                                in your locality.</td>
+                                            <td colspan="6" class="text-center py-5 text-muted small">
+                                                <?= __('no_incidents_reported', 'No incidents reported in your locality.') ?>
+                                            </td>
                                         </tr>
                                     <?php endif; ?>
                                 </tbody>
@@ -174,7 +188,7 @@ rendercaseworkerNav();
                         <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 1rem;">
                             <div
                                 class="bg-light px-4 py-3 d-flex justify-content-between align-items-center border-bottom">
-                                <h6 class="fw-bold mb-0">Geographic Hotspots</h6>
+                                <h6 class="fw-bold mb-0"><?= __('geographic_hotspots', 'Geographic Hotspots') ?></h6>
                                 <span class="material-symbols-outlined text-primary">my_location</span>
                             </div>
                             <div class="position-relative" style="height: 180px;">
@@ -183,18 +197,19 @@ rendercaseworkerNav();
                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP981rOQWJ0sTGnqJZSJHTsUmWE0HczV251QkyZ_EzwJWpoELwzj7Ra7cyNLQ0aUi369qDCOejKsPHYzQWBI0W44xsfCsIqARNr1sRzMc4cU2ayAzrIGC6rcAcaoWy7WZ0GBH4oOdtzIEL4K8dfbxDPvWTjDfI4oRvUlngoyj0lVTtbenFxJBSV7jnCyrk8wzDL5o5tI-FFZYnHPzCwhJ0IW5u3OWhGBY_EJqkyuidHnBuLAK7moV41R2DZMHhqjuyq1Q9yx6CUXwY" />
                                 <div
                                     class="position-absolute bottom-0 start-0 m-3 bg-white bg-opacity-90 backdrop-blur-sm px-3 py-1 rounded-pill small fw-bold text-primary shadow-sm">
-                                    Live Intel Feed</div>
+                                    <?= __('live_intel_feed', 'Live Intel Feed') ?>
+                                </div>
                             </div>
                             <div class="p-4">
                                 <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <span class="small fw-medium">Nairobi West</span>
+                                    <span class="small fw-medium"><?= __('nairobi_west', 'Nairobi West') ?></span>
                                     <div class="bg-light rounded-pill overflow-hidden"
                                         style="width: 100px; height: 6px;">
                                         <div class="bg-danger h-100 rounded-pill" style="width: 85%;"></div>
                                     </div>
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <span class="small fw-medium">Coast Region</span>
+                                    <span class="small fw-medium"><?= __('coast_region', 'Coast Region') ?></span>
                                     <div class="bg-light rounded-pill overflow-hidden"
                                         style="width: 100px; height: 6px;">
                                         <div class="bg-primary h-100 rounded-pill" style="width: 40%;"></div>
@@ -207,7 +222,7 @@ rendercaseworkerNav();
                         <div class="card border-0 shadow-sm p-4" style="border-radius: 1rem;">
                             <h6 class="fw-bold mb-3 d-flex align-items-center gap-2">
                                 <span class="material-symbols-outlined text-success">verified_user</span>
-                                Staffing Readiness
+                                <?= __('staffing_readiness', 'Staffing Readiness') ?>
                             </h6>
                             <div class="d-flex flex-column gap-3">
                                 <!-- Counseling Team -->
@@ -217,8 +232,11 @@ rendercaseworkerNav();
                                         <span class="material-symbols-outlined text-success">psychology</span>
                                     </div>
                                     <div class="flex-grow-1">
-                                        <p class="small fw-bold mb-0">Counseling Team</p>
-                                        <p class="small text-muted mb-0">12 Active / 4 Standby</p>
+                                        <p class="small fw-bold mb-0"><?= __('counseling_team', 'Counseling Team') ?>
+                                        </p>
+                                        <p class="small text-muted mb-0">
+                                            <?= __('counseling_team_status', '12 Active / 4 Standby') ?>
+                                        </p>
                                     </div>
                                     <div class="bg-success rounded-circle" style="width: 8px; height: 8px;"></div>
                                 </div>
@@ -229,8 +247,10 @@ rendercaseworkerNav();
                                         <span class="material-symbols-outlined text-primary">gavel</span>
                                     </div>
                                     <div class="flex-grow-1">
-                                        <p class="small fw-bold mb-0">Legal Aid</p>
-                                        <p class="small text-muted mb-0">5 Active / 2 Standby</p>
+                                        <p class="small fw-bold mb-0"><?= __('legal_aid', 'Legal Aid') ?></p>
+                                        <p class="small text-muted mb-0">
+                                            <?= __('legal_aid_status', '5 Active / 2 Standby') ?>
+                                        </p>
                                     </div>
                                     <div class="bg-success rounded-circle" style="width: 8px; height: 8px;"></div>
                                 </div>
@@ -241,15 +261,18 @@ rendercaseworkerNav();
                                         <span class="material-symbols-outlined text-secondary">local_hospital</span>
                                     </div>
                                     <div class="flex-grow-1">
-                                        <p class="small fw-bold mb-0">Emergency Medics</p>
-                                        <p class="small text-danger mb-0">Critical Shortage: 0 Active</p>
+                                        <p class="small fw-bold mb-0"><?= __('emergency_medics', 'Emergency Medics') ?>
+                                        </p>
+                                        <p class="small text-danger mb-0">
+                                            <?= __('critical_shortage', 'Critical Shortage: 0 Active') ?>
+                                        </p>
                                     </div>
                                     <div class="bg-danger rounded-circle" style="width: 8px; height: 8px;"></div>
                                 </div>
                             </div>
                             <button
                                 class="btn btn-link text-primary text-decoration-none fw-semibold small mt-4 p-0 w-100 text-center">
-                                Request Backup Support
+                                <?= __('request_backup_support', 'Request Backup Support') ?>
                             </button>
                         </div>
                     </div>

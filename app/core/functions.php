@@ -428,3 +428,33 @@ function rendercaseworkerFooter()
         echo "Footer file not found: " . $caseworkerfooter;
     }
 }
+
+
+/** Language translation support **/
+function load_language()
+{
+    $ses = new app\models\Session();
+    $lang = $ses->get('LANGUAGE', 'en');
+
+    $file = "../app/languages/" . $lang . ".php";
+    if (file_exists($file)) {
+        $GLOBALS['LANGUAGE_DATA'] = include $file;
+    } else {
+        $GLOBALS['LANGUAGE_DATA'] = include "../app/languages/en.php";
+    }
+}
+
+function __($key, $default = '')
+{
+    if (isset($GLOBALS['LANGUAGE_DATA'][$key])) {
+        return $GLOBALS['LANGUAGE_DATA'][$key];
+    }
+
+    return !empty($default) ? $default : $key;
+}
+
+function set_language($lang)
+{
+    $ses = new app\models\Session();
+    $ses->set('LANGUAGE', $lang);
+}

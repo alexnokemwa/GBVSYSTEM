@@ -18,13 +18,15 @@ rendercaseworkerNav();
                 data-bs-target="#mobileSidebar" data-bs-toggle="offcanvas" type="button">
                 <span class="material-symbols-outlined fs-2">menu</span>
             </button>
-            <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">Forensic Registry</h2>
-            <h2 class="h6 fw-bold mb-0 text-primary d-sm-none">Registry</h2>
+            <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">
+                <?= __('forensic_registry', 'Forensic Registry') ?></h2>
+            <h2 class="h6 fw-bold mb-0 text-primary d-sm-none"><?= __('registry_short', 'Registry') ?></h2>
         </div>
         <div class="d-flex align-items-center gap-2 gap-md-4">
             <div class="search-bar d-none d-md-flex align-items-center">
                 <span class="material-symbols-outlined text-muted fs-5">search</span>
-                <input class="form-control form-control-sm" placeholder="Search case ID..." type="text" />
+                <input class="form-control form-control-sm"
+                    placeholder="<?= __('search_case_id', 'Search case ID...') ?>" type="text" />
             </div>
             <div class="d-flex align-items-center gap-2 gap-md-3">
                 <button class="btn p-0 text-muted border-0"><span
@@ -45,18 +47,20 @@ rendercaseworkerNav();
             <!-- Header Section -->
             <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 mb-lg-5">
                 <div>
-                    <h1 class="display-5 fw-bold text-dark mb-2">Forensic Registry</h1>
-                    <p class="text-muted" style="max-width: 600px;">Secure management of clinical examinations and
-                        medical-legal documentation for GBV survivors across the Kenya support network.</p>
+                    <h1 class="display-5 fw-bold text-dark mb-2"><?= __('forensic_registry', 'Forensic Registry') ?>
+                    </h1>
+                    <p class="text-muted" style="max-width: 600px;">
+                        <?= __('forensic_registry_desc', 'Secure management of clinical examinations and medical-legal documentation for GBV survivors across the Kenya support network.') ?>
+                    </p>
                 </div>
                 <div class="d-flex gap-2 mt-3 mt-sm-0">
                     <button class="btn btn-outline-secondary rounded-pill d-flex align-items-center gap-2 px-4 py-2">
                         <span class="material-symbols-outlined fs-6">filter_list</span>
-                        Filter
+                        <?= __('filter', 'Filter') ?>
                     </button>
                     <button class="btn btn-outline-secondary rounded-pill d-flex align-items-center gap-2 px-4 py-2">
                         <span class="material-symbols-outlined fs-6">download</span>
-                        Export CSV
+                        <?= __('export_csv', 'Export CSV') ?>
                     </button>
                 </div>
             </div>
@@ -68,10 +72,11 @@ rendercaseworkerNav();
                     <div class="card border-0 h-100 p-3 p-lg-4"
                         style="border-radius: 0.75rem; background-color: #f8f9fa;">
                         <div>
-                            <span class="small fw-semibold text-primary text-uppercase tracking-wide">Compliance
-                                Overview</span>
+                            <span
+                                class="small fw-semibold text-primary text-uppercase tracking-wide"><?= __('compliance_overview', 'Compliance Overview') ?></span>
                             <h3 class="display-6 fw-bold mt-2 mb-1"><?= $stats['compliance'] ?? 0 ?>%</h3>
-                            <p class="small text-muted">Documentation Accuracy Rate</p>
+                            <p class="small text-muted">
+                                <?= __('documentation_accuracy_rate', 'Documentation Accuracy Rate') ?></p>
                         </div>
                         <div class="mt-3">
                             <div class="bg-light rounded-pill overflow-hidden" style="height: 8px;">
@@ -89,10 +94,11 @@ rendercaseworkerNav();
                             style="width: 40px; height: 40px;">
                             <span class="material-symbols-outlined text-primary">assignment_turned_in</span>
                         </div>
-                        <p class="small text-muted fw-medium mb-1">Exams This Month</p>
+                        <p class="small text-muted fw-medium mb-1"><?= __('exams_this_month', 'Exams This Month') ?></p>
                         <h3 class="h2 fw-bold mb-1"><?= number_format($stats['exams_this_month'] ?? 0) ?></h3>
                         <p class="small text-success d-flex align-items-center gap-1 mb-0">
-                            <span class="material-symbols-outlined fs-6">trending_up</span> Local Activity
+                            <span class="material-symbols-outlined fs-6">trending_up</span>
+                            <?= __('local_activity', 'Local Activity') ?>
                         </p>
                     </div>
                 </div>
@@ -103,9 +109,10 @@ rendercaseworkerNav();
                             style="width: 40px; height: 40px;">
                             <span class="material-symbols-outlined text-warning">pending_actions</span>
                         </div>
-                        <p class="small text-muted fw-medium mb-1">Pending Reports</p>
+                        <p class="small text-muted fw-medium mb-1"><?= __('pending_reports', 'Pending Reports') ?></p>
                         <h3 class="h2 fw-bold mb-1"><?= $stats['pending'] ?? 0 ?></h3>
-                        <p class="small text-muted mb-0">Requires review from your area</p>
+                        <p class="small text-muted mb-0">
+                            <?= __('requires_review_from_your_area', 'Requires review from your area') ?></p>
                     </div>
                 </div>
             </div>
@@ -114,15 +121,15 @@ rendercaseworkerNav();
             <div class="card border-0 shadow-sm" style="border-radius: 1rem;">
                 <div
                     class="card-header bg-white border-0 pt-4 pb-3 px-4 d-flex flex-wrap justify-content-between align-items-center">
-                    <h5 class="fw-bold mb-0">Forensic Examination Logs</h5>
+                    <h5 class="fw-bold mb-0"><?= __('forensic_examination_logs', 'Forensic Examination Logs') ?></h5>
                     <div class="d-flex gap-3 mt-2 mt-sm-0">
                         <div class="d-flex align-items-center gap-2">
                             <span class="bg-success rounded-circle" style="width: 10px; height: 10px;"></span>
-                            <span class="small text-muted">Completed</span>
+                            <span class="small text-muted"><?= __('completed', 'Completed') ?></span>
                         </div>
                         <div class="d-flex align-items-center gap-2">
                             <span class="bg-primary rounded-circle" style="width: 10px; height: 10px;"></span>
-                            <span class="small text-muted">Processing</span>
+                            <span class="small text-muted"><?= __('processing', 'Processing') ?></span>
                         </div>
                     </div>
                 </div>
@@ -130,12 +137,13 @@ rendercaseworkerNav();
                     <table class="table table-hover align-middle mb-0">
                         <thead class="bg-light">
                             <tr class="small text-uppercase text-muted" style="letter-spacing: 0.5px;">
-                                <th class="ps-4 py-3 border-0 fw-semibold">Case ID</th>
-                                <th class="px-3 py-3 border-0 fw-semibold">Patient ID</th>
-                                <th class="px-3 py-3 border-0 fw-semibold">Exam Date</th>
-                                <th class="px-3 py-3 border-0 fw-semibold">Examiner</th>
-                                <th class="px-3 py-3 border-0 fw-semibold">Forensic Status</th>
-                                <th class="pe-4 py-3 border-0 fw-semibold text-end">Actions</th>
+                                <th class="ps-4 py-3 border-0 fw-semibold"><?= __('case_id', 'Case ID') ?></th>
+                                <th class="px-3 py-3 border-0 fw-semibold"><?= __('patient_id', 'Patient ID') ?></th>
+                                <th class="px-3 py-3 border-0 fw-semibold"><?= __('exam_date', 'Exam Date') ?></th>
+                                <th class="px-3 py-3 border-0 fw-semibold"><?= __('examiner', 'Examiner') ?></th>
+                                <th class="px-3 py-3 border-0 fw-semibold">
+                                    <?= __('forensic_status', 'Forensic Status') ?></th>
+                                <th class="pe-4 py-3 border-0 fw-semibold text-end"><?= __('actions', 'Actions') ?></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -174,8 +182,8 @@ rendercaseworkerNav();
                                 <?php endforeach; ?>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="6" class="text-center py-5 text-muted small">No forensic logs found in your
-                                        locality.</td>
+                                    <td colspan="6" class="text-center py-5 text-muted small">
+                                        <?= __('no_forensic_logs_found', 'No forensic logs found in your locality.') ?></td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>
@@ -183,8 +191,8 @@ rendercaseworkerNav();
                 </div>
                 <div
                     class="card-footer bg-white border-0 pt-3 pb-4 px-4 d-flex flex-wrap justify-content-between align-items-center">
-                    <span class="small text-muted mb-2 mb-sm-0">Showing <?= count($cases ?? []) ?> records in your
-                        locality</span>
+                    <span
+                        class="small text-muted mb-2 mb-sm-0"><?= sprintf(__('showing_records_in_locality', 'Showing %d records in your locality'), count($cases ?? [])) ?></span>
                     <div class="d-flex gap-1">
                         <button
                             class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center"
@@ -213,14 +221,15 @@ rendercaseworkerNav();
                     <div class="card border-0 text-white overflow-hidden position-relative"
                         style="border-radius: 1rem; background: linear-gradient(135deg, #0b5ed7 0%, #084298 100%);">
                         <div class="card-body p-4 p-lg-5 position-relative z-1">
-                            <h5 class="card-title fw-bold mb-2">Upload Chain of Custody</h5>
-                            <p class="card-text text-white-50 small mb-4" style="max-width: 280px;">Securely upload
-                                forensic evidence documentation directly to the national database with end-to-end
-                                encryption.</p>
+                            <h5 class="card-title fw-bold mb-2">
+                                <?= __('upload_chain_of_custody', 'Upload Chain of Custody') ?></h5>
+                            <p class="card-text text-white-50 small mb-4" style="max-width: 280px;">
+                                <?= __('upload_chain_of_custody_desc', 'Securely upload forensic evidence documentation directly to the national database with end-to-end encryption.') ?>
+                            </p>
                             <button
                                 class="btn btn-light text-primary fw-semibold rounded-pill d-flex align-items-center gap-2 px-4 py-2">
                                 <span class="material-symbols-outlined fs-6">cloud_upload</span>
-                                Secure Upload
+                                <?= __('secure_upload', 'Secure Upload') ?>
                             </button>
                         </div>
                         <span class="material-symbols-outlined position-absolute bottom-0 end-0 text-white opacity-10"
@@ -230,12 +239,14 @@ rendercaseworkerNav();
                 <div class="col-md-6">
                     <div class="card border-0 shadow-sm h-100" style="border-radius: 1rem; background-color: #e9ecef;">
                         <div class="card-body p-4 p-lg-5">
-                            <h5 class="card-title fw-bold text-dark mb-2">Medical Standards Wiki</h5>
-                            <p class="card-text text-muted small mb-4" style="max-width: 280px;">Access the latest
-                                guidelines for forensic photography and DNA sample preservation for GBV cases.</p>
+                            <h5 class="card-title fw-bold text-dark mb-2">
+                                <?= __('medical_standards_wiki', 'Medical Standards Wiki') ?></h5>
+                            <p class="card-text text-muted small mb-4" style="max-width: 280px;">
+                                <?= __('medical_standards_wiki_desc', 'Access the latest guidelines for forensic photography and DNA sample preservation for GBV cases.') ?>
+                            </p>
                             <button
                                 class="btn btn-link text-primary fw-semibold text-decoration-none p-0 d-flex align-items-center gap-1">
-                                Browse Guidelines
+                                <?= __('browse_guidelines', 'Browse Guidelines') ?>
                                 <span class="material-symbols-outlined fs-6">arrow_forward</span>
                             </button>
                         </div>
