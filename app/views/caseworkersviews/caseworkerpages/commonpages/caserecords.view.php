@@ -1,6 +1,54 @@
 <?php
 // reader caseworker header
+if (!function_exists('caseRecordStatusClasses')) {
+  function caseRecordStatusClasses($status)
+  {
+    $normalizedStatus = strtolower(trim((string) $status));
+
+    if ($normalizedStatus === 'closed') {
+      return ['text-success bg-success-subtle', 'bg-success'];
+    }
+
+    if (in_array($normalizedStatus, ['under review', 'under investigation', 'in progress', 'active'])) {
+      return ['text-primary bg-primary-subtle', 'bg-primary'];
+    }
+
+    return ['text-warning bg-warning-subtle', 'bg-warning'];
+  }
+}
+
 rendercaseworkerHeader();
+
+$reportCases = $all_cases ?? [];
+$reportCasesPayload = [];
+
+if (!empty($reportCases)) {
+  foreach ($reportCases as $reportCase) {
+    $reportStatus = $reportCase->status ?? 'Pending';
+    $normalizedReportStatus = strtolower(trim((string) $reportStatus));
+    $reportStatusGroup = 'Pending';
+
+    if ($normalizedReportStatus === 'closed') {
+      $reportStatusGroup = 'Resolved';
+    } elseif ($normalizedReportStatus !== 'pending') {
+      $reportStatusGroup = 'Under Review';
+    }
+
+    $reportCasesPayload[] = [
+      'case_number' => $reportCase->case_number ?? '',
+      'incident_date' => !empty($reportCase->incident_date) ? date("M d, Y", strtotime($reportCase->incident_date)) : 'N/A',
+      'incident_type' => $reportCase->incident_type ?? '',
+      'status' => $reportStatus,
+      'status_group' => $reportStatusGroup,
+      'latest_description' => $reportCase->latest_description ?? 'No updates recorded',
+      'county' => $reportCase->county ?? '',
+      'ward' => $reportCase->ward ?? '',
+      'village' => $reportCase->village ?? '',
+      'latitude' => $reportCase->latitude ?? '',
+      'longitude' => $reportCase->longitude ?? '',
+    ];
+  }
+}
 ?>
 <?php
 //<!-- Desktop Sidebar (Hidden on Mobile) -->
@@ -136,18 +184,33 @@ rendercaseworkerNav();
             </p>
           </div>
           <div class="d-flex gap-2 mt-3 mt-sm-0">
-            <button
-              class="btn btn-light border rounded-pill d-flex align-items-center gap-2 px-3 py-1 small fw-semibold">
-              <span class="material-symbols-outlined fs-6">filter_list</span> <?= __('filter', 'Filter') ?>
-            </button>
-            <button class="btn btn-primary rounded-pill px-4 py-1 small fw-bold shadow-sm">
+            <div class="dropdown">
+              <button
+                class="btn btn-light border rounded-pill d-flex align-items-center gap-2 px-3 py-1 small fw-semibold"
+                type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="material-symbols-outlined fs-6">filter_list</span> <?= __('filter', 'Filter') ?>
+              </button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#" onclick="filterCaseRecords('all'); return false;">All Cases</a>
+                </li>
+                <li><a class="dropdown-item" href="#" onclick="filterCaseRecords('Pending'); return false;">Pending</a>
+                </li>
+                <li><a class="dropdown-item" href="#" onclick="filterCaseRecords('Under Review'); return false;">Under
+                    Review</a></li>
+                <li><a class="dropdown-item" href="#"
+                    onclick="filterCaseRecords('Resolved'); return false;">Resolved</a></li>
+              </ul>
+            </div>
+            <button class="btn btn-primary rounded-pill px-4 py-1 small fw-bold shadow-sm" type="button"
+              onclick="generateSecureReport()">
               <?= __('generate_secure_report', 'Generate Secure Report') ?>
+            </button>
           </div>
 
           <!-- Table Container -->
           <div class="bg-white rounded-3 overflow-hidden">
             <div class="table-responsive">
-              <table class="table table-hover align-middle mb-0">
+              <table class="table table-hover align-middle mb-0" id="caseRecordsTable">
                 <thead class="bg-light">
                   <tr class="small text-muted text-uppercase fw-bold"
                     style="letter-spacing: 0.5px; font-size: 0.65rem;">
@@ -155,6 +218,7 @@ rendercaseworkerNav();
                     <th class="px-3 py-3 border-0"><?= __('victim_initials', 'Victim Initials') ?></th>
                     <th class="px-3 py-3 border-0"><?= __('incident_date', 'Incident Date') ?></th>
                     <th class="px-3 py-3 border-0"><?= __('category', 'Category') ?></th>
+                    <th class="px-3 py-3 border-0"><?= __('latest_update', 'Latest Update') ?></th>
                     <th class="px-3 py-3 border-0"><?= __('status', 'Status') ?></th>
                     <th class="pe-4 py-3 border-0 text-end"><?= __('actions', 'Actions') ?></th>
                   </tr>
@@ -162,13 +226,25 @@ rendercaseworkerNav();
                 <tbody>
                   <?php if (!empty($cases)): ?>
                     <?php foreach ($cases as $case): ?>
-                      <tr class="border-bottom">
+                      <?php
+                      [$statusClass, $bulletClass] = caseRecordStatusClasses($case->status ?? 'Pending');
+                      $latestDescription = $case->latest_description ?? 'No updates recorded';
+                      $truncatedDescription = strlen($latestDescription) > 70 ? substr($latestDescription, 0, 70) . '...' : $latestDescription;
+                      $normalizedStatus = strtolower(trim((string) ($case->status ?? 'Pending')));
+                      $filterStatus = 'Pending';
+                      if ($normalizedStatus === 'closed') {
+                        $filterStatus = 'Resolved';
+                      } elseif ($normalizedStatus !== 'pending') {
+                        $filterStatus = 'Under Review';
+                      }
+                      ?>
+                      <tr class="border-bottom" data-status="<?= esc($filterStatus) ?>">
                         <td class="ps-4 py-3 font-monospace small fw-semibold text-primary"><?= esc($case->case_number) ?>
                         </td>
                         <td class="px-3 py-3 small fw-medium">
                           <?php
                           // Simple initials generator or just use a placeholder if name isn't available
-                          echo "V.I.";
+                          echo "none";
                           ?>
                         </td>
                         <td class="px-3 py-3 small text-muted"><?= date("M d, Y", strtotime($case->incident_date)) ?></td>
@@ -176,18 +252,10 @@ rendercaseworkerNav();
                           <span
                             class="badge bg-light text-secondary rounded-pill px-3 py-1 small fw-semibold"><?= strtoupper(esc($case->incident_type)) ?></span>
                         </td>
+                        <td class="px-3 py-3 small text-muted">
+                          <?= esc($truncatedDescription) ?>
+                        </td>
                         <td class="px-3 py-3">
-                          <?php
-                          $statusClass = 'text-warning bg-warning-subtle';
-                          $bulletClass = 'bg-warning';
-                          if ($case->status == 'Resolved') {
-                            $statusClass = 'text-success bg-success-subtle';
-                            $bulletClass = 'bg-success';
-                          } elseif ($case->status == 'Under Review') {
-                            $statusClass = 'text-primary bg-primary-subtle';
-                            $bulletClass = 'bg-primary';
-                          }
-                          ?>
                           <span
                             class="d-inline-flex align-items-center gap-1 small fw-semibold <?= $statusClass ?> px-3 py-1 rounded-pill">
                             <span class="<?= $bulletClass ?> rounded-circle" style="width: 6px; height: 6px;"></span>
@@ -203,7 +271,7 @@ rendercaseworkerNav();
                     <?php endforeach; ?>
                   <?php else: ?>
                     <tr>
-                      <td colspan="6" class="text-center py-5 text-muted small">
+                      <td colspan="7" class="text-center py-5 text-muted small">
                         <?= __('no_cases_found', 'No cases found in your locality.') ?>
                       </td>
                     </tr>
@@ -216,23 +284,17 @@ rendercaseworkerNav();
           <!-- Pagination -->
           <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 px-2">
             <span
-              class="small text-muted mb-2 mb-sm-0"><?= sprintf(__('showing_cases_in_locality', 'Showing %d cases in your locality'), count($cases ?? [])) ?></span>
-            <div class="d-flex gap-1">
-              <button class="btn btn-light border rounded-3 d-flex align-items-center justify-content-center"
-                style="width: 32px; height: 32px;">
-                <span class="material-symbols-outlined fs-6">chevron_left</span>
-              </button>
-              <button class="btn btn-primary rounded-3 d-flex align-items-center justify-content-center mx-1 shadow-sm"
-                style="width: 32px; height: 32px;">1</button>
-              <button class="btn btn-light border rounded-3 d-flex align-items-center justify-content-center"
-                style="width: 32px; height: 32px;">2</button>
-              <button class="btn btn-light border rounded-3 d-flex align-items-center justify-content-center"
-                style="width: 32px; height: 32px;">3</button>
-              <button class="btn btn-light border rounded-3 d-flex align-items-center justify-content-center"
-                style="width: 32px; height: 32px;">
-                <span class="material-symbols-outlined fs-6">chevron_right</span>
-              </button>
-            </div>
+              class="small text-muted mb-2 mb-sm-0"><?= sprintf(__('showing_cases_in_locality', 'Showing %d cases in your locality'), $total_cases ?? count($cases ?? [])) ?></span>
+            <?php if (!empty($pager)): ?>
+              <div>
+                <?php
+                $pager->ul_class = 'pagination mb-0';
+                $pager->li_class = 'page-item';
+                $pager->a_class = 'page-link';
+                $pager->display(count($cases ?? []));
+                ?>
+              </div>
+            <?php endif; ?>
           </div>
         </div>
 
@@ -255,6 +317,134 @@ rendercaseworkerNav();
       </div>
     </div>
 </main>
+<script>
+  const secureReportCases = <?= json_encode($reportCasesPayload, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
+
+  function filterCaseRecords(status) {
+    const rows = document.querySelectorAll('#caseRecordsTable tbody tr[data-status]');
+
+    rows.forEach((row) => {
+      if (status === 'all' || row.dataset.status === status) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function generateSecureReport() {
+    const reportWindow = window.open('', '_blank', 'width=1100,height=800');
+    if (!reportWindow) {
+      alert('Unable to open the report window. Please allow pop-ups and try again.');
+      return;
+    }
+
+    const totalCases = secureReportCases.length;
+    const pendingCases = secureReportCases.filter((item) => item.status_group === 'Pending').length;
+    const resolvedCases = secureReportCases.filter((item) => item.status_group === 'Resolved').length;
+    const underReviewCases = secureReportCases.filter((item) => item.status_group === 'Under Review').length;
+
+    const rowsHtml = secureReportCases.length
+      ? secureReportCases.map((item) => `
+          <tr>
+            <td>${escapeHtml(item.case_number)}</td>
+            <td>${escapeHtml(item.incident_date)}</td>
+            <td>${escapeHtml(item.incident_type)}</td>
+            <td>${escapeHtml(item.status)}</td>
+            <td>${escapeHtml(item.latest_description)}</td>
+            <td>${escapeHtml([item.village, item.ward, item.county].filter(Boolean).join(', '))}
+              <div style="margin-top:6px; font-size:12px; color:#64748b;">
+                ${item.latitude && item.longitude
+                  ? 'Available coordinates login required'
+                  : 'No coordinates found'}
+              </div>
+            </td>
+          </tr>
+        `).join('')
+      : `<tr><td colspan="6" style="text-align:center; color:#64748b;">No cases found in this locality.</td></tr>`;
+
+    reportWindow.document.write(`
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <title>Secure Case Report</title>
+        <style>
+          body { font-family: Arial, sans-serif; margin: 32px; color: #0f172a; }
+          .header { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-bottom:24px; }
+          .title { font-size: 28px; font-weight: 700; margin: 0 0 8px; }
+          .subtitle { color:#475569; margin:0; }
+          .badge { display:inline-block; padding:6px 12px; border-radius:999px; background:#dbeafe; color:#1d4ed8; font-weight:700; font-size:12px; text-transform:uppercase; }
+          .summary { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin:24px 0; }
+          .card { border:1px solid #e2e8f0; border-radius:16px; padding:16px; background:#f8fafc; }
+          .card-label { font-size:12px; text-transform:uppercase; color:#64748b; font-weight:700; margin-bottom:8px; }
+          .card-value { font-size:28px; font-weight:700; }
+          table { width:100%; border-collapse:collapse; margin-top:24px; }
+          th, td { border:1px solid #e2e8f0; padding:12px; text-align:left; vertical-align:top; }
+          th { background:#f8fafc; font-size:12px; text-transform:uppercase; letter-spacing:0.05em; color:#475569; }
+          .footer { margin-top:24px; color:#64748b; font-size:12px; }
+          @media print {
+            body { margin: 16px; }
+          }
+        </style>
+      </head>
+      <body>
+        <div class="header">
+          <div>
+            <p class="badge">Secure Case Report</p>
+            <h1 class="title">Case Records Repository Printout</h1>
+            <p class="subtitle">Generated on ${escapeHtml(new Date().toLocaleString())}</p>
+          </div>
+          <div>
+            <button onclick="window.print()">Print Report</button>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div class="card">
+            <div class="card-label">Pending Cases</div>
+            <div class="card-value">${pendingCases}</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Resolved Cases</div>
+            <div class="card-value">${resolvedCases}</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Under Review</div>
+            <div class="card-value">${underReviewCases}</div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Case ID</th>
+              <th>Incident Date</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Latest Update</th>
+              <th>Location</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+
+        <p class="footer">This document is intended for authorized caseworkers and reflects the latest case updates available at generation time.</p>
+      </body>
+      </html>
+    `);
+    reportWindow.document.close();
+  }
+</script>
 <?php
 
 rendercaseworkerFooter();

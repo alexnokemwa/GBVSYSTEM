@@ -407,6 +407,20 @@
         myModal.show();
     }
 
+    function getStatusPillClass(status) {
+        const normalizedStatus = (status || '').trim().toLowerCase();
+
+        if (['closed', 'resolved'].includes(normalizedStatus)) {
+            return 'status-closed';
+        }
+
+        if (['in progress', 'under investigation', 'active'].includes(normalizedStatus)) {
+            return 'status-in-progress';
+        }
+
+        return 'status-pending';
+    }
+
     async function showCaseDetails(caseId) {
         // Show loading state or modal immediately
         const modalEl = document.getElementById('caseDetailsModal');
@@ -430,11 +444,19 @@
             }
 
             // Fill basic info
+            const latestUpdate = data.latest_update || (data.updates && data.updates.length > 0 ? data.updates[0] : null);
             document.getElementById('detail_case_number').innerText = data.case_number;
             document.getElementById('detail_incident_type').innerText = data.incident_type;
             document.getElementById('detail_date').innerText = data.created_at_fmt;
-            document.getElementById('detail_location').innerText = (data.village || '') + ', ' + (data.ward || '') + ', ' + (data.county || '');
-            document.getElementById('detail_description').innerText = data.description;
+            document.getElementById('detail_location').innerText = (data.village || '') + ', ' + (data.ward || '') + ', ' + (data.county || '') + ', ' + (data.latitude || '') + ', ' + (data.longitude || '');
+            document.getElementById('detail_description').innerText = latestUpdate?.update_description || data.description || 'No description available.';
+
+            const statusBadge = document.getElementById('detail_status_badge');
+            if (latestUpdate?.status) {
+                statusBadge.innerHTML = `<span class="status-pill ${getStatusPillClass(latestUpdate.status)}">${latestUpdate.status}</span>`;
+            } else {
+                statusBadge.innerHTML = '';
+            }
 
             // Timeline
             let timelineHtml = '';
@@ -459,6 +481,75 @@
             alert('Failed to fetch case details.');
         }
     }
+
+    function openManageModal(caseId) {
+        document.getElementById('manage_case_id').value = caseId;
+        var myModal = new bootstrap.Modal(document.getElementById('manageCaseModal'));
+        myModal.show();
+    }
+
+    function filterCases(priority) {
+        const rows = document.querySelectorAll('#newCasesTable tbody tr');
+        rows.forEach(row => {
+            if (priority === 'all') {
+                row.style.display = '';
+            } else {
+                const priorityCell = row.querySelector('td:nth-child(5)'); // Assuming priority is 5th column
+                if (priorityCell) {
+                    const priorityText = priorityCell.textContent.trim();
+                    if (priorityText === priority) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            }
+        });
+    }
+
+    // Function to update active investigations stream
+    async function updateActiveInvestigationsStream() {
+        const activeRows = document.querySelectorAll('#activeInvestigationsTable tbody tr');
+        if (activeRows.length === 0) return;
+
+        for (const row of activeRows) {
+            const caseId = row.querySelector('td:first-child').getAttribute('data-caseid');
+            if (!caseId) continue;
+
+            try {
+                const response = await fetch('<?= ROOTCASEWORKERS ?>/police/get_case_updates/' + caseId);
+                const data = await response.json();
+
+                if (data.success && data.updates.length > 0) {
+                    const latestUpdate = data.updates[0]; // Most recent update
+
+                    // Update status
+                    const statusCell = row.querySelector('td:nth-child(2) .status-pill');
+                    if (statusCell) {
+                        statusCell.textContent = latestUpdate.status;
+                        statusCell.className = 'status-pill ' + getStatusPillClass(latestUpdate.status);
+                    }
+
+                    // Update latest update description
+                    const updateCell = row.querySelector('td:nth-child(3)');
+                    if (updateCell) {
+                        const truncatedDesc = latestUpdate.update_description.length > 50
+                            ? latestUpdate.update_description.substring(0, 50) + '...'
+                            : latestUpdate.update_description;
+                        updateCell.textContent = truncatedDesc;
+                    }
+                }
+            } catch (error) {
+                console.error('Error updating case:', caseId, error);
+            }
+        }
+    }
+
+    // Start the update stream when page loads
+    document.addEventListener('DOMContentLoaded', function () {
+        // Update every 30 seconds
+        setInterval(updateActiveInvestigationsStream, 30000);
+    });
 </script>
 
 <!-- Case Details Modal -->
@@ -514,6 +605,44 @@
                 <button type="button" class="btn btn-secondary fw-bold px-4 rounded-pill"
                     data-bs-dismiss="modal">Close</button>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Manage Case Modal -->
+<div class="modal fade" id="manageCaseModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-police-blue text-white border-0 py-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="material-symbols-outlined">manage_accounts</span>
+                    <h5 class="modal-title fw-bold">Manage Case</h5>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <form action="<?= ROOTCASEWORKERS ?>/police/update_case" method="POST">
+                <input type="hidden" name="caseid" id="manage_case_id">
+                <div class="modal-body p-4">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">Update Description</label>
+                        <textarea class="form-control" name="update_description" rows="4"
+                            placeholder="Describe the update..." required></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">Status</label>
+                        <select class="form-select" name="status">
+                            <option value="Active">Active investigation</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-4 pt-0">
+                    <button type="button" class="btn btn-light-soft fw-bold px-4"
+                        data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary fw-bold px-4">Update Case</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>

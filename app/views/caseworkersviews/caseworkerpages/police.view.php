@@ -1,6 +1,23 @@
 <?php
 
 rendercaseworkerHeader();
+
+if (!function_exists('policeStatusPillClass')) {
+  function policeStatusPillClass($status)
+  {
+    $normalizedStatus = strtolower(trim((string) $status));
+
+    if (in_array($normalizedStatus, ['closed', 'resolved'])) {
+      return 'status-closed';
+    }
+
+    if (in_array($normalizedStatus, ['in progress', 'under investigation', 'active'])) {
+      return 'status-in-progress';
+    }
+
+    return 'status-pending';
+  }
+}
 ?>
 <!-- FAB -->
 <?php
@@ -109,18 +126,30 @@ rendercaseworkerNav();
         <h5 class="mb-0 fw-bold"><?= __('new_incoming_cases', 'New Incoming Cases') ?></h5>
         <div class="d-flex align-items-center gap-2 gap-md-3">
           <span
-            class="badge badge-pending rounded-pill py-2 px-3"><?= sprintf(__('%d_pending', '%d PENDING'), count($data['new_cases'] ?? [])) ?></span>
-          <span class="material-symbols-outlined text-muted cursor-pointer">filter_list</span>
+            class="badge badge-pending rounded-pill py-2 px-3"><?= sprintf(__('%d_pending', '%d PENDING'), $data['new_cases_total'] ?? count($data['new_cases'] ?? [])) ?></span>
+          <div class="dropdown">
+            <button class="btn btn-light btn-sm border-0 p-1" type="button" id="filterDropdown"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="material-symbols-outlined text-muted">filter_list</span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="filterDropdown">
+              <li><a class="dropdown-item" href="#" onclick="filterCases('all')">All Cases</a></li>
+              <li><a class="dropdown-item" href="#" onclick="filterCases('Critical')">Critical Priority</a></li>
+              <li><a class="dropdown-item" href="#" onclick="filterCases('Urgent')">Urgent Priority</a></li>
+              <li><a class="dropdown-item" href="#" onclick="filterCases('Standard')">Standard Priority</a></li>
+            </ul>
+          </div>
         </div>
       </div>
       <div class="table-responsive">
-        <table class="table align-middle mb-0">
+        <table id="newCasesTable" class="table align-middle mb-0">
           <thead>
             <tr>
               <th class="px-3 px-md-4 py-3"><?= __('case_number', 'Case Number') ?></th>
               <th class="py-3 d-none d-md-table-cell"><?= __('date', 'Date') ?></th>
               <th class="py-3"><?= __('case_type', 'Case Type') ?></th>
               <th class="py-3 d-none d-lg-table-cell"><?= __('county', 'County') ?></th>
+              <th class="py-3 d-none d-lg-table-cell"><?= __('priority', 'Priority') ?></th>
               <th class="px-3 px-md-4 py-3 text-end"><?= __('actions', 'Actions') ?></th>
             </tr>
           </thead>
@@ -134,6 +163,20 @@ rendercaseworkerNav();
                   </td>
                   <td><span class="fw-semibold small"><?= esc($case->incident_type) ?></span></td>
                   <td class="small d-none d-lg-table-cell"><?= esc($case->county) ?></td>
+                  <td class="small d-none d-lg-table-cell">
+                    <?php
+                    $priority = $case->priority ?? 'Standard';
+                    $priorityClass = '';
+                    if ($priority == 'Critical')
+                      $priorityClass = 'bg-danger';
+                    elseif ($priority == 'Urgent')
+                      $priorityClass = 'bg-warning';
+                    else
+                      $priorityClass = 'bg-secondary';
+                    ?>
+                    <span
+                      class="badge <?= $priorityClass ?> rounded-pill px-2 py-1 small fw-semibold"><?= esc($priority) ?></span>
+                  </td>
                   <td class="px-3 px-md-4 text-end">
                     <button class="btn btn-success-soft btn-sm mb-1 mb-md-0"
                       onclick="openInvestigationModal('<?= esc($case->caseid) ?>')"><?= __('investigate', 'Investigate') ?></button>
@@ -146,7 +189,7 @@ rendercaseworkerNav();
               <?php endforeach; ?>
             <?php else: ?>
               <tr>
-                <td colspan="5" class="text-center py-4 text-muted">
+                <td colspan="6" class="text-center py-4 text-muted">
                   <?= __('no_new_cases_area', 'No new cases in your area.') ?>
                 </td>
               </tr>
@@ -154,6 +197,11 @@ rendercaseworkerNav();
           </tbody>
         </table>
       </div>
+      <?php if (!empty($data['new_cases_pager'])): ?>
+        <div class="card-footer bg-white border-top py-3 px-3 px-md-4">
+          <?php $data['new_cases_pager']->display(count($data['new_cases'] ?? [])); ?>
+        </div>
+      <?php endif; ?>
     </div>
 
     <!-- Active Investigations Section -->
@@ -164,7 +212,7 @@ rendercaseworkerNav();
         <span class="badge bg-primary rounded-pill"><?= count($data['active_files']) ?></span>
       </div>
       <div class="table-responsive">
-        <table class="table align-middle mb-0">
+        <table id="activeInvestigationsTable" class="table align-middle mb-0">
           <thead>
             <tr>
               <th class="px-4 py-3"><?= __('case_id', 'Case ID') ?></th>
@@ -176,16 +224,25 @@ rendercaseworkerNav();
           <tbody>
             <?php if (!empty($data['active_files'])): ?>
               <?php foreach ($data['active_files'] as $file): ?>
+                <?php
+                $latestStatus = $file->latest_update->status ?? 'Active';
+                $latestDescription = $file->latest_update->update_description ?? 'No updates recorded';
+                $truncatedDescription = strlen($latestDescription) > 50 ? substr($latestDescription, 0, 50) . '...' : $latestDescription;
+                ?>
                 <tr>
-                  <td class="px-4 font-monospace fw-bold small text-primary"><?= esc($file->case_number) ?></td>
+                  <td class="px-4 font-monospace fw-bold small text-primary" data-caseid="<?= esc($file->caseid) ?>">
+                    <?= esc($file->case_number) ?></td>
                   <td><span
-                      class="status-pill status-in-progress"><?= esc($file->latest_update->status ?? 'Active') ?></span>
+                      class="status-pill <?= esc(policeStatusPillClass($latestStatus)) ?>"><?= esc($latestStatus) ?></span>
                   </td>
                   <td class="small text-muted">
-                    <?= esc($file->latest_update ? substr($file->latest_update->update_description, 0, 50) . '...' : 'N/A') ?>
+                    <?= esc($truncatedDescription) ?>
                   </td>
                   <td class="px-4 text-end">
-                    <button class="btn btn-light btn-sm fw-bold border">Manage</button>
+                    <button class="btn btn-light btn-sm fw-bold border me-1"
+                      onclick="openManageModal('<?= esc($file->caseid) ?>')">Manage</button>
+                    <button class="btn btn-light-soft btn-sm"
+                      onclick="showCaseDetails('<?= esc($file->caseid) ?>')">View</button>
                   </td>
                 </tr>
               <?php endforeach; ?>
@@ -200,106 +257,110 @@ rendercaseworkerNav();
     </div>
     <!-- Assigned Cases and Stats -->
     <div class="row g-4">
-            <div class="col-12 col-lg-7">
-              <div class="d-flex align-items-center justify-content-between mb-3 mb-md-4">
-                <h5 class="mb-0 fw-bold"><?= __('my_active_files', 'My Active Files') ?></h5>
-                <a class="text-decoration-none small fw-bold text-police-blue"
-                  href="#"><?= __('view_all', 'View All') ?></a>
-              </div>
-              <div class="d-flex flex-column gap-3">
-                <?php if (!empty($data['active_files'])): ?>
-                  <?php foreach ($data['active_files'] as $file): ?>
-                    <div class="card p-3 p-md-4 border-0 shadow-sm">
-                      <div class="d-flex gap-3 gap-md-4 align-items-start">
-                        <div class="icon-box" style="background: rgba(76, 175, 80, 0.1); flex-shrink: 0;">
-                          <span class="material-symbols-outlined text-success">work</span>
-                        </div>
-                        <div class="flex-grow-1 overflow-hidden">
-                          <div class="d-flex flex-wrap justify-content-between align-items-center mb-1 gap-2">
-                            <h6 class="mb-0 fw-bold text-truncate">
-                              <?= sprintf(__('case_x', 'Case %s'), esc($file->case_number)) ?>
-                            </h6>
-                            <span class="status-pill status-in-progress"><?= __('active', 'Active') ?></span>
-                          </div>
-                          <p class="small text-muted mb-3 text-truncate-2">
-                            <?= esc($file->latest_update ? $file->latest_update->update_description : 'No updates recorded') ?>
-                          </p>
-                          <div class="d-flex flex-wrap gap-2 mt-3">
-                            <button class="btn btn-primary-soft btn-sm fw-bold"
-                              onclick="openReferModal('<?= esc($file->caseid) ?>')">
-                              <span class="material-symbols-outlined fs-6 align-middle">handshake</span>
-                              <?= __('refer', 'Refer') ?>
-                            </button>
-                            <button class="btn btn-light-soft btn-sm fw-bold"
-                              onclick="showCaseDetails('<?= esc($file->caseid) ?>')">
-                              <span class="material-symbols-outlined fs-6 align-middle">visibility</span>
-                              <?= __('view', 'View') ?>
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  <?php endforeach; ?>
-                <?php else: ?>
-                  <div class="card p-4 border-0 text-center text-muted small shadow-sm">
-                    <?= __('no_active_files', 'You are not currently assigned to any active files.') ?>
+      <div class="col-12 col-lg-7">
+        <div class="d-flex align-items-center justify-content-between mb-3 mb-md-4">
+          <h5 class="mb-0 fw-bold"><?= __('my_active_files', 'My Active Files') ?></h5>
+          <a class="text-decoration-none small fw-bold text-police-blue" href="#"><?= __('view_all', 'View All') ?></a>
+        </div>
+        <div class="d-flex flex-column gap-3">
+          <?php if (!empty($data['active_files'])): ?>
+            <?php foreach ($data['active_files'] as $file): ?>
+              <?php
+              $latestStatus = $file->latest_update->status ?? 'Active';
+              $latestDescription = $file->latest_update->update_description ?? 'No updates recorded';
+              ?>
+              <div class="card p-3 p-md-4 border-0 shadow-sm">
+                <div class="d-flex gap-3 gap-md-4 align-items-start">
+                  <div class="icon-box" style="background: rgba(76, 175, 80, 0.1); flex-shrink: 0;">
+                    <span class="material-symbols-outlined text-success">work</span>
                   </div>
-                <?php endif; ?>
+                  <div class="flex-grow-1 overflow-hidden">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-1 gap-2">
+                      <h6 class="mb-0 fw-bold text-truncate">
+                        <?= sprintf(__('case_x', 'Case %s'), esc($file->case_number)) ?>
+                      </h6>
+                      <span class="status-pill <?= esc(policeStatusPillClass($latestStatus)) ?>"><?= esc($latestStatus) ?></span>
+                    </div>
+                    <p class="small text-muted mb-3 text-truncate-2">
+                      <?= esc($latestDescription) ?>
+                    </p>
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                      <button class="btn btn-primary-soft btn-sm fw-bold"
+                        onclick="openReferModal('<?= esc($file->caseid) ?>')">
+                        <span class="material-symbols-outlined fs-6 align-middle">handshake</span>
+                        <?= __('refer', 'Refer') ?>
+                      </button>
+                      <button class="btn btn-light-soft btn-sm fw-bold"
+                        onclick="showCaseDetails('<?= esc($file->caseid) ?>')">
+                        <span class="material-symbols-outlined fs-6 align-middle">visibility</span>
+                        <?= __('view', 'View') ?>
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
+            <?php endforeach; ?>
+          <?php else: ?>
+            <div class="card p-4 border-0 text-center text-muted small shadow-sm">
+              <?= __('no_active_files', 'You are not currently assigned to any active files.') ?>
             </div>
-            <div class="col-12 col-lg-5">
-              <div class="card h-100 p-4 border-0 bg-white position-relative overflow-hidden"
-                style="background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);">
-                <h5 class="fw-bold mb-4"><?= __('monthly_impact_overview', 'Monthly Impact Overview') ?></h5>
-                <div class="mb-4">
-                  <div class="d-flex justify-content-between mb-2 small fw-bold">
-                    <span class="text-muted"><?= __('cases_successfully_closed', 'Cases Successfully Closed') ?></span>
-                    <span class="text-success"><?= $data['resolved_percent'] ?? 0 ?>%</span>
-                  </div>
-                  <div class="progress" style="height: 8px;">
-                    <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="<?= $data['resolved_percent'] ?? 0 ?>"
-                      class="progress-bar bg-success" role="progressbar"
-                      style="width: <?= $data['resolved_percent'] ?? 0 ?>%; box-shadow: 0 0 10px rgba(76,175,80,0.3);">
-                    </div>
-                  </div>
-                </div>
-                <div class="mb-5">
-                  <div class="d-flex justify-content-between mb-2 small fw-bold">
-                    <span class="text-muted"><?= __('total_active_response', 'Total Active Response') ?></span>
-                    <span
-                      class="text-police-blue"><?= sprintf(__('cases_count', '%d Cases'), count($data['active_files'] ?? [])) ?></span>
-                  </div>
-                  <div class="progress" style="height: 8px;">
-                    <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="85" class="progress-bar bg-police-blue"
-                      role="progressbar" style="width: 85%;"></div>
-                  </div>
-                </div>
-                <div class="row g-3">
-                  <div class="col-6">
-                    <div class="card p-3 border border-light bg-white shadow-sm">
-                      <h5 class="fw-bold text-dark mb-1"><?= __('critical_priority', 'Critical Priority') ?></h5>
-                      <p class="display-5 fw-bold text-dark mt-1 mb-1"><?= sprintf("%02d", $stats['critical'] ?? 0) ?>
-                      </p>
-                      <p class="small text-dark opacity-75 mb-0">
-                        <?= __('unassigned_high_risk', 'Unassigned high-risk.') ?>
-                      </p>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div class="card p-3 border border-light bg-white shadow-sm">
-                      <span class="h4 fw-black d-block mb-1 text-success"><?= $data['total_resolved'] ?? 0 ?></span>
-                      <span class="text-uppercase text-muted fw-bold"
-                        style="font-size: 0.65rem;"><?= __('resolved', 'Resolved') ?></span>
-                    </div>
-                  </div>
-                </div>
-                <div class="position-absolute d-none d-lg-block" style="bottom: -20px; right: -20px; opacity: 0.05;">
-                  <span class="material-symbols-outlined" style="font-size: 150px;">security</span>
-                </div>
+          <?php endif; ?>
+        </div>
+      </div>
+      <div class="col-12 col-lg-5">
+        <div class="card h-100 p-4 border-0 bg-white position-relative overflow-hidden"
+          style="background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);">
+          <h5 class="fw-bold mb-4"><?= __('monthly_impact_overview', 'Monthly Impact Overview') ?></h5>
+          <div class="mb-4">
+            <div class="d-flex justify-content-between mb-2 small fw-bold">
+              <span class="text-muted"><?= __('cases_successfully_closed', 'Cases Successfully Closed') ?></span>
+              <span class="text-success"><?= $data['resolved_percent'] ?? 0 ?>%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="<?= $data['resolved_percent'] ?? 0 ?>"
+                class="progress-bar bg-success" role="progressbar"
+                style="width: <?= $data['resolved_percent'] ?? 0 ?>%; box-shadow: 0 0 10px rgba(76,175,80,0.3);">
               </div>
             </div>
           </div>
+          <div class="mb-5">
+            <div class="d-flex justify-content-between mb-2 small fw-bold">
+              <span class="text-muted"><?= __('total_active_response', 'Total Active Response') ?></span>
+              <span
+                class="text-police-blue"><?= sprintf(__('cases_count', '%d Cases'), count($data['active_files'] ?? [])) ?></span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="<?= $data['active_response_percent'] ?? 0 ?>"
+                class="progress-bar bg-police-blue" role="progressbar"
+                style="width: <?= $data['active_response_percent'] ?? 0 ?>%;"></div>
+            </div>
+          </div>
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="card p-3 border border-light bg-white shadow-sm">
+                <h5 class="fw-bold text-dark mb-1"><?= __('critical_priority', 'Critical Priority') ?></h5>
+                <p class="display-5 fw-bold text-dark mt-1 mb-1"><?= sprintf("%02d", $data['critical_count'] ?? 0) ?>
+                </p>
+                <p class="small text-dark opacity-75 mb-0">
+                  <?= __('unassigned_high_risk', 'Unassigned high-risk.') ?>
+                </p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="card p-3 border border-light bg-white shadow-sm">
+                <span class="h4 fw-black d-block mb-1 text-success"><?= $data['total_resolved'] ?? 0 ?></span>
+                <span class="text-uppercase text-muted fw-bold"
+                  style="font-size: 0.65rem;"><?= __('resolved', 'Resolved') ?></span>
+              </div>
+            </div>
+          </div>
+          <div class="position-absolute d-none d-lg-block" style="bottom: -20px; right: -20px; opacity: 0.05;">
+            <span class="material-symbols-outlined" style="font-size: 150px;">security</span>
+          </div>
+        </div>
       </div>
+    </div>
+  </div>
 </main>
 <?php
 
