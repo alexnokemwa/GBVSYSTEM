@@ -1,24 +1,11 @@
 <?php
-// reader caseworker header
-if (!function_exists('caseRecordStatusClasses')) {
-  function caseRecordStatusClasses($status)
-  {
-    $normalizedStatus = strtolower(trim((string) $status));
-
-    if ($normalizedStatus === 'closed') {
-      return ['text-success bg-success-subtle', 'bg-success'];
-    }
-
-    if (in_array($normalizedStatus, ['under review', 'under investigation', 'in progress', 'active'])) {
-      return ['text-primary bg-primary-subtle', 'bg-primary'];
-    }
-
-    return ['text-warning bg-warning-subtle', 'bg-warning'];
-  }
-}
-
 rendercaseworkerHeader();
+?>
+<?php
+rendercaseworkerNav();
+?>
 
+<?php
 $reportCases = $all_cases ?? [];
 $reportCasesPayload = [];
 
@@ -50,15 +37,28 @@ if (!empty($reportCases)) {
   }
 }
 ?>
-<?php
-//<!-- Desktop Sidebar (Hidden on Mobile) -->
-
-//<!-- Offcanvas Sidebar for Mobile and  -->
-
-rendercaseworkerNav();
-?>
 <!-- Main Content Area -->
 <main class="main-content">
+
+<?php
+if (!function_exists('caseRecordStatusClasses')) {
+  function caseRecordStatusClasses($status)
+  {
+    $normalizedStatus = strtolower(trim((string) $status));
+
+    if ($normalizedStatus === 'closed') {
+      return ['text-success bg-success-subtle', 'bg-success'];
+    }
+
+    if (in_array($normalizedStatus, ['under review', 'under investigation', 'in progress', 'active'])) {
+      return ['text-primary bg-primary-subtle', 'bg-primary'];
+    }
+
+    return ['text-warning bg-warning-subtle', 'bg-warning'];
+  }
+}
+?>
+
   <!-- Top Navbar (from reference) -->
   <header class="top-navbar d-flex align-items-center justify-content-between px-3 px-lg-4">
     <div class="d-flex align-items-center gap-2">
@@ -67,7 +67,7 @@ rendercaseworkerNav();
         <span class="material-symbols-outlined fs-2">menu</span>
       </button>
       <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">
-        <?= __('case_records_repository', 'Case Records Repository') ?>
+        <?= __('case_records_repository', 'Case Records Repository') ?> logged as <?= esc($user->full_name ?? '') ?>
       </h2>
       <h2 class="h6 fw-bold mb-0 text-primary d-sm-none"><?= __('repository_short', 'Repository') ?></h2>
     </div>

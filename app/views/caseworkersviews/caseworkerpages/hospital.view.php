@@ -19,7 +19,7 @@ rendercaseworkerNav();
         <span class="material-symbols-outlined fs-2">menu</span>
       </button>
       <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">
-        <?= __('welcome_medical_officer', 'Welcome, Medical Officer') ?>
+        <?= __('welcome_medical_officer', 'Welcome, Medical Officer') ?> logged as <?= esc($user->full_name ?? '') ?>
       </h2>
       <h2 class="h6 fw-bold mb-0 text-primary d-sm-none"><?= __('dashboard', 'Dashboard') ?></h2>
     </div>
@@ -115,7 +115,7 @@ rendercaseworkerNav();
                       <tr>
                         <td class="px-3 px-lg-4 fw-semibold text-primary"><?= esc($case->case_number) ?></td>
                         <td class="small text-muted d-none d-sm-table-cell">
-                          <?= date("M d, H:i", strtotime($case->date_created)) ?>
+                          <?= date("M d, H:i", strtotime($case->created_at)) ?>
                         </td>
                         <td>
                           <span class="badge bg-danger rounded-pill px-2 py-0 small fw-bold"
@@ -190,7 +190,7 @@ rendercaseworkerNav();
             <div class="position-relative z-1">
               <h3 class="h5 fw-bold mb-3"><?= __('patient_care_environment', 'Patient Care Environment') ?></h3>
               <p class="text-muted small mb-0" style="max-width: 400px;">
-                <?= __('patient_care_env_desc', 'Our digital sanctuary is designed to reduce secondary trauma. Use the soft visual cues to manage case pressure effectively.') ?>
+                <?= __('patient_care_env_desc', 'Our GBV System environment is designed to reduce secondary trauma. Use the soft visual cues to manage case pressure effectively.') ?>
               </p>
             </div>
             <div class="position-absolute d-none d-sm-block"

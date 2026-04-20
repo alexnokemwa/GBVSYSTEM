@@ -33,6 +33,7 @@ class Reportcasemodel
     'userid',
     'latitude',
     'longitude',
+    'priority',
     'caseworker_id',
     'orgid',
   ];
@@ -114,6 +115,15 @@ class Reportcasemodel
   public function recordcase($data, $files)
   {
     if ($this->validate($data)) {
+
+      // Set priority based on incident type
+      if (stripos($data['incident_type'], 'Sexual') !== false || stripos($data['incident_type'], 'Physical') !== false || $data['incident_type'] == 'Domestic Violence') {
+        $data['priority'] = 'Critical';
+      } elseif (stripos($data['incident_type'], 'Emotional') !== false || stripos($data['incident_type'], 'Economic') !== false) {
+        $data['priority'] = 'Urgent';
+      } else {
+        $data['priority'] = 'Standard';
+      }
 
       // Create folders
       $this->createEvidenceFolders();

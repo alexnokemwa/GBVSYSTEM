@@ -47,7 +47,7 @@ class Medicallogs extends Controller
       'ward' => $ward,
       'village' => $village
     ]);
-
+    $data['user'] = $ses->user();
     $data = [];
     $data['cases'] = [];
     $data['stats'] = [

@@ -32,7 +32,7 @@ if (!empty($professional_role)) {
           style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
       </div>
       <div>
-        <h1 class="h5 fw-bold mb-0 text-primary"><?= __('the_sanctuary', 'The Sanctuary') ?></h1>
+        <h1 class="h5 fw-bold mb-0 text-primary"><?= __('the_sanctuary', 'GBV System') ?></h1>
       </div>
     </div>
     <button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" type="button"></button>
@@ -53,20 +53,18 @@ if (!empty($professional_role)) {
   </div>
   <div class="offcanvas-body p-4 d-flex flex-column">
     <nav class="nav flex-column gap-1 mb-4">
-      <a class="nav-link active" href="<?= $dashboard_link ?>"><span
+      <a class="nav-link" href="<?= $dashboard_link ?>"><span
           class="material-symbols-outlined me-2">dashboard</span>
         Dashboard</a>
-      <a class="nav-link" href="#"><span class="material-symbols-outlined me-2">description</span>
+      <a class="nav-link" href="<?= ROOTCASEWORKERS ?>/caserecords"><span class="material-symbols-outlined me-2">description</span>
         <?= __('case_records', 'Case Records') ?></a>
-      <a class="nav-link" href="#"><span class="material-symbols-outlined me-2">medical_information</span>
+      <a class="nav-link" href="<?= ROOTCASEWORKERS ?>/medicallogs"><span class="material-symbols-outlined me-2">medical_information</span>
         <?= __('medical_logs', 'Medical Logs') ?></a>
-      <a class="nav-link" href="#"><span class="material-symbols-outlined me-2">report</span>
+      <a class="nav-link" href="<?= ROOTCASEWORKERS ?>/incidentreports"><span class="material-symbols-outlined me-2">report</span>
         <?= __('incident_reports', 'Incident Reports') ?></a>
-      <a class="nav-link" href="#"><span class="material-symbols-outlined me-2">forum</span>
-        <?= __('community_chat', 'Community Chat') ?></a>
-      <a class="nav-link" href="#"><span class="material-symbols-outlined me-2">contacts</span>
+      <a class="nav-link" href="<?= ROOTCASEWORKERS ?>/directory"><span class="material-symbols-outlined me-2">contacts</span>
         <?= __('directory', 'Directory') ?></a>
-      <a class="nav-link mt-4" href="#"><span class="material-symbols-outlined me-2">settings</span>
+      <a class="nav-link mt-4" href="<?= ROOTCASEWORKERS ?>/settings"><span class="material-symbols-outlined me-2">settings</span>
         <?= __('settings', 'Settings') ?></a>
     </nav>
     <div class="mt-auto">

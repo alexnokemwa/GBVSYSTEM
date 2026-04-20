@@ -33,13 +33,23 @@ class Hospital extends Controller
     $county = $org ? $org->county : $ses->user('county');
     $ward = $org ? $org->ward : $ses->user('ward');
     $village = $org ? $org->village : $ses->user('village');
+    $orgid = $ses->user('orgid');
 
-    $allCases = $caseModel->where([
-      'county' => $county,
-      'ward' => $ward,
-      'village' => $village
-    ]);
+    // Get cases referred to this organization
+    $referralModel = new \app\models\Referralmodel();
+    $referrals = $referralModel->where(['receiving_org_id' => $orgid]);
+    
+    $allCases = [];
+    if ($referrals) {
+      foreach ($referrals as $ref) {
+        $case = $caseModel->first(['caseid' => $ref->case_id]);
+        if ($case) {
+          $allCases[] = $case;
+        }
+      }
+    }
 
+    $data['user'] = $ses->user();
     $data['new_cases'] = [];
     $data['active_files'] = [];
     $data['total_resolved'] = 0;
@@ -60,7 +70,7 @@ class Hospital extends Controller
       }
     }
 
-    $data['total_reports'] = $allCases ? count($allCases) : 0;
+    $data['total_reports'] = count($allCases);
     $data['resolved_percent'] = ($data['total_reports'] > 0) ? round(($data['total_resolved'] / $data['total_reports']) * 100) : 0;
 
     $this->view('caseworkersviews/caseworkerpages/hospital', $data);

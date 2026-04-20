@@ -27,7 +27,7 @@ rendercaseworkerTopNavnotsignedin();
             </div>
             <div class="col-lg-6">
                 <div class="hero-image-container">
-                    <img alt="Sanctuary Office" class="img-fluid"
+                    <img alt="GBV System Office" class="img-fluid"
                         data-alt="minimalist and calm professional therapy office with soft natural lighting and warm wood accents to evoke serenity"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOHtig68UnlUtnYXlhgyJz1Ucv7X7WKom_Mvc28qStD0OE2ikTilr0lJF0TxxlKrJhQcNJ-k9mU_toScJDS7jBwSFw02E6dPGt0nxTO6lOmJIocyTWHm5qZUY-YdWltOJfwly9tgMst07HGvnspZdJ2wGzoB_sJdCfnqzJBlfkLwuXMYijcELcUrAu2TmJspcc5KhmJiNJ4J6CkDTDr2DPKx5sibEqv6-2ECJ8ipto6Vc1kBL9RoFxLU1NRyvP6Ip0TbJznNmSkOSX" />
                 </div>
@@ -110,7 +110,7 @@ rendercaseworkerTopNavnotsignedin();
         <div class="row align-items-center">
             <div class="col-md-4 text-center text-md-start">
                 <p class="small text-muted mb-0">
-                    <?= __('copyright_text', '© 2026 GBV Support Kenya. The Digital Sanctuary.') ?></p>
+                    <?= __('copyright_text', '© 2026 GBV Support Kenya. GBV System.') ?></p>
             </div>
             <div class="col-md-4 text-center ">
                 <a class="small text-muted mb-0" href="#"><?= __('privacy_policy', 'Privacy Policy') ?></a>

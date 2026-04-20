@@ -46,6 +46,7 @@ class Organizationdashboard extends Controller
 
         // 1. Count Active Caseworkers in this Org
         $caseworkers = $cwModel->where(['orgid' => $orgid]);
+        $data['user'] = $ses->user();
         $data['caseworker_count'] = $caseworkers ? count($caseworkers) : 0;
 
         // 2. Fetch Cases in Locality
@@ -103,7 +104,7 @@ class Organizationdashboard extends Controller
         }
 
         $data['caseworkers'] = $caseworkers ? array_slice($caseworkers, 0, 5) : [];
-        $data['org_name'] = $org ? $org->org_name : 'The Sanctuary';
+        $data['org_name'] = $org ? $org->org_name : 'GBV System';
 
         $this->view('caseworkersviews/caseworkerpages/organizationdashboard', $data);
     }

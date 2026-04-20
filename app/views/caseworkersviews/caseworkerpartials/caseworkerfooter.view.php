@@ -9,7 +9,7 @@ $caseworkerses = new Session();
             <div class="row align-items-center">
                 <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
                     © 2024
-                    <?= __('digital_sanctuary_tagline', 'Digital Sanctuary. Atmospheric Professionalism for Care.') ?>
+                    <?= __('digital_sanctuary_tagline', 'GBV System. Professional Care Coordination.') ?>
                 </div>
                 <div class="col-md-6 text-center text-md-end">
                     <nav class="d-flex justify-content-center justify-content-md-end gap-4">

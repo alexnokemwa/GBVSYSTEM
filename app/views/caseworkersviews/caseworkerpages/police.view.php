@@ -1,7 +1,13 @@
 <?php
-
 rendercaseworkerHeader();
+?>
+<?php
+rendercaseworkerNav();
+?>
+<!-- Main Content Area -->
+<main class="main-content">
 
+<?php
 if (!function_exists('policeStatusPillClass')) {
   function policeStatusPillClass($status)
   {
@@ -19,20 +25,6 @@ if (!function_exists('policeStatusPillClass')) {
   }
 }
 ?>
-<!-- FAB -->
-<?php
-// reader caseworker header
-rendercaseworkerHeader();
-?>
-<?php
-//<!-- Desktop Sidebar (Hidden on Mobile) -->
-
-//<!-- Offcanvas Sidebar for Mobile and  -->
-
-rendercaseworkerNav();
-?>
-<!-- Main Content Area -->
-<main class="main-content">
   <!-- Top Navbar -->
   <header class="top-navbar d-flex align-items-center justify-content-between px-3 px-lg-4">
     <div class="d-flex align-items-center gap-2">
@@ -41,7 +33,7 @@ rendercaseworkerNav();
         <span class="material-symbols-outlined fs-2">menu</span>
       </button>
       <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">
-        <?= sprintf(__('welcome_officer', 'Welcome, police Officer %s'), esc($user->full_name ?? 'Officer')) ?>
+        <?= sprintf(__('welcome_officer', 'Welcome, Police Officer'), '') ?> logged as <?= esc($user->full_name ?? '') ?>
       </h2>
       <h2 class="h6 fw-bold mb-0 text-primary d-sm-none"><?= __('dashboard', 'Dashboard') ?></h2>
     </div>
@@ -231,7 +223,8 @@ rendercaseworkerNav();
                 ?>
                 <tr>
                   <td class="px-4 font-monospace fw-bold small text-primary" data-caseid="<?= esc($file->caseid) ?>">
-                    <?= esc($file->case_number) ?></td>
+                    <?= esc($file->case_number) ?>
+                  </td>
                   <td><span
                       class="status-pill <?= esc(policeStatusPillClass($latestStatus)) ?>"><?= esc($latestStatus) ?></span>
                   </td>
@@ -279,7 +272,8 @@ rendercaseworkerNav();
                       <h6 class="mb-0 fw-bold text-truncate">
                         <?= sprintf(__('case_x', 'Case %s'), esc($file->case_number)) ?>
                       </h6>
-                      <span class="status-pill <?= esc(policeStatusPillClass($latestStatus)) ?>"><?= esc($latestStatus) ?></span>
+                      <span
+                        class="status-pill <?= esc(policeStatusPillClass($latestStatus)) ?>"><?= esc($latestStatus) ?></span>
                     </div>
                     <p class="small text-muted mb-3 text-truncate-2">
                       <?= esc($latestDescription) ?>

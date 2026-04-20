@@ -19,7 +19,7 @@ rendercaseworkerNav();
                 <span class="material-symbols-outlined fs-2">menu</span>
             </button>
             <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">
-                <?= __('network_of_support', 'Network of Support') ?></h2>
+                <?= __('network_of_support', 'Network of Support') ?> logged as <?= esc($user->full_name ?? '') ?></h2>
             <h2 class="h6 fw-bold mb-0 text-primary d-sm-none"><?= __('support_network', 'Support Network') ?></h2>
         </div>
         <div class="d-flex align-items-center gap-2 gap-md-4">
@@ -62,28 +62,33 @@ rendercaseworkerNav();
                             <?= __('category_filters', 'Category Filters') ?>
                         </h3>
                         <div class="d-flex flex-column gap-2">
-                            <button
-                                class="filter-btn active w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-primary text-white fw-semibold">
+                            <button type="button"
+                                class="filter-btn active w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-primary text-white fw-semibold"
+                                data-filter="all">
                                 <?= __('all_resources', 'All Resources') ?> <span
                                     class="material-symbols-outlined fs-6">chevron_right</span>
                             </button>
-                            <button
-                                class="filter-btn w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-white text-secondary hover-bg-light">
+                            <button type="button"
+                                class="filter-btn w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-white text-secondary hover-bg-light"
+                                data-filter="hospital">
                                 <?= __('medical', 'Medical') ?> <span
                                     class="material-symbols-outlined fs-6">medical_services</span>
                             </button>
-                            <button
-                                class="filter-btn w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-white text-secondary hover-bg-light">
+                            <button type="button"
+                                class="filter-btn w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-white text-secondary hover-bg-light"
+                                data-filter="counseling">
                                 <?= __('counseling', 'Counseling') ?> <span
                                     class="material-symbols-outlined fs-6">psychology</span>
                             </button>
-                            <button
-                                class="filter-btn w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-white text-secondary hover-bg-light">
+                            <button type="button"
+                                class="filter-btn w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-white text-secondary hover-bg-light"
+                                data-filter="legal">
                                 <?= __('legal_aid', 'Legal Aid') ?> <span
                                     class="material-symbols-outlined fs-6">gavel</span>
                             </button>
-                            <button
-                                class="filter-btn w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-white text-secondary hover-bg-light">
+                            <button type="button"
+                                class="filter-btn w-100 text-start d-flex justify-content-between align-items-center px-3 py-2 rounded-3 border-0 bg-white text-secondary hover-bg-light"
+                                data-filter="police">
                                 <?= __('law_enforcement', 'Law Enforcement') ?> <span
                                     class="material-symbols-outlined fs-6">local_police</span>
                             </button>
@@ -161,8 +166,21 @@ rendercaseworkerNav();
             <div class="row g-4">
                 <?php if (!empty($organizations)): ?>
                     <?php foreach ($organizations as $org): ?>
-                        <div class="col-md-6 col-lg-4">
-                            <div class="card border-0 shadow-sm h-100 p-3 p-lg-4 partner-card" style="border-radius: 1rem;">
+                        <?php
+                        $orgTypeLower = strtolower($org->org_type ?? '');
+                        $filterClass = 'all';
+                        if (strpos($orgTypeLower, 'hospital') !== false || strpos($orgTypeLower, 'medical') !== false) {
+                            $filterClass = 'hospital';
+                        } elseif (strpos($orgTypeLower, 'counsel') !== false || strpos($orgTypeLower, 'community') !== false) {
+                            $filterClass = 'counseling';
+                        } elseif (strpos($orgTypeLower, 'legal') !== false || strpos($orgTypeLower, 'ngo') !== false) {
+                            $filterClass = 'legal';
+                        } elseif (strpos($orgTypeLower, 'police') !== false) {
+                            $filterClass = 'police';
+                        }
+                        ?>
+                        <div class="col-md-6 col-lg-4 partner-card" data-filter="<?= $filterClass ?>">
+                            <div class="card border-0 shadow-sm h-100 p-3 p-lg-4" style="border-radius: 1rem;">
                                 <div class="d-flex justify-content-between align-items-start mb-3">
                                     <div class="bg-primary bg-opacity-10 p-2 rounded-3">
                                         <?php
@@ -200,7 +218,8 @@ rendercaseworkerNav();
                                     </div>
                                 </div>
                                 <button
-                                    class="btn btn-primary w-100 rounded-pill fw-semibold py-2 mt-auto"><?= __('refer_survivor', 'Refer Survivor') ?></button>
+                                    class="btn btn-primary w-100 rounded-pill fw-semibold py-2 mt-auto"
+                                    onclick="referToOrganization('<?= esc($org->orgid ?? '') ?>', '<?= esc($org->org_name ?? '') ?>')"><?= __('refer_survivor', 'Refer Survivor') ?></button>
                             </div>
                         </div>
                     <?php endforeach; ?>
@@ -231,7 +250,7 @@ rendercaseworkerNav();
                                     <?= __('our_integrity_commitment', 'Our Integrity Commitment') ?>
                                 </h2>
                                 <p class="text-muted fs-6 mb-4">
-                                    <?= __('our_integrity_commitment_desc', 'The Sanctuary Ethos ensures that every partner in our directory adheres to the highest standards of confidentiality, trauma-informed care, and survivor-centered response. If you encounter any issues with a partner, please report it immediately via the Guardian portal.') ?>
+                                    <?= __('our_integrity_commitment_desc', 'GBV System Ethos ensures that every partner in our directory adheres to the highest standards of confidentiality, trauma-informed care, and survivor-centered response. If you encounter any issues with a partner, please report it immediately via the Guardian portal.') ?>
                                 </p>
                                 <div class="d-flex flex-wrap gap-3">
                                     <div
@@ -259,7 +278,69 @@ rendercaseworkerNav();
         </div>
     </div>
 </main>
+<script>
+    // Filter functionality
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const filter = this.dataset.filter;
+            
+            // Update active button state
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active', 'bg-primary', 'text-white');
+                b.classList.add('bg-white', 'text-secondary');
+            });
+            this.classList.add('active', 'bg-primary', 'text-white');
+            this.classList.remove('bg-white', 'text-secondary');
+            
+            // Filter partner cards
+            document.querySelectorAll('.partner-card').forEach(card => {
+                if (filter === 'all' || card.dataset.filter === filter) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+    
+    // Refer to organization function
+    function referToOrganization(orgId, orgName) {
+        if (!orgId) {
+            alert('Organization not found. Please try again.');
+            return;
+        }
+        
+        // Populate the partner dropdown and show the refer modal
+        const selectPartner = document.querySelector('select[name="receiving_org_id"]');
+        if (selectPartner) {
+            // Find and select the organization
+            Array.from(selectPartner.options).forEach(option => {
+                if (option.value === orgId) {
+                    option.selected = true;
+                }
+            });
+            
+            // Show case selector for existing case referrals
+            const caseSelector = document.getElementById('general_case_selector');
+            if (caseSelector) {
+                caseSelector.classList.remove('d-none');
+            }
+            document.getElementById('refer_case_id').value = '';
+            
+            // Show the modal
+            var myModal = new bootstrap.Modal(document.getElementById('referCaseModal'));
+            myModal.show();
+        } else {
+            // Fallback: redirect if modal not found
+            window.location.href = '<?= ROOTCASEWORKERS ?>/incidentreports?refer_org=' + orgId;
+        }
+    }
+</script>
 
+<?php
+// Include modals
+include('../app/views/caseworkersviews/caseworkerpartials/modals.view.php');
+?>
 
 <?php
 

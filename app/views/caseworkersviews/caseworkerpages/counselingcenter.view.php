@@ -18,7 +18,8 @@ rendercaseworkerNav();
         data-bs-toggle="offcanvas" type="button">
         <span class="material-symbols-outlined fs-2">menu</span>
       </button>
-      <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block"><?= __('welcome_counselor', 'Welcome, Counselor') ?>
+      <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">
+        <?= __('welcome_counselor', 'Welcome, Counselor') ?> logged as <?= esc($user->full_name ?? '') ?>
       </h2>
       <h2 class="h6 fw-bold mb-0 text-primary d-sm-none"><?= __('dashboard', 'Dashboard') ?></h2>
     </div>
@@ -101,7 +102,7 @@ rendercaseworkerNav();
                     <tr class="border-top border-light">
                       <td class="py-4"><span
                           class="font-monospace text-muted small fw-bold"><?= esc($case->case_number) ?></span></td>
-                      <td class="py-4 small"><?= date("M d, Y", strtotime($case->date_created)) ?></td>
+                      <td class="py-4 small"><?= date("M d, Y", strtotime($case->created_at)) ?></td>
                       <td class="py-4 small"><?= esc($case->incident_type) ?></td>
                       <td class="py-4">
                         <span class="badge bg-danger rounded-pill px-3 py-1 rounded-pill small fw-bold"

@@ -12,7 +12,7 @@ rendercaseworkerTopNavnotsignedin();
         <div class="text-center mb-5">
             <h1 class="hero-title mb-3"><?= __('caseworker_registration', 'Caseworker Registration') ?></h1>
             <p class="text-secondary mx-auto" style="max-width: 500px; color: var(--on-surface-variant) !important;">
-                <?= __('caseworker_registration_desc', 'Join our network of dedicated professionals providing a digital sanctuary for those in need.') ?>
+                <?= __('caseworker_registration_desc', 'Join our network of dedicated professionals providing GBV System support for those in need.') ?>
             </p>
         </div>
         <!-- Registration Form Card -->
@@ -78,8 +78,8 @@ rendercaseworkerTopNavnotsignedin();
                                         </option>
                                     <?php endforeach; ?>
                                 <?php else: ?>
-                                    <option value="The Sanctuary" <?= old_value('organization') == 'The Sanctuary' ? 'selected' : '' ?>>
-                                        <?= __('the_sanctuary', 'The Sanctuary') ?>
+                                    <option value="GBV System" <?= old_value('organization') == 'GBV System' ? 'selected' : '' ?>>
+                                        <?= __('the_sanctuary', 'GBV System') ?>
                                     </option>
                                     <option value="Safe Haven" <?= old_value('organization') == 'Safe Haven' ? 'selected' : '' ?>>
                                         <?= __('safe_haven', 'Safe Haven') ?>
@@ -126,7 +126,7 @@ rendercaseworkerTopNavnotsignedin();
                         <div class="col-md-6">
                             <label class="form-label-custom"><?= __('official_email', 'Official Email') ?></label>
                             <input value="<?= old_value('email') ?>" name="email" class="form-control"
-                                placeholder="<?= __('official_email_placeholder', 'j.smith@sanctuary.org') ?>"
+                                placeholder="<?= __('official_email_placeholder', 'j.smith@gbvsystem.org') ?>"
                                 type="email" />
                             <div class="text-danger" id="emailError">
                                 <?= $individualsignup->getError('email') ?>
@@ -184,7 +184,7 @@ rendercaseworkerTopNavnotsignedin();
                 </div>
                 <label class="form-check-label small" for="terms"
                     style="color: var(--on-surface-variant); line-height: 1.6;">
-                    <?= __('agreement_statement_start', 'I hereby certify that the information provided is accurate and I agree to abide by The Sanctuary\'s') ?>
+                    <?= __('agreement_statement_start', 'I hereby certify that the information provided is accurate and I agree to abide by GBV System\'s') ?>
                     <a class="text-link" href="#"><?= __('confidentiality_protocol', 'Confidentiality Protocol') ?></a>
                     <?= __('and_text', 'and') ?> <a class="text-link"
                         href="#"><?= __('ethics_guidelines', 'Ethics Guidelines') ?></a>.
@@ -245,7 +245,7 @@ rendercaseworkerTopNavnotsignedin();
     <div class="container-xl">
         <div class="row align-items-center text-center text-md-start">
             <div class="col-md-4 mb-4 mb-md-0">
-                <div class="footer-ethos"><?= __('the_sanctuary_ethos', 'The Sanctuary Ethos') ?></div>
+                <div class="footer-ethos"><?= __('the_sanctuary_ethos', 'GBV System Ethos') ?></div>
             </div>
             <div class="col-md-4 mb-4 mb-md-0">
                 <div class="d-flex flex-wrap justify-content-center gap-4">
@@ -259,7 +259,7 @@ rendercaseworkerTopNavnotsignedin();
             </div>
             <div class="col-md-4 text-md-end">
                 <div class="small text-secondary">
-                    <?= __('copyright_the_sanctuary_ethos', '© 2024 The Sanctuary Ethos') ?>
+                    <?= __('copyright_the_sanctuary_ethos', '© 2024 GBV System Ethos') ?>
                 </div>
             </div>
         </div>

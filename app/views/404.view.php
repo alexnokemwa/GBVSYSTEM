@@ -7,7 +7,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>
         <?= __('page_not_found', '404 - Page Not Found') ?> |
-        <?= __('the_sanctuary', 'The Sanctuary') ?>
+        <?= __('the_sanctuary', 'GBV System') ?>
     </title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -121,7 +121,7 @@
                             style="font-variation-settings: 'FILL' 1;">verified_user</span>
                         <span class="footer-badge fw-bold">
                             <?= __('the_gbv_system', 'GBV Support Kenya') ?> -
-                            <?= __('the_sanctuary', 'The Sanctuary') ?>
+                            <?= __('the_sanctuary', 'GBV System') ?>
                         </span>
                     </div>
                     <p class="small opacity-75 mb-0">

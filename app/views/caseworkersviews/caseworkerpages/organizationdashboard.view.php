@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title><?= __('the_sanctuary', 'The Sanctuary') ?> |
+    <title><?= __('the_sanctuary', 'GBV System') ?> |
         <?= __('org_admin_dashboard', 'Organization Admin Dashboard') ?>
     </title>
     <!-- Bootstrap 5 CSS -->
@@ -273,7 +273,7 @@
                 <span class="material-symbols-outlined">security</span>
             </div>
             <div>
-                <h6 class="mb-0 fw-black text-primary"><?= __('the_sanctuary', 'The Sanctuary') ?></h6>
+                <h6 class="mb-0 fw-black text-primary"><?= __('the_sanctuary', 'GBV System') ?></h6>
                 <small class="text-uppercase fw-bold text-muted"
                     style="font-size: 10px; letter-spacing: 1px;"><?= __('admin_console', 'Admin Console') ?></small>
             </div>
@@ -317,7 +317,7 @@
                     <span class="material-symbols-outlined">security</span>
                 </div>
                 <div>
-                    <h6 class="mb-0 fw-black text-primary"><?= __('the_sanctuary', 'The Sanctuary') ?></h6>
+                    <h6 class="mb-0 fw-black text-primary"><?= __('the_sanctuary', 'GBV System') ?></h6>
                     <small class="text-uppercase fw-bold text-muted"
                         style="font-size: 10px; letter-spacing: 1px;"><?= __('admin_console', 'Admin Console') ?></small>
                 </div>
@@ -396,7 +396,7 @@
             <div class="mb-5 pt-4">
                 <h2 class="fw-black tracking-tight mb-1"><?= __('org_overview', 'Organization Overview') ?></h2>
                 <p class="text-muted mb-0">
-                    <?= __('org_overview_desc', "System-wide performance monitoring and resource deployment metrics for The Sanctuary's active care network.") ?>
+                    <?= __('org_overview_desc', "System-wide performance monitoring and resource deployment metrics for GBV System's active care network.") ?>
                 </p>
             </div>
             <!-- Stat Cards -->

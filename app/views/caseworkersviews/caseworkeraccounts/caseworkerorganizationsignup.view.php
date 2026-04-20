@@ -15,7 +15,7 @@ rendercaseworkerTopNavnotsignedin();
                 <h1 class="display-5 fw-bold mb-3"><?= __('organization_registration', 'Organization Registration') ?>
                 </h1>
                 <p class="lead text-muted">
-                    <?= __('organization_registration_desc', 'Become a verified partner in our mission to provide safety and sanctuary. Register your organization to access our secure resource distribution network.') ?>
+                    <?= __('organization_registration_desc', 'Become a verified partner in our mission to provide safety through GBV System. Register your organization to access our secure resource distribution network.') ?>
                 </p>
             </div>
             <div class="mb-5">
@@ -45,7 +45,7 @@ rendercaseworkerTopNavnotsignedin();
                     </h6>
                 </div>
                 <p class="small text-muted mb-0">
-                    <?= __('manual_verification_desc', 'To maintain the security of The Sanctuary, all registrations undergo a 48-hour manual review process by our vetting committee.') ?>
+                    <?= __('manual_verification_desc', 'To maintain the security of GBV System, all registrations undergo a 48-hour manual review process by our vetting committee.') ?>
                 </p>
             </div>
         </div>

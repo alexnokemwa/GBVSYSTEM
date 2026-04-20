@@ -9,6 +9,7 @@ use app\core\Controller;
 use app\models\Reportcasemodel;
 use app\models\Caseupdatemodel;
 use app\models\Caseworkersorganizationsignup;
+use app\models\Pager;
 use app\models\Session;
 
 /**
@@ -16,6 +17,12 @@ use app\models\Session;
  */
 class Police extends Controller
 {
+  private function getLatestCaseUpdate(Caseupdatemodel $caseUpdateModel, $caseId)
+  {
+    $updates = $caseUpdateModel->where(['caseid' => $caseId], [], ['created_at' => 'DESC'], 1);
+    return $updates[0] ?? null;
+  }
+
   public function index()
   {
     $ses = new Session();
@@ -46,6 +53,7 @@ class Police extends Controller
     $data['new_cases'] = [];
     $data['active_files'] = [];
     $data['total_resolved'] = 0;
+    $data['new_cases_total'] = 0;
 
     // Fetch cases where user is lead officer
     $investigationModel = new \app\models\Investigationmodel();
@@ -61,7 +69,7 @@ class Police extends Controller
 
     if ($allCases) {
       foreach ($allCases as $case) {
-        $latest = $caseUpdateModel->first(['caseid' => $case->caseid]);
+        $latest = $this->getLatestCaseUpdate($caseUpdateModel, $case->caseid);
         $status = $latest ? $latest->status : 'Pending';
 
         if ($status == 'Pending') {
@@ -78,6 +86,11 @@ class Police extends Controller
       }
     }
 
+    $pager = new Pager(5);
+    $data['new_cases_total'] = count($data['new_cases']);
+    $data['new_cases'] = array_slice($data['new_cases'], $pager->offset, $pager->limit);
+    $data['new_cases_pager'] = $pager;
+
     // Deduplicate active files just in case
     $data['active_files'] = array_values(array_filter($data['active_files'], function ($v, $k) use ($data) {
       static $ids = [];
@@ -87,16 +100,37 @@ class Police extends Controller
       return true;
     }, ARRAY_FILTER_USE_BOTH));
 
+    // Filter to only truly active cases (not closed or resolved)
+    $data['active_files'] = array_filter($data['active_files'], function ($case) {
+      $status = $case->latest_update->status ?? 'Pending';
+      return !in_array($status, ['Closed', 'Resolved']);
+    });
+
     $data['total_reports'] = $allCases ? count($allCases) : 0;
     $data['all_cases'] = $allCases ?? [];
     $data['resolved_percent'] = ($data['total_reports'] > 0) ? round(($data['total_resolved'] / $data['total_reports']) * 100) : 0;
+
+    // Calculate critical cases count
+    $data['critical_count'] = 0;
+    if (!empty($data['active_files'])) {
+      foreach ($data['active_files'] as $file) {
+        if (isset($file->priority) && $file->priority == 'Critical') {
+          $data['critical_count']++;
+        }
+      }
+    }
+
+    // Calculate active response percentage (active cases / total reports)
+    $data['active_response_percent'] = ($data['total_reports'] > 0) ? round((count($data['active_files']) / $data['total_reports']) * 100) : 0;
+
     $data['user'] = $ses->user();
     $data['county'] = $county;
     $data['ward'] = $ward;
     $data['village'] = $village;
 
-    // Fetch partners for referral
-    $data['partners'] = $orgModel->where([], ['orgid' => $orgid]); // All orgs except current
+    // Fetch all organizations for referral dropdown
+    $allOrgs = $orgModel->where(['county' => $county]);
+    $data['partners'] = $allOrgs ? $allOrgs : [];
 
     // Fetch fellow officers for investigation assignment
     $data['officers'] = $cwModel->where(['orgid' => $orgid, 'professional_role' => 'Police Officer']);
@@ -180,6 +214,9 @@ class Police extends Controller
         ];
         $caseUpdateModel->insert($updateData);
 
+        // Note: Case status is already updated via case_updates table (status: Referred)
+        // The case update insert above handles status tracking
+
         message("Case successfully referred to {$orgName}!");
       } else {
         message("Failed to refer case. " . (isset($referralModel->errors) ? implode(", ", $referralModel->errors) : ""));
@@ -245,8 +282,9 @@ class Police extends Controller
 
     $case = $caseModel->first(['caseid' => $id]);
     if ($case) {
-      // Get all updates
-      $case->updates = $caseUpdateModel->where(['caseid' => $id]);
+      // Get all updates with newest first
+      $case->updates = $caseUpdateModel->where(['caseid' => $id], [], ['created_at' => 'DESC']);
+      $case->latest_update = $case->updates[0] ?? null;
 
       // Formatting date for JS
       $case->created_at_fmt = date("F j, Y, g:i a", strtotime($case->created_at));
@@ -256,6 +294,55 @@ class Police extends Controller
       exit;
     } else {
       echo json_encode(['error' => 'Case not found']);
+      exit;
+    }
+  }
+
+  public function update_case()
+  {
+    $ses = new Session();
+    if (!$ses->isLoggedIn()) {
+      redirectcaseworker('caseworkersignin');
+    }
+
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+      $caseUpdateModel = new Caseupdatemodel();
+
+      $data = $_POST;
+      // Note: userid is not set as caseworkers are not in users table, so it remains NULL
+
+      if ($caseUpdateModel->insert($data)) {
+        message("Case updated successfully!");
+      } else {
+        message("Failed to update case. " . (isset($caseUpdateModel->errors) ? implode(", ", $caseUpdateModel->errors) : ""));
+      }
+    }
+
+    redirectcaseworker('police');
+  }
+
+  public function get_case_updates($id = null)
+  {
+    $ses = new Session();
+    if (!$ses->isLoggedIn()) {
+      echo json_encode(['success' => false, 'error' => 'Unauthorized']);
+      exit;
+    }
+
+    if (!$id) {
+      echo json_encode(['success' => false, 'error' => 'No ID provided']);
+      exit;
+    }
+
+    $caseUpdateModel = new Caseupdatemodel();
+    $updates = $caseUpdateModel->where(['caseid' => $id], [], ['created_at' => 'DESC'], 5); // Get latest 5 updates
+
+    if ($updates) {
+      header('Content-Type: application/json');
+      echo json_encode(['success' => true, 'updates' => $updates]);
+      exit;
+    } else {
+      echo json_encode(['success' => false, 'error' => 'No updates found']);
       exit;
     }
   }

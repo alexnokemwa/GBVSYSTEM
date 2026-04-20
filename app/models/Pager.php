@@ -42,17 +42,23 @@ class Pager
  		$this->page_number = $page_number;
  		$this->limit = $limit;
 
- 		$url = isset($_GET['url']) ? $_GET['url'] : '';
+		$query = $_GET;
+		$query['page'] = $page_number;
 
-  		$current_link = ROOT. "/". $url . '?' .trim(str_replace("url=", "", str_replace($url, "", $_SERVER['QUERY_STRING'])),'&');
- 		$current_link = !strstr($current_link, "page=") ? $current_link . "&page=1":$current_link;
- 		
- 		if(!strstr($current_link, "?")){
- 			$current_link = str_replace("&page=", "?page=", $current_link);
- 		}
+		$path = $_SERVER['PHP_SELF'] ?? '';
+		if (!empty($_SERVER['REQUEST_URI'])) {
+			$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? $path;
+		}
 
- 		$first_link = preg_replace('/page=[0-9]+/', "page=1", $current_link);
- 		$next_link = preg_replace('/page=[0-9]+/', "page=".($page_number + $extras + 1), $current_link);
+		$current_link = $path . '?' . http_build_query($query);
+
+		$first_query = $query;
+		$first_query['page'] = 1;
+		$first_link = $path . '?' . http_build_query($first_query);
+
+		$next_query = $query;
+		$next_query['page'] = $page_number + $extras + 1;
+		$next_link = $path . '?' . http_build_query($next_query);
 
  		$this->links['first'] = $first_link;
  		$this->links['current'] = $current_link;
@@ -75,9 +81,9 @@ class Pager
 			    <?php for($x = $this->start; $x <= $this->end;$x++):?>
  			    	<li style="<?=$this->li_styles?>" class="<?=$this->li_class?> 
  			    	<?=($x == $this->page_number)?' active ':'';?>
- 			    	"><a style="<?=$this->a_styles?>" class="<?=$this->a_class?>" href="
- 			    		<?= preg_replace('/page=[0-9]+/', "page=".$x, $this->links['current'])?>
- 			    		"><?=$x?></a></li>
+ 			    	"><a style="<?=$this->a_styles?>" class="<?=$this->a_class?>" href="<?=
+			    		str_replace('page=' . $this->page_number, 'page=' . $x, $this->links['current'])
+			    		?>"><?=$x?></a></li>
  				<?php endfor;?>
 
 			    <li class="<?=$this->li_class?>" style="<?=$this->li_styles?>"><a style="<?=$this->a_styles?>" class="<?=$this->a_class?>" href="<?=$this->links['next']?>">Next</a></li>

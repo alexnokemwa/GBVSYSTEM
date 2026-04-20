@@ -19,7 +19,7 @@ rendercaseworkerNav();
         <span class="material-symbols-outlined fs-2">menu</span>
       </button>
       <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">
-        <?= __('welcome_ngo_officer', 'Welcome, NGO Officer') ?>
+        <?= __('welcome_ngo_officer', 'Welcome, NGO Officer') ?> logged as <?= esc($user->full_name ?? '') ?>
       </h2>
       <h2 class="h6 fw-bold mb-0 text-primary d-sm-none"><?= __('dashboard', 'Dashboard') ?></h2>
     </div>

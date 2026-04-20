@@ -19,7 +19,8 @@ rendercaseworkerNav();
                 <span class="material-symbols-outlined fs-2">menu</span>
             </button>
             <h2 class="h6 fw-bold mb-0 text-primary d-none d-sm-block">
-                <?= __('forensic_registry', 'Forensic Registry') ?></h2>
+                <?= __('forensic_registry', 'Forensic Registry') ?> logged as <?= esc($user->full_name ?? '') ?>
+            </h2>
             <h2 class="h6 fw-bold mb-0 text-primary d-sm-none"><?= __('registry_short', 'Registry') ?></h2>
         </div>
         <div class="d-flex align-items-center gap-2 gap-md-4">
@@ -76,7 +77,8 @@ rendercaseworkerNav();
                                 class="small fw-semibold text-primary text-uppercase tracking-wide"><?= __('compliance_overview', 'Compliance Overview') ?></span>
                             <h3 class="display-6 fw-bold mt-2 mb-1"><?= $stats['compliance'] ?? 0 ?>%</h3>
                             <p class="small text-muted">
-                                <?= __('documentation_accuracy_rate', 'Documentation Accuracy Rate') ?></p>
+                                <?= __('documentation_accuracy_rate', 'Documentation Accuracy Rate') ?>
+                            </p>
                         </div>
                         <div class="mt-3">
                             <div class="bg-light rounded-pill overflow-hidden" style="height: 8px;">
@@ -112,7 +114,8 @@ rendercaseworkerNav();
                         <p class="small text-muted fw-medium mb-1"><?= __('pending_reports', 'Pending Reports') ?></p>
                         <h3 class="h2 fw-bold mb-1"><?= $stats['pending'] ?? 0 ?></h3>
                         <p class="small text-muted mb-0">
-                            <?= __('requires_review_from_your_area', 'Requires review from your area') ?></p>
+                            <?= __('requires_review_from_your_area', 'Requires review from your area') ?>
+                        </p>
                     </div>
                 </div>
             </div>
@@ -142,7 +145,8 @@ rendercaseworkerNav();
                                 <th class="px-3 py-3 border-0 fw-semibold"><?= __('exam_date', 'Exam Date') ?></th>
                                 <th class="px-3 py-3 border-0 fw-semibold"><?= __('examiner', 'Examiner') ?></th>
                                 <th class="px-3 py-3 border-0 fw-semibold">
-                                    <?= __('forensic_status', 'Forensic Status') ?></th>
+                                    <?= __('forensic_status', 'Forensic Status') ?>
+                                </th>
                                 <th class="pe-4 py-3 border-0 fw-semibold text-end"><?= __('actions', 'Actions') ?></th>
                             </tr>
                         </thead>
@@ -183,7 +187,8 @@ rendercaseworkerNav();
                             <?php else: ?>
                                 <tr>
                                     <td colspan="6" class="text-center py-5 text-muted small">
-                                        <?= __('no_forensic_logs_found', 'No forensic logs found in your locality.') ?></td>
+                                        <?= __('no_forensic_logs_found', 'No forensic logs found in your locality.') ?>
+                                    </td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>
@@ -222,7 +227,8 @@ rendercaseworkerNav();
                         style="border-radius: 1rem; background: linear-gradient(135deg, #0b5ed7 0%, #084298 100%);">
                         <div class="card-body p-4 p-lg-5 position-relative z-1">
                             <h5 class="card-title fw-bold mb-2">
-                                <?= __('upload_chain_of_custody', 'Upload Chain of Custody') ?></h5>
+                                <?= __('upload_chain_of_custody', 'Upload Chain of Custody') ?>
+                            </h5>
                             <p class="card-text text-white-50 small mb-4" style="max-width: 280px;">
                                 <?= __('upload_chain_of_custody_desc', 'Securely upload forensic evidence documentation directly to the national database with end-to-end encryption.') ?>
                             </p>
@@ -240,7 +246,8 @@ rendercaseworkerNav();
                     <div class="card border-0 shadow-sm h-100" style="border-radius: 1rem; background-color: #e9ecef;">
                         <div class="card-body p-4 p-lg-5">
                             <h5 class="card-title fw-bold text-dark mb-2">
-                                <?= __('medical_standards_wiki', 'Medical Standards Wiki') ?></h5>
+                                <?= __('medical_standards_wiki', 'Medical Standards Wiki') ?>
+                            </h5>
                             <p class="card-text text-muted small mb-4" style="max-width: 280px;">
                                 <?= __('medical_standards_wiki_desc', 'Access the latest guidelines for forensic photography and DNA sample preservation for GBV cases.') ?>
                             </p>

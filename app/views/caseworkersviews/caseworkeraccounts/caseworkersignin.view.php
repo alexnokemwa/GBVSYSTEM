@@ -78,7 +78,7 @@ rendercaseworkerHeader();
                 <?= __('authorized_personnel_only', '"Authorized Personnel Only. Your session is encrypted and monitored for security. Accessing this system without authorization is strictly prohibited."') ?>
             </div>
             <div class="mt-4 text-center text-muted small opacity-50">
-                <?= __('protected_by_security_protocol', 'Protected by Digital Sanctuary Security Protocol v4.2.0') ?>
+                <?= __('protected_by_security_protocol', 'Protected by GBV System Security Protocol v4.2.0') ?>
             </div>
         </div>
     </section>

@@ -9,6 +9,7 @@ use app\core\Controller;
 use app\models\Reportcasemodel;
 use app\models\Caseupdatemodel;
 use app\models\Caseworkersorganizationsignup;
+use app\models\Pager;
 use app\models\Session;
 
 /**
@@ -16,6 +17,15 @@ use app\models\Session;
  */
 class Caserecords extends Controller
 {
+  private function getLatestCaseUpdate(Caseupdatemodel $caseUpdateModel, $caseId)
+  {
+    $caseUpdateModel->order_column = 'created_at';
+    $caseUpdateModel->order_type = 'desc';
+    $updates = $caseUpdateModel->where(['caseid' => $caseId]);
+
+    return $updates[0] ?? null;
+  }
+
   public function index()
   {
     $ses = new Session();
@@ -48,9 +58,12 @@ class Caserecords extends Controller
       'village' => $village
     ]);
 
-    // Fetch latest status and counts
+// Fetch latest status and counts
     $data = [];
+    $data['user'] = $ses->user();
     $data['cases'] = [];
+    $data['all_cases'] = [];
+    $data['total_cases'] = 0;
     $data['stats'] = [
       'open' => 0,
       'resolved' => 0,
@@ -59,23 +72,30 @@ class Caserecords extends Controller
 
     if ($cases) {
       foreach ($cases as $case) {
-        // Get latest update for status
-        $caseUpdateModel->order_column = 'created_at';
-        $caseUpdateModel->order_type = 'desc';
-        $latestUpdate = $caseUpdateModel->first(['caseid' => $case->caseid]);
-        $case->status = $latestUpdate ? $latestUpdate->status : 'Pending';
+        $latestUpdate = $this->getLatestCaseUpdate($caseUpdateModel, $case->caseid);
+        $case->latest_update = $latestUpdate;
+        $case->status = $latestUpdate->status ?? 'Pending';
+        $case->latest_description = $latestUpdate->update_description ?? $case->description ?? 'No updates recorded';
 
-        // Add to stats
-        $statusKey = strtolower(str_replace(' ', '_', $case->status));
-        if (isset($data['stats'][$statusKey])) {
-          $data['stats'][$statusKey]++;
-        } else if ($case->status == 'Pending') {
+        $normalizedStatus = strtolower(trim((string) $case->status));
+
+        if ($normalizedStatus === 'pending') {
           $data['stats']['open']++;
+        } elseif ($normalizedStatus === 'closed') {
+          $data['stats']['resolved']++;
+        } else {
+          $data['stats']['under_review']++;
         }
 
         $data['cases'][] = $case;
       }
     }
+
+    $data['all_cases'] = $data['cases'];
+    $pager = new Pager(5);
+    $data['total_cases'] = count($data['cases']);
+    $data['cases'] = array_slice($data['cases'], $pager->offset, $pager->limit);
+    $data['pager'] = $pager;
 
     $this->view('caseworkersviews/caseworkerpages/commonpages/caserecords', $data);
   }
