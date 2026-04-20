@@ -33,15 +33,17 @@ class Reportcasemodel
     'userid',
     'latitude',
     'longitude',
+    'caseworker_id',
+    'orgid',
   ];
 
   protected $validationRules = [
     'incident_type' => ['required'],
     'incident_date' => ['required'],
     'description' => ['required'],
-    'county' => ['alpha_space', 'required'],
-    'ward' => ['alpha_space', 'required'],
-    'village' => ['alpha_space', 'required'],
+    'county' => ['alpha_numeric_symbol_space', 'required'],
+    'ward' => ['alpha_numeric_symbol_space', 'required'],
+    'village' => ['alpha_numeric_symbol_space', 'required'],
   ];
 
   /**
@@ -170,7 +172,6 @@ class Reportcasemodel
 
       // Store evidence paths as JSON
       $data['evidence_file_path'] = !empty($evidencePaths) ? json_encode($evidencePaths) : null;
-      $data['date_created'] = date("Y-m-d H:i:s");
 
       // Insert the record
       $insert_id = $this->insert($data);
