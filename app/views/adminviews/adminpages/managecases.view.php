@@ -1,5 +1,12 @@
 <?php
 renderadminHeader();
+$summary = $summary ?? (object) [
+    'total_cases' => 0,
+    'critical_cases' => 0,
+    'urgent_cases' => 0,
+    'counties_covered' => 0,
+];
+$cases = $cases ?? [];
 ?>
 <?php
 renderadminNav();
@@ -17,7 +24,7 @@ renderadminNav();
     <div class="row align-items-center mb-4">
         <div class="col">
             <h2 class="fw-bold mb-1">Case Management</h2>
-            <p class="text-muted small fw-medium mb-0">Monitoring and coordinating 1,284 ongoing sanctuary
+            <p class="text-muted small fw-medium mb-0">Monitoring and coordinating <?= number_format((int) ($summary->total_cases ?? 0)) ?> ongoing sanctuary
                 protocols.</p>
         </div>
         <div class="col-auto d-flex gap-2">
@@ -37,17 +44,17 @@ renderadminNav();
                 <div class="card-body">
                     <span class="text-uppercase fw-bold small opacity-75 d-block mb-2"
                         style="letter-spacing: 1px;">Enterprise Capacity</span>
-                    <h3 class="display-4 fw-bolder mb-3">1,284</h3>
-                    <p class="mb-4 opacity-75">Active cases across all sanctuary sectors. Currently at 84%
-                        capacity utilization.</p>
+                    <h3 class="display-4 fw-bolder mb-3"><?= number_format((int) ($summary->total_cases ?? 0)) ?></h3>
+                    <p class="mb-4 opacity-75">Active cases across all sanctuary sectors and counties currently being
+                        tracked by the platform.</p>
                     <div class="d-flex gap-3">
                         <div class="bg-white bg-opacity-10 rounded-3 p-3 flex-fill">
                             <small class="d-block opacity-75 mb-1">Priority High</small>
-                            <span class="h4 fw-bold">142</span>
+                            <span class="h4 fw-bold"><?= number_format((int) ($summary->critical_cases ?? 0)) ?></span>
                         </div>
                         <div class="bg-white bg-opacity-10 rounded-3 p-3 flex-fill">
                             <small class="d-block opacity-75 mb-1">Pending Reviews</small>
-                            <span class="h4 fw-bold">56</span>
+                            <span class="h4 fw-bold"><?= number_format((int) ($summary->urgent_cases ?? 0)) ?></span>
                         </div>
                     </div>
                 </div>
@@ -61,42 +68,23 @@ renderadminNav();
                 </div>
                 <div class="card-body p-0">
                     <div class="list-group list-group-flush border-0">
-                        <div class="list-group-item border-0 d-flex gap-3 px-0 py-3">
-                            <div class="avatar-circle bg-success bg-opacity-10 text-success">
-                                <span class="material-symbols-outlined fs-6">check_circle</span>
-                            </div>
-                            <div class="lh-sm">
-                                <div class="fw-bold small">Case #8821 Closed</div>
-                                <small class="text-muted d-block mt-1">Final report validated by Senior Lead
-                                    Sarah J.</small>
-                                <small class="text-muted opacity-50 fw-bold" style="font-size: 10px;">12 mins
-                                    ago</small>
-                            </div>
-                        </div>
-                        <div class="list-group-item border-0 d-flex gap-3 px-0 py-3">
-                            <div class="avatar-circle bg-primary bg-opacity-10 text-primary">
-                                <span class="material-symbols-outlined fs-6">person_add</span>
-                            </div>
-                            <div class="lh-sm">
-                                <div class="fw-bold small">New Intake: John D.</div>
-                                <small class="text-muted d-block mt-1">Assigned to Worker: Marcus V. (West
-                                    Wing)</small>
-                                <small class="text-muted opacity-50 fw-bold" style="font-size: 10px;">45 mins
-                                    ago</small>
-                            </div>
-                        </div>
-                        <div class="list-group-item border-0 d-flex gap-3 px-0 pt-3">
-                            <div class="avatar-circle bg-danger bg-opacity-10 text-danger">
-                                <span class="material-symbols-outlined fs-6">warning</span>
-                            </div>
-                            <div class="lh-sm">
-                                <div class="fw-bold small">Incident Log #404</div>
-                                <small class="text-muted d-block mt-1">Unscheduled maintenance required in
-                                    Sector 4.</small>
-                                <small class="text-muted opacity-50 fw-bold" style="font-size: 10px;">2 hours
-                                    ago</small>
-                            </div>
-                        </div>
+                        <?php if (!empty($cases)): ?>
+                            <?php foreach (array_slice($cases, 0, 3) as $case): ?>
+                                <?php $status = strtolower((string) ($case->latest_status ?? 'pending')); ?>
+                                <div class="list-group-item border-0 d-flex gap-3 px-0 py-3">
+                                    <div class="avatar-circle <?= $status === 'resolved' || $status === 'closed' ? 'bg-success bg-opacity-10 text-success' : ($status === 'pending' ? 'bg-danger bg-opacity-10 text-danger' : 'bg-primary bg-opacity-10 text-primary') ?>">
+                                        <span class="material-symbols-outlined fs-6"><?= $status === 'resolved' || $status === 'closed' ? 'check_circle' : ($status === 'pending' ? 'warning' : 'person_add') ?></span>
+                                    </div>
+                                    <div class="lh-sm">
+                                        <div class="fw-bold small"><?= esc($case->case_number ?: ('Case #' . $case->caseid)) ?></div>
+                                        <small class="text-muted d-block mt-1"><?= esc($case->incident_type) ?> in <?= esc($case->county) ?><?= !empty($case->caseworker_name) ? ' assigned to ' . esc($case->caseworker_name) : '' ?>.</small>
+                                        <small class="text-muted opacity-50 fw-bold" style="font-size: 10px;"><?= date('M d, Y H:i', strtotime((string) $case->created_at)) ?></small>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <div class="list-group-item border-0 px-0 py-3 text-muted">No recent case activity is available yet.</div>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
@@ -145,58 +133,46 @@ renderadminNav();
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td class="fw-bold text-primary">CS-9921</td>
-                        <td>
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="avatar-circle bg-primary bg-opacity-10 text-primary">MV</div>
-                                <span class="fw-medium">Marcus Valerius</span>
-                            </div>
-                        </td>
-                        <td><span class="status-badge bg-active">Active</span></td>
-                        <td class="text-muted fw-medium">West County</td>
-                        <td class="text-muted">Today, 09:42 AM</td>
-                        <td class="text-end">
-                            <button class="btn btn-link text-muted p-0"><span
-                                    class="material-symbols-outlined">more_vert</span></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="fw-bold text-primary">CS-9844</td>
-                        <td>
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="avatar-circle bg-danger bg-opacity-10 text-danger">SJ</div>
-                                <span class="fw-medium">Sarah Jenkins</span>
-                            </div>
-                        </td>
-                        <td><span class="status-badge bg-pending">Pending Approval</span></td>
-                        <td class="text-muted fw-medium">East River</td>
-                        <td class="text-muted">Yesterday, 04:15 PM</td>
-                        <td class="text-end">
-                            <button class="btn btn-link text-muted p-0"><span
-                                    class="material-symbols-outlined">more_vert</span></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="fw-bold text-primary">CS-9712</td>
-                        <td>
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="avatar-circle bg-light text-muted">AK</div>
-                                <span class="fw-medium">Avery Klein</span>
-                            </div>
-                        </td>
-                        <td><span class="status-badge bg-closed">Closed</span></td>
-                        <td class="text-muted fw-medium">North Highlands</td>
-                        <td class="text-muted">Oct 12, 2023</td>
-                        <td class="text-end">
-                            <button class="btn btn-link text-muted p-0"><span
-                                    class="material-symbols-outlined">more_vert</span></button>
-                        </td>
-                    </tr>
+                    <?php if (!empty($cases)): ?>
+                        <?php foreach ($cases as $case): ?>
+                            <?php
+                            $status = strtolower((string) ($case->latest_status ?? 'pending'));
+                            $badgeClass = $status === 'resolved' || $status === 'closed' ? 'bg-closed' : ($status === 'pending' ? 'bg-pending' : 'bg-active');
+                            $name = $case->caseworker_name ?: 'Unassigned';
+                            $initials = '';
+                            foreach (preg_split('/\s+/', trim((string) $name)) as $part) {
+                                if ($part !== '') {
+                                    $initials .= strtoupper(substr($part, 0, 1));
+                                }
+                            }
+                            $initials = substr($initials, 0, 2) ?: 'NA';
+                            ?>
+                            <tr>
+                                <td class="fw-bold text-primary"><?= esc($case->case_number ?: ('CASE-' . $case->caseid)) ?></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle bg-primary bg-opacity-10 text-primary"><?= esc($initials) ?></div>
+                                        <span class="fw-medium"><?= esc($name) ?></span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge <?= $badgeClass ?>"><?= ucfirst($status) ?></span></td>
+                                <td class="text-muted fw-medium"><?= esc($case->county) ?></td>
+                                <td class="text-muted"><?= date('M d, Y', strtotime((string) $case->created_at)) ?></td>
+                                <td class="text-end">
+                                    <button class="btn btn-link text-muted p-0"><span
+                                            class="material-symbols-outlined">more_vert</span></button>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td class="py-4 text-muted" colspan="6">No cases have been reported yet.</td>
+                        </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
             <div class="p-3 bg-white border-top d-flex justify-content-between align-items-center">
-                <small class="text-muted fw-medium">Showing <b>1-10</b> of <b>1,284</b> cases</small>
+                <small class="text-muted fw-medium">Showing <b><?= count($cases) ?></b> case<?= count($cases) === 1 ? '' : 's' ?> in the current snapshot</small>
                 <nav aria-label="Table pagination">
                     <ul class="pagination pagination-sm mb-0 gap-1">
                         <li class="page-item"><a class="page-link rounded border-0" href="#"><span

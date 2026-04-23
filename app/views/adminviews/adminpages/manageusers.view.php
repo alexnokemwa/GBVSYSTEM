@@ -1,5 +1,12 @@
 <?php
 renderadminHeader();
+$summary = $summary ?? (object) [
+    'total_users' => 0,
+    'survivor_accounts' => 0,
+    'case_workers' => 0,
+    'pending_approval' => 0,
+];
+$accounts = $accounts ?? [];
 ?>
 <?php
 renderadminNav();
@@ -46,10 +53,10 @@ renderadminNav();
                 <div class="stat-card primary">
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Total Active Users</p>
-                    <h3 class="fw-black mb-3" style="font-weight: 900;">1,284</h3>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;"><?= number_format(count($accounts)) ?></h3>
                     <div class="d-flex align-items-center text-success small fw-bold">
                         <span class="material-symbols-outlined me-1" style="font-size: 16px;">trending_up</span>
-                        +12% this month
+                        Live directory snapshot
                     </div>
                 </div>
             </div>
@@ -57,7 +64,7 @@ renderadminNav();
                 <div class="stat-card secondary">
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Survivor Accounts</p>
-                    <h3 class="fw-black mb-3" style="font-weight: 900;">842</h3>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;"><?= number_format((int) ($summary->survivor_accounts ?? 0)) ?></h3>
                     <div class="text-muted small">Secured &amp; Encrypted</div>
                 </div>
             </div>
@@ -65,7 +72,7 @@ renderadminNav();
                 <div class="stat-card tertiary">
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Case Workers</p>
-                    <h3 class="fw-black mb-3" style="font-weight: 900;">156</h3>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;"><?= number_format((int) ($summary->case_workers ?? 0)) ?></h3>
                     <div class="text-muted small fw-bold">98% Active</div>
                 </div>
             </div>
@@ -73,7 +80,7 @@ renderadminNav();
                 <div class="stat-card error">
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Pending Approval</p>
-                    <h3 class="fw-black mb-3" style="font-weight: 900;">14</h3>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;"><?= number_format((int) ($summary->pending_approval ?? 0)) ?></h3>
                     <div class="text-danger small fw-bold">Action Required</div>
                 </div>
             </div>
@@ -107,133 +114,61 @@ renderadminNav();
                             </tr>
                         </thead>
                         <tbody>
-                            <!-- Row 1 -->
-                            <tr>
-                                <td class="ps-3">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar-circle" style="background-color: #d4e3ff; color: #005dac;">EM
-                                        </div>
-                                        <div>
-                                            <div class="fw-bold mb-0">Esther Mwangi</div>
-                                            <div class="text-muted small">esther.m@sanctuary.org</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="badge badge-type badge-case-worker">Case Worker</span></td>
-                                <td>
-                                    <div class="status-active small fw-bold">
-                                        <span class="status-dot"></span> Active
-                                    </div>
-                                </td>
-                                <td class="text-muted small fw-medium">Oct 12, 2023</td>
-                                <td class="text-end pe-3">
-                                    <div class="d-flex justify-content-end gap-1">
-                                        <button class="action-btn" title="History"><span
-                                                class="material-symbols-outlined">history</span></button>
-                                        <button class="action-btn" title="Edit"><span
-                                                class="material-symbols-outlined">edit</span></button>
-                                        <button class="action-btn delete" title="Block"><span
-                                                class="material-symbols-outlined">block</span></button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <!-- Row 2 -->
-                            <tr>
-                                <td class="ps-3">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar-circle" style="background-color: #94f990; color: #006e1c;">SO
-                                        </div>
-                                        <div>
-                                            <div class="fw-bold mb-0">Anonymous #8821</div>
-                                            <div class="text-muted small">Encrypted UUID: 8k-92j-2l</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="badge badge-type badge-survivor">Survivor Account</span></td>
-                                <td>
-                                    <div class="status-active small fw-bold">
-                                        <span class="status-dot"></span> Active
-                                    </div>
-                                </td>
-                                <td class="text-muted small fw-medium">Dec 01, 2023</td>
-                                <td class="text-end pe-3">
-                                    <div class="d-flex justify-content-end gap-1">
-                                        <button class="action-btn"><span
-                                                class="material-symbols-outlined">history</span></button>
-                                        <button class="action-btn"><span
-                                                class="material-symbols-outlined">edit</span></button>
-                                        <button class="action-btn delete"><span
-                                                class="material-symbols-outlined">block</span></button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <!-- Row 3 -->
-                            <tr>
-                                <td class="ps-3">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar-circle" style="background-color: #ffdad6; color: #ba1a1a;">JO
-                                        </div>
-                                        <div>
-                                            <div class="fw-bold mb-0">John Onyango</div>
-                                            <div class="text-muted small">j.onyango@partner.org</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="badge badge-type badge-partner">Partner Admin</span></td>
-                                <td>
-                                    <div class="status-suspended small fw-bold text-danger">
-                                        <span class="status-dot"></span> Suspended
-                                    </div>
-                                </td>
-                                <td class="text-muted small fw-medium">Jan 15, 2024</td>
-                                <td class="text-end pe-3">
-                                    <div class="d-flex justify-content-end gap-1">
-                                        <button class="action-btn"><span
-                                                class="material-symbols-outlined">history</span></button>
-                                        <button class="action-btn"><span
-                                                class="material-symbols-outlined">edit</span></button>
-                                        <button class="action-btn" style="color: var(--bs-primary);"><span
-                                                class="material-symbols-outlined">settings_backup_restore</span></button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <!-- Row 4 -->
-                            <tr>
-                                <td class="ps-3">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar-circle" style="background-color: #a5c8ff; color: #004786;">KW
-                                        </div>
-                                        <div>
-                                            <div class="fw-bold mb-0">Kendi Wambui</div>
-                                            <div class="text-muted small">kendi.w@sanctuary.org</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="badge badge-type badge-case-worker">Case Worker</span></td>
-                                <td>
-                                    <div class="status-active small fw-bold">
-                                        <span class="status-dot"></span> Active
-                                    </div>
-                                </td>
-                                <td class="text-muted small fw-medium">Feb 02, 2024</td>
-                                <td class="text-end pe-3">
-                                    <div class="d-flex justify-content-end gap-1">
-                                        <button class="action-btn"><span
-                                                class="material-symbols-outlined">history</span></button>
-                                        <button class="action-btn"><span
-                                                class="material-symbols-outlined">edit</span></button>
-                                        <button class="action-btn delete"><span
-                                                class="material-symbols-outlined">block</span></button>
-                                    </div>
-                                </td>
-                            </tr>
+                            <?php if (!empty($accounts)): ?>
+                                <?php foreach ($accounts as $account): ?>
+                                    <?php
+                                    $initials = '';
+                                    foreach (preg_split('/\s+/', trim((string) $account->display_name)) as $part) {
+                                        if ($part !== '') {
+                                            $initials .= strtoupper(substr($part, 0, 1));
+                                        }
+                                    }
+                                    $initials = substr($initials, 0, 2) ?: 'NA';
+                                    $badgeClass = $account->account_type === 'Case Worker' ? 'badge-case-worker' : ($account->account_type === 'Survivor Account' ? 'badge-survivor' : 'badge-partner');
+                                    $isActive = strtolower((string) $account->account_status) === 'active';
+                                    ?>
+                                    <tr>
+                                        <td class="ps-3">
+                                            <div class="d-flex align-items-center gap-3">
+                                                <div class="avatar-circle" style="background-color: #d4e3ff; color: #005dac;"><?= esc($initials) ?>
+                                                </div>
+                                                <div>
+                                                    <div class="fw-bold mb-0"><?= esc($account->display_name) ?></div>
+                                                    <div class="text-muted small"><?= esc($account->email) ?></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-type <?= $badgeClass ?>"><?= esc($account->account_type) ?></span></td>
+                                        <td>
+                                            <div class="<?= $isActive ? 'status-active' : 'status-suspended text-danger' ?> small fw-bold">
+                                                <span class="status-dot"></span> <?= ucfirst((string) $account->account_status) ?>
+                                            </div>
+                                        </td>
+                                        <td class="text-muted small fw-medium"><?= date('M d, Y', strtotime((string) $account->created_at)) ?></td>
+                                        <td class="text-end pe-3">
+                                            <div class="d-flex justify-content-end gap-1">
+                                                <button class="action-btn" title="History"><span
+                                                        class="material-symbols-outlined">history</span></button>
+                                                <button class="action-btn" title="Edit"><span
+                                                        class="material-symbols-outlined">edit</span></button>
+                                                <button class="action-btn <?= $isActive ? 'delete' : '' ?>" title="Change Status"><span
+                                                        class="material-symbols-outlined"><?= $isActive ? 'block' : 'settings_backup_restore' ?></span></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <tr>
+                                    <td class="ps-3 py-4 text-muted" colspan="5">No user records are available yet.</td>
+                                </tr>
+                            <?php endif; ?>
                         </tbody>
                     </table>
                 </div>
                 <!-- Pagination -->
                 <div
                     class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 pt-4 border-top border-light">
-                    <p class="text-muted small fw-medium mb-0">Showing 1 to 10 of 1,284 guardians</p>
+                    <p class="text-muted small fw-medium mb-0">Showing <?= count($accounts) ?> account<?= count($accounts) === 1 ? '' : 's' ?> in the current snapshot</p>
                     <nav aria-label="Page navigation" class="mt-3 mt-md-0">
                         <ul class="pagination pagination-sm mb-0 gap-1 border-0">
                             <li class="page-item">

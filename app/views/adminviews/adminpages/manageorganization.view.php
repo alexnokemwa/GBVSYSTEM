@@ -1,5 +1,12 @@
 <?php
 renderadminHeader();
+$summary = $summary ?? (object) [
+    'total_organizations' => 0,
+    'ngos' => 0,
+    'medical_facilities' => 0,
+    'counties_covered' => 0,
+];
+$organizations = $organizations ?? [];
 ?>
 <?php
 renderadminNav();
@@ -37,10 +44,10 @@ renderadminNav();
                 <div class="card h-100 p-4 border-0 position-relative overflow-hidden">
                     <div class="position-relative z-1">
                         <small class="text-uppercase fw-bold text-muted ls-wide">Total Network Growth</small>
-                        <h2 class="display-4 fw-black my-2">1,284</h2>
+                        <h2 class="display-4 fw-black my-2"><?= number_format((int) ($summary->total_organizations ?? 0)) ?></h2>
                         <div class="badge-growth d-inline-flex align-items-center">
                             <span class="material-symbols-outlined fs-6 me-1">trending_up</span>
-                            +12.4% this quarter
+                            Registered organizations
                         </div>
                     </div>
                     <div class="position-absolute bottom-0 end-0 opacity-10" style="width: 250px;">
@@ -57,8 +64,8 @@ renderadminNav();
                         <span class="material-symbols-outlined">pending_actions</span>
                     </div>
                     <small class="text-uppercase fw-bold text-muted ls-wide">Awaiting Approval</small>
-                    <h3 class="fw-extrabold mt-1">42</h3>
-                    <p class="small text-muted mt-2 mb-0">Requires verification</p>
+                    <h3 class="fw-extrabold mt-1"><?= number_format((int) ($summary->ngos ?? 0)) ?></h3>
+                    <p class="small text-muted mt-2 mb-0">NGO partners on record</p>
                 </div>
             </div>
             <div class="col-lg-3">
@@ -68,8 +75,8 @@ renderadminNav();
                         <span class="material-symbols-outlined">home_health</span>
                     </div>
                     <small class="text-uppercase fw-bold text-muted ls-wide">Active Safe Houses</small>
-                    <h3 class="fw-extrabold mt-1">916</h3>
-                    <p class="small text-muted mt-2 mb-0">Currently operational</p>
+                    <h3 class="fw-extrabold mt-1"><?= number_format((int) ($summary->medical_facilities ?? 0)) ?></h3>
+                    <p class="small text-muted mt-2 mb-0">Medical facilities registered</p>
                 </div>
             </div>
             <!-- Health Card -->
@@ -79,15 +86,15 @@ renderadminNav();
                         <div>
                             <small class="text-uppercase fw-bold opacity-75 ls-wide">Network Health</small>
                             <div class="d-flex align-items-center gap-4 mt-2">
-                                <h2 class="fw-black mb-0">98.2%</h2>
+                                <h2 class="fw-black mb-0"><?= number_format((int) ($summary->counties_covered ?? 0)) ?></h2>
                                 <div class="flex-grow-1 bg-white bg-opacity-20 rounded-pill"
                                     style="height: 10px; min-width: 200px;">
-                                    <div class="bg-white h-100 rounded-pill" style="width: 98%;"></div>
+                                    <div class="bg-white h-100 rounded-pill" style="width: <?= min(100, max(8, ((int) ($summary->counties_covered ?? 0)) * 10)) ?>%;"></div>
                                 </div>
                             </div>
                         </div>
-                        <p class="small opacity-75 mb-0 mt-3 mt-md-0">Operational stability across all global
-                            regions.</p>
+                        <p class="small opacity-75 mb-0 mt-3 mt-md-0">Distinct counties currently represented in the
+                            partner network.</p>
                     </div>
                 </div>
             </div>
@@ -129,135 +136,56 @@ renderadminNav();
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- Row 1 -->
-                        <tr>
-                            <td>
-                                <div class="d-flex align-items-center gap-3">
-                                    <img alt="Logo" class="org-logo bg-primary-subtle"
-                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZw1mYIno7zDbbTOA8pO6g_taGA6J3soWOqFdFXeRu8WIVLxjRwMon1nhf7JN8Rcp_P-Xo1J1RNsQVbTg2eP5v_JVHCUDIs6Ir4ULoQ1_9XnsljLP6EBUEvc_jYv5im4feuU-QJHhDdRVexUXGCPySZmXu9Oi1_2GZookUAupYJ03CrV0-Ms3xmWOVeBT01yh3YHeRiq82VCpgOT_WNLL9RxDzYxdGQIyG0pb-XzTjpalo_63CdiKr56A-N3CxMlpBOk4C3aVF2h3q" />
-                                    <div>
-                                        <div class="fw-bold">Beacon Hope International</div>
-                                        <div class="small text-muted">ID: BH-2093-AF</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td><span class="status-pill bg-primary bg-opacity-10 text-primary">NGO</span></td>
-                            <td>
-                                <div class="d-flex align-items-center gap-1 small fw-medium">
-                                    <span class="material-symbols-outlined text-success fs-6">verified</span>
-                                    Tier 1 Certified
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center gap-2 small fw-bold">
-                                    <div class="rounded-circle bg-success" style="width: 8px; height: 8px;"></div>
-                                    Active
-                                </div>
-                            </td>
-                            <td class="text-end">
-                                <button class="btn btn-light btn-sm rounded-circle p-2">
-                                    <span class="material-symbols-outlined fs-5">more_vert</span>
-                                </button>
-                            </td>
-                        </tr>
-                        <!-- Row 2 -->
-                        <tr>
-                            <td>
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="org-logo bg-light d-flex align-items-center justify-content-center">
-                                        <span class="material-symbols-outlined text-muted">apartment</span>
-                                    </div>
-                                    <div>
-                                        <div class="fw-bold">North Star Logistics</div>
-                                        <div class="small text-muted">ID: NS-4421-EU</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td><span class="status-pill bg-light text-muted">Corporate Sponsor</span></td>
-                            <td><span class="small text-muted fst-italic">Documentation Pending</span></td>
-                            <td>
-                                <div class="d-flex align-items-center gap-2 small fw-bold text-muted">
-                                    <div class="rounded-circle bg-secondary-subtle" style="width: 8px; height: 8px;">
-                                    </div>
-                                    Pending Approval
-                                </div>
-                            </td>
-                            <td class="text-end">
-                                <button class="btn btn-light btn-sm rounded-circle p-2">
-                                    <span class="material-symbols-outlined fs-5">more_vert</span>
-                                </button>
-                            </td>
-                        </tr>
-                        <!-- Row 3 -->
-                        <tr>
-                            <td>
-                                <div class="d-flex align-items-center gap-3">
-                                    <img alt="Logo" class="org-logo bg-danger-subtle"
-                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnIBrweTKX8Y0s3CznRbF0UUxI74TW5R9XcB1B4H14q7SMi9cXCLy_5y1L-Wr8m-8I5pFfrvYDELxDTDO1QI7qslZ6Pjs5vr2gw9TKz8Qo-kF7Vk8kHhQHQ5HJkDyp1zQ-kvoB46ttxK4D1I317983y1HkFmep3ip1DoqWNQGN9OX5CnfqFX7FSvWm3Ftf25xnPeCRBfatKBER7JfnSQjT1jtuuxt27J6lXv5kRHNHVnQhx0lZemq37p202KQgwmfYUht-PYjwrRCd" />
-                                    <div>
-                                        <div class="fw-bold">Saint Jude Relief Clinic</div>
-                                        <div class="small text-muted">ID: SJ-1102-NA</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td><span class="status-pill bg-success bg-opacity-10 text-success">Medical
-                                    Facility</span></td>
-                            <td>
-                                <div class="d-flex align-items-center gap-1 small fw-medium">
-                                    <span class="material-symbols-outlined text-success fs-6">verified</span>
-                                    Fully Compliant
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center gap-2 small fw-bold">
-                                    <div class="rounded-circle bg-success" style="width: 8px; height: 8px;"></div>
-                                    Active
-                                </div>
-                            </td>
-                            <td class="text-end">
-                                <button class="btn btn-light btn-sm rounded-circle p-2">
-                                    <span class="material-symbols-outlined fs-5">more_vert</span>
-                                </button>
-                            </td>
-                        </tr>
-                        <!-- Row 4 -->
-                        <tr>
-                            <td>
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="org-logo bg-light d-flex align-items-center justify-content-center">
-                                        <span class="material-symbols-outlined text-muted">cottage</span>
-                                    </div>
-                                    <div>
-                                        <div class="fw-bold">Unity Housing Group</div>
-                                        <div class="small text-muted">ID: UH-8821-SA</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td><span class="status-pill bg-light text-muted">Shelter Provider</span></td>
-                            <td>
-                                <div class="d-flex align-items-center gap-1 small fw-bold text-danger">
-                                    <span class="material-symbols-outlined fs-6">warning</span>
-                                    Audit Required
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center gap-2 small fw-bold text-danger">
-                                    <div class="rounded-circle bg-danger" style="width: 8px; height: 8px;"></div>
-                                    Suspended
-                                </div>
-                            </td>
-                            <td class="text-end">
-                                <button class="btn btn-light btn-sm rounded-circle p-2">
-                                    <span class="material-symbols-outlined fs-5">more_vert</span>
-                                </button>
-                            </td>
-                        </tr>
+                        <?php if (!empty($organizations)): ?>
+                            <?php foreach ($organizations as $organization): ?>
+                                <?php
+                                $type = (string) $organization->org_type;
+                                $isMedical = stripos($type, 'hospital') !== false || stripos($type, 'medical') !== false || stripos($type, 'clinic') !== false;
+                                $typeClass = $type === 'NGO' ? 'bg-primary bg-opacity-10 text-primary' : ($isMedical ? 'bg-success bg-opacity-10 text-success' : 'bg-light text-muted');
+                                ?>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="org-logo bg-light d-flex align-items-center justify-content-center">
+                                                <span class="material-symbols-outlined text-muted">corporate_fare</span>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold"><?= esc($organization->org_name) ?></div>
+                                                <div class="small text-muted">Admin: <?= esc($organization->admin_name) ?></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="status-pill <?= $typeClass ?>"><?= esc($type) ?></span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-1 small fw-medium">
+                                            <span class="material-symbols-outlined text-success fs-6">verified</span>
+                                            <?= esc($organization->county) ?>, <?= esc($organization->ward) ?>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2 small fw-bold">
+                                            <div class="rounded-circle bg-success" style="width: 8px; height: 8px;"></div>
+                                            Active
+                                        </div>
+                                    </td>
+                                    <td class="text-end">
+                                        <button class="btn btn-light btn-sm rounded-circle p-2">
+                                            <span class="material-symbols-outlined fs-5">more_vert</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr>
+                                <td class="py-4 text-muted" colspan="5">No organizations have been registered yet.</td>
+                            </tr>
+                        <?php endif; ?>
                     </tbody>
                 </table>
             </div>
             <!-- Pagination -->
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center p-4 border-top">
-                <small class="text-muted mb-3 mb-sm-0">Showing 1 to 4 of 1,284 entries</small>
+                <small class="text-muted mb-3 mb-sm-0">Showing <?= count($organizations) ?> organization<?= count($organizations) === 1 ? '' : 's' ?> in the current snapshot</small>
                 <nav>
                     <ul class="pagination pagination-sm mb-0 gap-1">
                         <li class="page-item"><a class="page-link border-0 bg-light rounded-3 p-2 d-flex" href="#"><span

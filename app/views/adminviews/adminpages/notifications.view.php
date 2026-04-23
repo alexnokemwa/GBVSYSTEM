@@ -1,5 +1,12 @@
 <?php
 renderadminHeader();
+$summary = $summary ?? (object) [
+    'critical_alerts' => 0,
+    'urgent_alerts' => 0,
+    'total_cases' => 0,
+    'counties_affected' => 0,
+];
+$notifications = $notifications ?? [];
 ?>
 <?php
 renderadminNav();
@@ -40,24 +47,24 @@ renderadminNav();
                 <div class="stat-card primary">
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Active Alerts</p>
-                    <h3 class="fw-black mb-3" style="font-weight: 900;">18</h3>
-                    <div class="text-danger small fw-bold">3 require immediate action</div>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;"><?= number_format((int) ($summary->critical_alerts ?? 0)) ?></h3>
+                    <div class="text-danger small fw-bold">Critical priority cases</div>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="stat-card secondary">
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Broadcast Reach</p>
-                    <h3 class="fw-black mb-3" style="font-weight: 900;">1,248</h3>
-                    <div class="text-muted small">Personnel reached today</div>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;"><?= number_format((int) ($summary->counties_affected ?? 0)) ?></h3>
+                    <div class="text-muted small">Counties affected</div>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="stat-card tertiary">
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Messages Sent</p>
-                    <h3 class="fw-black mb-3" style="font-weight: 900;">24</h3>
-                    <div class="text-success small fw-bold">Last sent 14 minutes ago</div>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;"><?= number_format(count($notifications)) ?></h3>
+                    <div class="text-success small fw-bold">Live notifications in feed</div>
                 </div>
             </div>
         </div>
@@ -80,59 +87,40 @@ renderadminNav();
                             </div>
                         </div>
 
-                        <div class="alert-item d-flex align-items-start border-danger bg-white shadow-sm">
-                            <div class="p-2 bg-danger-subtle rounded text-danger me-3">
-                                <span class="material-symbols-outlined">warning</span>
-                            </div>
-                            <div class="flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <div class="fw-bold small text-dark">Emergency Response Required</div>
-                                    <span class="badge badge-type bg-danger-subtle text-danger">Critical</span>
+                        <?php if (!empty($notifications)): ?>
+                            <?php foreach ($notifications as $index => $notification): ?>
+                                <?php
+                                $priority = strtolower((string) ($notification->priority ?: 'standard'));
+                                $toneClass = $priority === 'critical' ? 'danger' : ($priority === 'urgent' ? 'primary' : 'success');
+                                ?>
+                                <div class="alert-item d-flex align-items-start border-<?= $toneClass ?> bg-white shadow-sm <?= $index === array_key_last($notifications) ? 'mb-0' : '' ?>">
+                                    <div class="p-2 bg-<?= $toneClass ?>-subtle rounded text-<?= $toneClass ?> me-3">
+                                        <span class="material-symbols-outlined"><?= $priority === 'critical' ? 'warning' : ($priority === 'urgent' ? 'notifications_active' : 'info') ?></span>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <div class="fw-bold small text-dark"><?= esc($notification->case_number ?: 'Case alert') ?></div>
+                                            <span class="badge badge-type bg-<?= $toneClass ?>-subtle text-<?= $toneClass ?>"><?= ucfirst($priority) ?></span>
+                                        </div>
+                                        <div class="text-muted small mb-2"><?= esc(($notification->update_description ?: $notification->incident_type) . ' - ' . $notification->county) ?></div>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="text-muted small fw-medium"><?= date('M d, Y H:i', strtotime((string) $notification->created_at)) ?></span>
+                                            <a class="text-decoration-none small fw-bold" href="#">View Case</a>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="text-muted small mb-2">Incident #4922 reported in Area 4 requires immediate
-                                    officer dispatch. High-risk situation flagged.</div>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted small fw-medium">2 minutes ago</span>
-                                    <a class="text-decoration-none small fw-bold" href="#">Take Action</a>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <div class="alert-item d-flex align-items-start border-success bg-white shadow-sm mb-0">
+                                <div class="p-2 bg-success-subtle rounded text-success me-3">
+                                    <span class="material-symbols-outlined">check_circle</span>
                                 </div>
-                            </div>
-                        </div>
-
-                        <div class="alert-item d-flex align-items-start border-primary bg-white shadow-sm">
-                            <div class="p-2 bg-primary-subtle rounded text-primary me-3">
-                                <span class="material-symbols-outlined">dns</span>
-                            </div>
-                            <div class="flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <div class="fw-bold small text-dark">Server Synchronization Complete</div>
-                                    <span class="badge badge-type badge-case-worker">System</span>
-                                </div>
-                                <div class="text-muted small mb-2">All district records have been mirrored to the
-                                    national database for the 08:00 cycle.</div>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted small fw-medium">45 minutes ago</span>
-                                    <a class="text-decoration-none small fw-bold" href="#">View Logs</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="alert-item d-flex align-items-start border-success bg-white shadow-sm mb-0">
-                            <div class="p-2 bg-success-subtle rounded text-success me-3">
-                                <span class="material-symbols-outlined">campaign</span>
-                            </div>
-                            <div class="flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <div class="fw-bold small text-dark">Quarterly Policy Update</div>
-                                    <span class="badge badge-type badge-survivor">Information</span>
-                                </div>
-                                <div class="text-muted small mb-2">The revised counselor-client confidentiality
-                                    protocols for 2024 are now available for review.</div>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted small fw-medium">3 hours ago</span>
-                                    <a class="text-decoration-none small fw-bold" href="#">Read Policy</a>
+                                <div class="flex-grow-1">
+                                    <div class="fw-bold small text-dark">No Notifications Yet</div>
+                                    <div class="text-muted small mb-2">New alerts will appear here as cases and updates are created.</div>
                                 </div>
                             </div>
-                        </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>

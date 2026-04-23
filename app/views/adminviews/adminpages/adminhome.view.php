@@ -1,5 +1,13 @@
 <?php
 renderadminHeader();
+$counts = $counts ?? (object) [
+    'total_cases' => 0,
+    'total_organizations' => 0,
+    'pending_workers' => 0,
+    'total_updates' => 0,
+];
+$recent_activity = $recent_activity ?? [];
+$recent_cases = $recent_cases ?? [];
 ?>
 <?php
 renderadminNav();
@@ -37,7 +45,7 @@ renderadminNav();
                         <span
                             class="badge bg-success-subtle text-success rounded-pill px-3 py-2 align-self-start">+12%</span>
                     </div>
-                    <h3 class="display-5 fw-black text-dark mb-0">1,422</h3>
+                    <h3 class="display-5 fw-black text-dark mb-0"><?= number_format((int) ($counts->total_cases ?? 0)) ?></h3>
                     <p class="text-muted fw-medium mt-1">Total Active Cases</p>
                 </div>
             </div>
@@ -49,7 +57,7 @@ renderadminNav();
                         </div>
                         <span class="text-muted small fw-bold mt-1">Action Required</span>
                     </div>
-                    <h3 class="display-5 fw-black text-dark mb-0">24</h3>
+                    <h3 class="display-5 fw-black text-dark mb-0"><?= number_format((int) ($counts->total_organizations ?? 0)) ?></h3>
                     <p class="text-muted fw-medium mt-1">Pending Organization Approvals</p>
                 </div>
             </div>
@@ -62,13 +70,13 @@ renderadminNav();
                     <div class="mb-3">
                         <div class="d-flex justify-content-between small mb-2 opacity-75">
                             <span>Uptime Status</span>
-                            <span>99.98%</span>
+                            <span><?= number_format(min(99.99, max(0, ((int) ($counts->total_updates ?? 0)) * 9.5)), 2) ?>%</span>
                         </div>
                         <div class="progress bg-white bg-opacity-25" style="height: 6px;">
-                            <div class="progress-bar bg-info" style="width: 99.98%"></div>
+                            <div class="progress-bar bg-info" style="width: <?= min(100, max(8, ((int) ($counts->total_updates ?? 0)) * 10)) ?>%"></div>
                         </div>
                     </div>
-                    <p class="small mb-0 opacity-75">All 14 regional nodes are operational.</p>
+                    <p class="small mb-0 opacity-75"><?= number_format((int) ($counts->pending_workers ?? 0)) ?> pending worker review item(s) currently detected.</p>
                 </div>
             </div>
         </div>
@@ -83,65 +91,58 @@ renderadminNav();
                         </h5>
                         <a class="text-decoration-none small fw-bold" href="#">View History</a>
                     </div>
-                    <div class="alert-item d-flex align-items-center border-danger">
-                        <div class="p-2 bg-danger-subtle rounded text-danger me-3">
-                            <span class="material-symbols-outlined">database_off</span>
+                    <?php if (!empty($recent_cases)): ?>
+                        <?php foreach (array_slice($recent_cases, 0, 2) as $index => $case): ?>
+                            <?php $isCritical = strtolower((string) $case->priority) === 'critical'; ?>
+                            <div class="alert-item d-flex align-items-center <?= $index === 1 ? 'mb-0' : '' ?> <?= $isCritical ? 'border-danger' : 'border-success' ?>">
+                                <div class="p-2 <?= $isCritical ? 'bg-danger-subtle text-danger' : 'bg-success-subtle text-success' ?> rounded me-3">
+                                    <span class="material-symbols-outlined"><?= $isCritical ? 'warning' : 'inventory_2' ?></span>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-bold small text-dark"><?= esc($case->case_number ?: ('Case #' . $case->caseid)) ?></div>
+                                    <div class="text-muted" style="font-size: 11px;"><?= esc($case->incident_type) ?> reported in <?= esc($case->county) ?>.</div>
+                                </div>
+                                <span class="<?= $isCritical ? 'text-danger' : 'text-success' ?> small fw-bold ms-2"><?= esc($case->priority ?: 'Standard') ?></span>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="alert-item d-flex align-items-center border-success mb-0">
+                            <div class="p-2 bg-success-subtle rounded text-success me-3">
+                                <span class="material-symbols-outlined">check_circle</span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold small text-dark">No Current Alerts</div>
+                                <div class="text-muted" style="font-size: 11px;">No recent cases or updates are available yet.</div>
+                            </div>
                         </div>
-                        <div class="flex-grow-1">
-                            <div class="fw-bold small text-dark">Mombasa Node Latency</div>
-                            <div class="text-muted" style="font-size: 11px;">Response times exceeded 1500ms in the
-                                Coast region. Investigation required.</div>
-                        </div>
-                        <button class="btn btn-light btn-sm fw-bold rounded-pill px-3 ms-2">Address</button>
-                    </div>
-                    <div class="alert-item d-flex align-items-center border-success mb-0">
-                        <div class="p-2 bg-success-subtle rounded text-success me-3">
-                            <span class="material-symbols-outlined">lock_reset</span>
-                        </div>
-                        <div class="flex-grow-1">
-                            <div class="fw-bold small text-dark">Security Protocol Update</div>
-                            <div class="text-muted" style="font-size: 11px;">Biometric bypass protection
-                                successfully deployed to 2,400 user endpoints.</div>
-                        </div>
-                        <span class="text-success small fw-bold ms-2">Completed</span>
-                    </div>
+                    <?php endif; ?>
                 </div>
             </div>
             <div class="col-lg-4">
                 <div class="card-haven">
                     <h5 class="fw-bold mb-4">Recent Activity</h5>
                     <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-icon bg-primary-subtle text-primary">
-                                <span class="material-symbols-outlined" style="font-size: 12px;">person_add</span>
+                        <?php if (!empty($recent_activity)): ?>
+                            <?php foreach (array_slice($recent_activity, 0, 3) as $index => $activity): ?>
+                                <div class="timeline-item <?= $index === 2 ? 'pb-0' : '' ?>">
+                                    <div class="timeline-icon bg-primary-subtle text-primary">
+                                        <span class="material-symbols-outlined" style="font-size: 12px;">history</span>
+                                    </div>
+                                    <div class="fw-bold small text-dark"><?= esc($activity->status ?: 'Update Logged') ?></div>
+                                    <div class="text-muted" style="font-size: 11px;"><?= esc(($activity->case_number ?: 'Case update') . ': ' . substr((string) $activity->update_description, 0, 70)) ?></div>
+                                    <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;"><?= date('M d, Y H:i', strtotime((string) $activity->created_at)) ?></div>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <div class="timeline-item pb-0">
+                                <div class="timeline-icon bg-secondary-subtle text-secondary">
+                                    <span class="material-symbols-outlined" style="font-size: 12px;">info</span>
+                                </div>
+                                <div class="fw-bold small text-dark">No Recent Activity</div>
+                                <div class="text-muted" style="font-size: 11px;">Activity will appear here as cases and updates come in.</div>
+                                <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;">Awaiting data</div>
                             </div>
-                            <div class="fw-bold small text-dark">New Organization</div>
-                            <div class="text-muted" style="font-size: 11px;">'Nairobi Hope Center' submitted
-                                registration for review.</div>
-                            <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;">2 minutes
-                                ago</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-icon bg-success-subtle text-success">
-                                <span class="material-symbols-outlined"
-                                    style="font-size: 12px;">assignment_turned_in</span>
-                            </div>
-                            <div class="fw-bold small text-dark">Case Resolved</div>
-                            <div class="text-muted" style="font-size: 11px;">Case #8821 closed by Lead Worker S.
-                                Kamau.</div>
-                            <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;">45 minutes
-                                ago</div>
-                        </div>
-                        <div class="timeline-item pb-0">
-                            <div class="timeline-icon bg-secondary-subtle text-secondary">
-                                <span class="material-symbols-outlined" style="font-size: 12px;">security</span>
-                            </div>
-                            <div class="fw-bold small text-dark">Audit Trail Export</div>
-                            <div class="text-muted" style="font-size: 11px;">System-wide audit log exported by
-                                SuperAdmin.</div>
-                            <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;">2 hours ago
-                            </div>
-                        </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>

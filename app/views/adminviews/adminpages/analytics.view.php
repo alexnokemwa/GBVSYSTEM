@@ -1,5 +1,14 @@
 <?php
 renderadminHeader();
+$summary = $summary ?? (object) [
+    'total_cases' => 0,
+    'avg_resolution_hours' => 0,
+    'active_caseworkers' => 0,
+    'counties_covered' => 0,
+];
+$county_distribution = $county_distribution ?? [];
+$recent_activity = $recent_activity ?? [];
+$monthly_case_counts = $monthly_case_counts ?? [];
 ?>
 <?php
 renderadminNav();
@@ -42,23 +51,23 @@ renderadminNav();
                 <div class="stat-card primary">
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Total Cases Resolved</p>
-                    <h3 class="fw-black mb-3" style="font-weight: 900;">14,208</h3>
-                    <div class="text-success small fw-bold">+12.5% this month</div>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;"><?= number_format((int) ($summary->total_cases ?? 0)) ?></h3>
+                    <div class="text-success small fw-bold">Live case volume</div>
                 </div>
             </div>
             <div class="col-md-6 col-xl-3">
                 <div class="stat-card error">
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Avg Response Time</p>
-                    <h3 class="fw-black mb-3" style="font-weight: 900;">18.4 min</h3>
-                    <div class="text-danger small fw-bold">3 minutes faster</div>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;"><?= number_format((float) ($summary->avg_resolution_hours ?? 0), 1) ?> hrs</h3>
+                    <div class="text-danger small fw-bold">Based on created vs updated timestamps</div>
                 </div>
             </div>
             <div class="col-md-6 col-xl-3">
                 <div class="stat-card secondary">
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Active Advocates</p>
-                    <h3 class="fw-black mb-3" style="font-weight: 900;">842</h3>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;"><?= number_format((int) ($summary->active_caseworkers ?? 0)) ?></h3>
                     <div class="text-muted small">Coverage remains steady</div>
                 </div>
             </div>
@@ -66,8 +75,8 @@ renderadminNav();
                 <div class="stat-card tertiary">
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Data Integrity</p>
-                    <h3 class="fw-black mb-3" style="font-weight: 900;">99.8%</h3>
-                    <div class="text-success small fw-bold">Optimal health score</div>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;"><?= number_format((int) ($summary->counties_covered ?? 0)) ?></h3>
+                    <div class="text-success small fw-bold">Counties represented</div>
                 </div>
             </div>
         </div>
@@ -86,24 +95,22 @@ renderadminNav();
                         </div>
                     </div>
 
-                    <div class="bar-chart-mock align-items-end" style="height: 220px;">
-                        <div style="height: 50%; width: 12%;"></div>
-                        <div style="height: 75%; width: 12%;"></div>
-                        <div style="height: 40%; width: 12%;"></div>
-                        <div style="height: 92%; width: 12%;"></div>
-                        <div style="height: 80%; width: 12%;"></div>
-                        <div style="height: 30%; width: 12%;"></div>
-                        <div style="height: 20%; width: 12%;"></div>
-                    </div>
-                    <div class="d-flex justify-content-between small fw-bold text-muted mt-3 px-1">
-                        <span>MON</span>
-                        <span>TUE</span>
-                        <span>WED</span>
-                        <span>THU</span>
-                        <span>FRI</span>
-                        <span>SAT</span>
-                        <span>SUN</span>
-                    </div>
+                    <?php if (!empty($monthly_case_counts)): ?>
+                        <?php $maxCount = max(array_map(fn($item) => (int) $item->total_cases, $monthly_case_counts)); ?>
+                        <div class="bar-chart-mock align-items-end" style="height: 220px;">
+                            <?php foreach ($monthly_case_counts as $item): ?>
+                                <?php $height = $maxCount > 0 ? max(12, (int) round(((int) $item->total_cases / $maxCount) * 100)) : 12; ?>
+                                <div style="height: <?= $height ?>%; width: <?= floor(70 / max(1, count($monthly_case_counts))) ?>%;"></div>
+                            <?php endforeach; ?>
+                        </div>
+                        <div class="d-flex justify-content-between small fw-bold text-muted mt-3 px-1">
+                            <?php foreach ($monthly_case_counts as $item): ?>
+                                <span><?= esc($item->month_name) ?></span>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php else: ?>
+                        <div class="text-muted small">Not enough case history to render a trend chart yet.</div>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -139,42 +146,23 @@ renderadminNav();
                     <div class="table-inner h-100">
                         <h5 class="fw-bold mb-4">County-wise Distribution</h5>
                         <div class="d-flex flex-column gap-4">
-                            <div>
-                                <div class="d-flex justify-content-between mb-2">
-                                    <span class="small fw-bold">Nairobi County</span>
-                                    <span class="small fw-bold text-primary">4,280 cases</span>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" style="width: 85%"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="d-flex justify-content-between mb-2">
-                                    <span class="small fw-bold">Mombasa County</span>
-                                    <span class="small fw-bold text-primary">2,115 cases</span>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" style="width: 45%"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="d-flex justify-content-between mb-2">
-                                    <span class="small fw-bold">Kiambu County</span>
-                                    <span class="small fw-bold text-primary">1,940 cases</span>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" style="width: 38%"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="d-flex justify-content-between mb-2">
-                                    <span class="small fw-bold">Kisumu County</span>
-                                    <span class="small fw-bold text-primary">820 cases</span>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" style="width: 18%"></div>
-                                </div>
-                            </div>
+                            <?php if (!empty($county_distribution)): ?>
+                                <?php $maxCases = max(array_map(fn($item) => (int) $item->total_cases, $county_distribution)); ?>
+                                <?php foreach ($county_distribution as $item): ?>
+                                    <?php $width = $maxCases > 0 ? max(10, (int) round(((int) $item->total_cases / $maxCases) * 100)) : 10; ?>
+                                    <div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="small fw-bold"><?= esc($item->county) ?></span>
+                                            <span class="small fw-bold text-primary"><?= number_format((int) $item->total_cases) ?> cases</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: <?= $width ?>%"></div>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <div class="text-muted small">No county distribution data is available yet.</div>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
@@ -184,45 +172,27 @@ renderadminNav();
                 <div class="card-haven h-100">
                     <h5 class="fw-bold mb-4">Recent System Activity</h5>
                     <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-icon bg-success-subtle text-success">
-                                <span class="material-symbols-outlined" style="font-size: 12px;">task_alt</span>
+                        <?php if (!empty($recent_activity)): ?>
+                            <?php foreach ($recent_activity as $index => $activity): ?>
+                                <div class="timeline-item <?= $index === array_key_last($recent_activity) ? 'pb-0' : '' ?>">
+                                    <div class="timeline-icon bg-primary-subtle text-primary">
+                                        <span class="material-symbols-outlined" style="font-size: 12px;">insights</span>
+                                    </div>
+                                    <div class="fw-bold small text-dark"><?= esc($activity->status ?: 'Update Logged') ?></div>
+                                    <div class="text-muted" style="font-size: 11px;"><?= esc(($activity->case_number ?: 'Case') . ': ' . substr((string) $activity->update_description, 0, 72)) ?></div>
+                                    <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;"><?= date('M d, Y H:i', strtotime((string) $activity->created_at)) ?></div>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <div class="timeline-item pb-0">
+                                <div class="timeline-icon bg-info-subtle text-info">
+                                    <span class="material-symbols-outlined" style="font-size: 12px;">info</span>
+                                </div>
+                                <div class="fw-bold small text-dark">No Activity Yet</div>
+                                <div class="text-muted" style="font-size: 11px;">Activity will appear here once the system records more updates.</div>
+                                <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;">Awaiting data</div>
                             </div>
-                            <div class="fw-bold small text-dark">Database Optimization Completed</div>
-                            <div class="text-muted" style="font-size: 11px;">System-wide performance enhancement
-                                finished successfully.</div>
-                            <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;">12 minutes ago
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-icon bg-primary-subtle text-primary">
-                                <span class="material-symbols-outlined" style="font-size: 12px;">person_add</span>
-                            </div>
-                            <div class="fw-bold small text-dark">New Advocate Onboarding</div>
-                            <div class="text-muted" style="font-size: 11px;">12 new accounts were verified and made
-                                active.</div>
-                            <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;">2 hours ago
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-icon bg-danger-subtle text-danger">
-                                <span class="material-symbols-outlined" style="font-size: 12px;">warning</span>
-                            </div>
-                            <div class="fw-bold small text-dark">Security Alert Resolved</div>
-                            <div class="text-muted" style="font-size: 11px;">Unauthorized access attempt was blocked in
-                                the county branch.</div>
-                            <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;">5 hours ago
-                            </div>
-                        </div>
-                        <div class="timeline-item pb-0">
-                            <div class="timeline-icon bg-info-subtle text-info">
-                                <span class="material-symbols-outlined" style="font-size: 12px;">cloud_sync</span>
-                            </div>
-                            <div class="fw-bold small text-dark">System Backup Success</div>
-                            <div class="text-muted" style="font-size: 11px;">Global platform data archived to secure
-                                storage.</div>
-                            <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;">Yesterday</div>
-                        </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>

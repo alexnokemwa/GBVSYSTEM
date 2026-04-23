@@ -1,5 +1,12 @@
 <?php
 renderadminHeader();
+$summary = $summary ?? (object) [
+    'total_workers' => 0,
+    'active_workers' => 0,
+    'active_orgs' => 0,
+    'pending_workers' => 0,
+];
+$workers = $workers ?? [];
 ?>
 <?php
 renderadminNav();
@@ -34,12 +41,12 @@ renderadminNav();
                 <p class="text-muted small fw-bold text-uppercase mb-2" style="letter-spacing: 0.05em;">Total Active
                     Workers</p>
                 <div class="d-flex align-items-baseline gap-2">
-                    <h3 class="fw-bold mb-0">142</h3>
+                    <h3 class="fw-bold mb-0"><?= number_format((int) ($summary->active_workers ?? 0)) ?></h3>
                     <span class="text-success small fw-bold">+4% <span
                             class="material-symbols-outlined fs-6">trending_up</span></span>
                 </div>
                 <div class="progress mt-3">
-                    <div class="progress-bar bg-primary" style="width: 70%"></div>
+                    <div class="progress-bar bg-primary" style="width: <?= min(100, max(8, ((int) ($summary->active_workers ?? 0)) * 10)) ?>%"></div>
                 </div>
             </div>
         </div>
@@ -48,7 +55,7 @@ renderadminNav();
                 <p class="text-muted small fw-bold text-uppercase mb-2" style="letter-spacing: 0.05em;">Active Cases
                 </p>
                 <div class="d-flex align-items-baseline gap-2">
-                    <h3 class="fw-bold mb-0">892</h3>
+                    <h3 class="fw-bold mb-0"><?= array_sum(array_map(fn($worker) => (int) ($worker->case_count ?? 0), $workers)) ?></h3>
                     <span class="text-muted small">Live Load</span>
                 </div>
                 <div class="d-flex mt-3">
@@ -68,8 +75,8 @@ renderadminNav();
                 <p class="text-muted small fw-bold text-uppercase mb-2" style="letter-spacing: 0.05em;">Regions
                     Covered</p>
                 <div class="d-flex align-items-baseline gap-2">
-                    <h3 class="fw-bold mb-0">18</h3>
-                    <span class="text-muted small font-italic">Tri-State</span>
+                    <h3 class="fw-bold mb-0"><?= number_format((int) ($summary->active_orgs ?? 0)) ?></h3>
+                    <span class="text-muted small font-italic">Partner organizations</span>
                 </div>
                 <div class="d-flex gap-1 mt-3">
                     <span class="badge-pill bg-primary-subtle text-primary">North</span>
@@ -83,11 +90,10 @@ renderadminNav();
                 <p class="text-danger small fw-bold text-uppercase mb-2" style="letter-spacing: 0.05em;">Critical
                     Capacity</p>
                 <div class="d-flex align-items-center gap-2">
-                    <h3 class="fw-bold mb-0 text-danger">92%</h3>
+                    <h3 class="fw-bold mb-0 text-danger"><?= number_format((int) ($summary->pending_workers ?? 0)) ?></h3>
                     <span class="material-symbols-outlined text-danger">warning</span>
                 </div>
-                <p class="small text-muted mt-2 mb-0" style="font-size: 0.65rem;">Immediate allocation required in
-                    North sector.</p>
+                <p class="small text-muted mt-2 mb-0" style="font-size: 0.65rem;">Workers awaiting activation or review.</p>
             </div>
         </div>
     </div>
@@ -113,79 +119,58 @@ renderadminNav();
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="position-relative">
-                                    <img alt="Worker" class="worker-avatar"
-                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6i3IwXjm-Nd8d_5iGiaInC7k8zWqFIPnco1WT8ADZFEyn-ASAUG43oEUy4DPo3oaLOqyigdW_I0BKR7y9QzmUApKw0-CTIgWEYQ80rUHCGRr4owsiSWWwiLXACIQJ2U-JXwQoXg5hpuODc46-Bjh89L_ltUGlsPaF-zZ-D07zTOxRazXwpJUuXpiTzGHiKcgqLR87FfKzdNoIlguhlgU2qCZYxpBvjrfSZeYiC_Kof6D6xilQMkFN64OC5mMe4NO85G9Xil8oU7vg" />
-                                    <span
-                                        class="position-absolute bottom-0 end-0 p-1 bg-success border border-white rounded-circle"
-                                        style="width: 10px; height: 10px;"></span>
-                                </div>
-                                <div>
-                                    <div class="fw-bold small">Dr. Marcus Vance</div>
-                                    <div class="text-muted" style="font-size: 0.65rem;">mvance@sanctuary.org</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td><span class="small fw-medium text-muted">Northwest Metro</span></td>
-                        <td><span class="badge-pill">Clinical Lead</span></td>
-                        <td style="width: 250px;">
-                            <div class="d-flex justify-content-between small fw-bold mb-1" style="font-size: 0.65rem;">
-                                <span>85%</span>
-                                <span class="text-muted">17/20 Cases</span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar bg-primary" style="width: 85%"></div>
-                            </div>
-                        </td>
-                        <td class="text-end">
-                            <button class="btn btn-link text-muted p-1"><span
-                                    class="material-symbols-outlined fs-5">edit</span></button>
-                            <button class="btn btn-link text-muted p-1"><span
-                                    class="material-symbols-outlined fs-5">more_vert</span></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="position-relative">
-                                    <img alt="Worker" class="worker-avatar"
-                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOugRjc-qBjvs36oYHh6xUflOfBvFNhizgQcMAraJEAW3JX15-96LxsgJbLjyVvh30DYPUPieOPldnqFHdaYyD1vRjuAXrwcb8Ci3Pxa85258ptqYfE0PRQB0xucs7j46CmaE_5vO2w6Dk26zv9ACkk1we2ev2MVtFRBJAdsLOfuBS9Nkn9gHAskahCgKIzwJ1IKPhmf0T0F0AicB4g8P-dQicK1_1UmfrLvoY3-CDbMaoxbGFSh_lt4CVVqSPwh1TrFC4fMKQmOyh" />
-                                    <span
-                                        class="position-absolute bottom-0 end-0 p-1 bg-success border border-white rounded-circle"
-                                        style="width: 10px; height: 10px;"></span>
-                                </div>
-                                <div>
-                                    <div class="fw-bold small">Sarah Jenkins</div>
-                                    <div class="text-muted" style="font-size: 0.65rem;">sjenkins@sanctuary.org</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td><span class="small fw-medium text-muted">South Sector</span></td>
-                        <td><span class="badge-pill">Field Officer</span></td>
-                        <td style="width: 250px;">
-                            <div class="d-flex justify-content-between small fw-bold mb-1" style="font-size: 0.65rem;">
-                                <span>45%</span>
-                                <span class="text-muted">9/20 Cases</span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar bg-success" style="width: 45%"></div>
-                            </div>
-                        </td>
-                        <td class="text-end">
-                            <button class="btn btn-link text-muted p-1"><span
-                                    class="material-symbols-outlined fs-5">edit</span></button>
-                            <button class="btn btn-link text-muted p-1"><span
-                                    class="material-symbols-outlined fs-5">more_vert</span></button>
-                        </td>
-                    </tr>
+                    <?php if (!empty($workers)): ?>
+                        <?php foreach ($workers as $worker): ?>
+                            <?php
+                            $loadPercent = min(100, ((int) ($worker->case_count ?? 0)) * 10);
+                            $isActive = strtolower((string) $worker->status) === 'active';
+                            ?>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="position-relative">
+                                            <div class="worker-avatar bg-primary-subtle text-primary d-flex align-items-center justify-content-center fw-bold">
+                                                <?= esc(substr($worker->full_name, 0, 1)) ?>
+                                            </div>
+                                            <span
+                                                class="position-absolute bottom-0 end-0 p-1 <?= $isActive ? 'bg-success' : 'bg-warning' ?> border border-white rounded-circle"
+                                                style="width: 10px; height: 10px;"></span>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold small"><?= esc($worker->full_name) ?></div>
+                                            <div class="text-muted" style="font-size: 0.65rem;"><?= esc($worker->email) ?></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="small fw-medium text-muted"><?= esc($worker->county ?: 'Unassigned') ?></span></td>
+                                <td><span class="badge-pill"><?= esc($worker->professional_role) ?></span></td>
+                                <td style="width: 250px;">
+                                    <div class="d-flex justify-content-between small fw-bold mb-1" style="font-size: 0.65rem;">
+                                        <span><?= $loadPercent ?>%</span>
+                                        <span class="text-muted"><?= (int) ($worker->case_count ?? 0) ?>/10 Cases</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar <?= $loadPercent >= 70 ? 'bg-danger' : ($loadPercent >= 40 ? 'bg-primary' : 'bg-success') ?>" style="width: <?= $loadPercent ?>%"></div>
+                                    </div>
+                                </td>
+                                <td class="text-end">
+                                    <button class="btn btn-link text-muted p-1"><span
+                                            class="material-symbols-outlined fs-5">edit</span></button>
+                                    <button class="btn btn-link text-muted p-1"><span
+                                            class="material-symbols-outlined fs-5">more_vert</span></button>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td class="py-4 text-muted" colspan="5">No case workers have been registered yet.</td>
+                        </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
         </div>
         <div class="px-4 py-3 bg-light d-flex justify-content-between align-items-center">
-            <span class="small fw-bold text-muted">Showing 1-10 of 142 Case Workers</span>
+            <span class="small fw-bold text-muted">Showing <?= count($workers) ?> case worker<?= count($workers) === 1 ? '' : 's' ?> in the current snapshot</span>
             <div class="d-flex gap-3">
                 <button class="btn btn-link btn-sm text-decoration-none fw-bold p-0">Previous</button>
                 <button class="btn btn-link btn-sm text-decoration-none fw-bold p-0">Next</button>

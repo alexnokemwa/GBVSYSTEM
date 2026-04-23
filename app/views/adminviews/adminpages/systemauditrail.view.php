@@ -1,5 +1,12 @@
 <?php
 renderadminHeader();
+$summary = $summary ?? (object) [
+    'total_events' => 0,
+    'pending_events' => 0,
+    'resolved_events' => 0,
+    'active_days' => 0,
+];
+$events = $events ?? [];
 ?>
 <?php
 renderadminNav();
@@ -58,99 +65,51 @@ renderadminNav();
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Row 1 -->
-                    <tr>
-                        <td class="fw-medium">2023-10-27 14:32:05</td>
-                        <td>
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="avatar-circle bg-primary-subtle text-primary">JD</div>
-                                <div>
-                                    <div class="fw-bold small">Jane Doe</div>
-                                    <div class="text-muted" style="font-size: 0.65rem;">Super Admin</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td><span class="badge-haven bg-primary-subtle text-primary">User Updated</span></td>
-                        <td class="fst-italic text-muted small">Account ID: #9928</td>
-                        <td class="font-monospace small">192.168.1.104</td>
-                        <td>
-                            <span class="d-flex align-items-center gap-1 text-success fw-bold small">
-                                <span class="material-symbols-outlined fs-6 icon-fill">check_circle</span>
-                                Success
-                            </span>
-                        </td>
-                    </tr>
-                    <!-- Row 2 -->
-                    <tr>
-                        <td class="fw-medium">2023-10-27 13:15:22</td>
-                        <td>
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="avatar-circle bg-info-subtle text-info">RS</div>
-                                <div>
-                                    <div class="fw-bold small">Robert Smith</div>
-                                    <div class="text-muted" style="font-size: 0.65rem;">Case Manager</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td><span class="badge-haven bg-success-subtle text-success">Org Approved</span></td>
-                        <td class="fst-italic text-muted small">SafeHaven NGO</td>
-                        <td class="font-monospace small">10.0.4.52</td>
-                        <td>
-                            <span class="d-flex align-items-center gap-1 text-success fw-bold small">
-                                <span class="material-symbols-outlined fs-6 icon-fill">check_circle</span>
-                                Success
-                            </span>
-                        </td>
-                    </tr>
-                    <!-- Row 3 -->
-                    <tr>
-                        <td class="fw-medium">2023-10-27 12:45:10</td>
-                        <td>
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="avatar-circle bg-primary-subtle text-primary">JD</div>
-                                <div>
-                                    <div class="fw-bold small">Jane Doe</div>
-                                    <div class="text-muted" style="font-size: 0.65rem;">Super Admin</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td><span class="badge-haven bg-danger-subtle text-danger">Settings Changed</span></td>
-                        <td class="fst-italic text-muted small">Global Encryption</td>
-                        <td class="font-monospace small">192.168.1.104</td>
-                        <td>
-                            <span class="d-flex align-items-center gap-1 text-danger fw-bold small">
-                                <span class="material-symbols-outlined fs-6 icon-fill">error</span> Warning
-                            </span>
-                        </td>
-                    </tr>
-                    <!-- Row 4 -->
-                    <tr>
-                        <td class="fw-medium">2023-10-27 11:20:00</td>
-                        <td>
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="avatar-circle bg-secondary-subtle text-secondary">MK</div>
-                                <div>
-                                    <div class="fw-bold small">Marcus Kane</div>
-                                    <div class="text-muted" style="font-size: 0.65rem;">Auditor</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td><span class="badge-haven bg-light text-dark border">Report Exported</span></td>
-                        <td class="fst-italic text-muted small">Q3 Compliance</td>
-                        <td class="font-monospace small">45.23.1.201</td>
-                        <td>
-                            <span class="d-flex align-items-center gap-1 text-success fw-bold small">
-                                <span class="material-symbols-outlined fs-6 icon-fill">check_circle</span>
-                                Success
-                            </span>
-                        </td>
-                    </tr>
+                    <?php if (!empty($events)): ?>
+                        <?php foreach ($events as $event): ?>
+                            <?php
+                            $initials = '';
+                            foreach (preg_split('/\s+/', trim((string) ($event->user_name ?: 'System'))) as $part) {
+                                if ($part !== '') {
+                                    $initials .= strtoupper(substr($part, 0, 1));
+                                }
+                            }
+                            $initials = substr($initials, 0, 2) ?: 'SY';
+                            $isSuccess = strtolower((string) $event->status) !== 'pending';
+                            ?>
+                            <tr>
+                                <td class="fw-medium"><?= date('Y-m-d H:i:s', strtotime((string) $event->created_at)) ?></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="avatar-circle bg-primary-subtle text-primary"><?= esc($initials) ?></div>
+                                        <div>
+                                            <div class="fw-bold small"><?= esc($event->user_name ?: 'System') ?></div>
+                                            <div class="text-muted" style="font-size: 0.65rem;">Audit Event</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge-haven bg-primary-subtle text-primary"><?= esc($event->status) ?></span></td>
+                                <td class="fst-italic text-muted small"><?= esc($event->case_number ?: ('Case #' . $event->caseid)) ?></td>
+                                <td class="font-monospace small">N/A</td>
+                                <td>
+                                    <span class="d-flex align-items-center gap-1 <?= $isSuccess ? 'text-success' : 'text-danger' ?> fw-bold small">
+                                        <span class="material-symbols-outlined fs-6 icon-fill"><?= $isSuccess ? 'check_circle' : 'error' ?></span>
+                                        <?= $isSuccess ? 'Success' : 'Pending' ?>
+                                    </span>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td class="py-4 text-muted" colspan="6">No audit events are available yet.</td>
+                        </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
         </div>
         <!-- Pagination Footer -->
         <div class="px-4 py-3 bg-light d-flex justify-content-between align-items-center border-top">
-            <span class="small text-muted fw-medium">Showing 1 to 10 of 2,450 results</span>
+            <span class="small text-muted fw-medium">Showing <?= count($events) ?> audit event<?= count($events) === 1 ? '' : 's' ?></span>
             <nav>
                 <ul class="pagination pagination-sm mb-0 align-items-center">
                     <li class="page-item"><a class="page-link" href="#"><span
@@ -200,13 +159,13 @@ renderadminNav();
                 <p class="small text-muted mb-4">All system nodes report normal operation status.</p>
                 <div class="mt-auto">
                     <div class="progress mb-2" style="height: 6px;">
-                        <div class="progress-bar bg-success shadow-sm" role="progressbar" style="width: 94%">
+                        <div class="progress-bar bg-success shadow-sm" role="progressbar" style="width: <?= min(100, max(8, ((int) ($summary->resolved_events ?? 0)) * 10)) ?>%">
                         </div>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">
                         <span class="text-uppercase fw-bold text-muted" style="font-size: 0.65rem;">Integrity
                             Check</span>
-                        <span class="fw-bold text-dark" style="font-size: 0.65rem;">94%</span>
+                        <span class="fw-bold text-dark" style="font-size: 0.65rem;"><?= number_format((int) ($summary->total_events ?? 0)) ?> events</span>
                     </div>
                 </div>
             </div>
