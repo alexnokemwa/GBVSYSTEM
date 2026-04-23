@@ -394,6 +394,13 @@
         myModal.show();
     }
 
+    function openReceiveReferredModal(caseId, referralId) {
+        document.getElementById('receive_case_id').value = caseId || '';
+        document.getElementById('receive_referral_id').value = referralId || '';
+        var myModal = new bootstrap.Modal(document.getElementById('receiveReferredCaseModal'));
+        myModal.show();
+    }
+
     function openInvestigationModal(caseId) {
         const selector = document.getElementById('inv_general_case_selector');
         if (caseId) {
@@ -641,6 +648,46 @@
                     <button type="button" class="btn btn-light-soft fw-bold px-4"
                         data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-primary fw-bold px-4">Update Case</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Receive Referred Case Modal -->
+<div class="modal fade" id="receiveReferredCaseModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header align-items-center bg-white border-bottom p-4">
+                <div class="d-flex align-items-center">
+                    <div class="icon-box">
+                        <span class="material-symbols-outlined">folder_open</span>
+                    </div>
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0">
+                            <?= __('receive_referred_case', 'Receive Referred Case') ?>
+                        </h5>
+                        <p class="mb-0 text-muted small fw-medium">
+                            <?= __('confirm_case_receipt', 'Confirm and receive the referred case for action') ?>
+                        </p>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="<?= ROOTCASEWORKERS ?>/hospital/accept_referral" method="POST">
+                <input type="hidden" name="case_id" id="receive_case_id">
+                <input type="hidden" name="referral_id" id="receive_referral_id">
+                <div class="modal-body p-4">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small text-uppercase"><?= __('initial_notes', 'Initial Notes') ?></label>
+                        <textarea class="form-control border-0 bg-light rounded-3" name="notes" rows="4"
+                            placeholder="<?= __('enter_initial_assessment', 'Enter your initial assessment notes...') ?>"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 rounded-pill fw-semibold py-2">
+                        <span class="material-symbols-outlined me-2">check_circle</span>
+                        <?= __('confirm_receive', 'Confirm & Receive') ?>
+                    </button>
                 </div>
             </form>
         </div>

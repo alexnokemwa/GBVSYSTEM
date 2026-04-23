@@ -20,6 +20,7 @@ class Referralmodel
         'case_id',
         'referring_caseworker_id',
         'receiving_org_id',
+        'receiving_caseworker_id',
         'referral_type',
         'priority_level',
         'notes',
@@ -44,5 +45,29 @@ class Referralmodel
             return true;
         }
         return false;
+    }
+
+    /**
+     * Get referrals for a specific organization
+     */
+    public function getReferralsForOrg($orgId)
+    {
+        return $this->where(['receiving_org_id' => $orgId]);
+    }
+
+    /**
+     * Accept a referral
+     */
+    public function acceptReferral($referralId, $caseworkerId, $notes = '')
+    {
+        $currentNotes = $this->first(['referral_id' => $referralId])->notes ?? '';
+        $newNotes = $currentNotes . "\n[Accepted by caseworker ID $caseworkerId] " . date('Y-m-d H:i') . ": " . $notes;
+        
+        $updateData = [
+            'status' => 'accepted',
+            'receiving_caseworker_id' => $caseworkerId,
+            'notes' => $newNotes
+        ];
+        return $this->update($referralId, $updateData, 'referral_id');
     }
 }

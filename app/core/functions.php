@@ -430,6 +430,57 @@ function rendercaseworkerFooter()
 }
 
 
+/** Admin Header Rendering Function **/
+function renderadminHeader()
+{
+    // Define the path to the header file
+    $adminheader = '../app/views/adminviews/adminpartials/adminheader.view.php';
+
+    // Check if the file exists before including it
+    if (file_exists($adminheader)) {
+        include($adminheader);
+    } else {
+        echo "Header file not found: " . $adminheader;
+    }
+}
+function renderadminNav()
+{
+    // Define the path to the nav file
+    $adminnav = '../app/views/adminviews/adminpartials/adminnav.view.php';
+
+    // Check if the file exists before including it
+    if (file_exists($adminnav)) {
+        include($adminnav);
+    } else {
+        echo "Navigation file not found: " . $adminnav;
+    }
+}
+function renderadmintopNav()
+{
+    // Define the path to the nav file
+    $admintnav = '../app/views/adminviews/adminpartials/admintopnav.view.php';
+
+    // Check if the file exists before including it
+    if (file_exists($admintnav)) {
+        include($admintnav);
+    } else {
+        echo "Top Navigation file not found: " . $admintnav;
+    }
+}
+function renderadminFooter()
+{
+    // Define the path to the footer file
+    $adminfooter = '../app/views/adminviews/adminpartials/adminfooter.view.php';
+
+    // Check if the file exists before including it
+    if (file_exists($adminfooter)) {
+        include($adminfooter);
+    } else {
+        echo "Footer file not found: " . $adminfooter;
+    }
+}
+
+
 /** Language translation support **/
 function load_language()
 {

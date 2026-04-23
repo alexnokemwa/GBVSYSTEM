@@ -124,7 +124,8 @@ rendercaseworkerNav();
                             style="font-size: 0.65rem;"><?= esc($case->incident_type) ?></span>
                         </td>
                         <td class="px-3 px-lg-4 text-end"><button
-                            class="btn btn-link text-decoration-none fw-bold p-0 small"><?= __('accept', 'Accept') ?></button>
+                            class="btn btn-link text-decoration-none fw-bold p-0 small"
+                            onclick="openReceiveReferredModal('<?= esc($case->caseid ?? '') ?>', '<?= esc($case->referral->referral_id ?? '') ?>')"><?= __('accept', 'Accept') ?></button>
                         </td>
                       </tr>
                     <?php endforeach; ?>
@@ -216,6 +217,11 @@ rendercaseworkerNav();
     </div>
   </div>
 </main>
+<?php
+// Include modals
+include('../app/views/caseworkersviews/caseworkerpartials/modals.view.php');
+?>
+
 <?php
 
 rendercaseworkerFooter();

@@ -12,6 +12,7 @@ if ($_SERVER['SERVER_NAME'] === 'localhost') {
     //asserts loading cnfig
     define('ROOT', 'http://localhost/GBVSYSTEM/public');
     define('ROOTCASEWORKERS', 'http://localhost/GBVSYSTEM/caseworkers');
+    define('ROOTADMIN', 'http://localhost/GBVSYSTEM/admin');
 
 } else {
     define('DBNAME', 'gbvsystem');
@@ -20,7 +21,8 @@ if ($_SERVER['SERVER_NAME'] === 'localhost') {
     define('DBPASS', '');
     define('DBDRIVER', '');
     define('ROOT', 'http://www.website.com');
-    define('ROOTCASEWORKERS', 'http://www.website.com');
+    define('ROOTCASEWORKERS', 'http://www.website.com/caseworkers');
+    define('ROOTADMIN', 'http://www.website.com/admin');
 }
 
 define('APP_NAME', 'GBV Support Kenya');

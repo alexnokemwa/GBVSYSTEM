@@ -18,5 +18,7 @@ require 'Database.php';
 require 'Model.php';
 require 'Controller.php';
 require 'App.php';
+require 'Adminapp.php';
+require 'Caseworkersapp.php';
 
 load_language();

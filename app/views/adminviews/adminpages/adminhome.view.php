@@ -1,0 +1,213 @@
+<?php
+renderadminHeader();
+?>
+<?php
+renderadminNav();
+?>
+<!-- Main Content Area -->
+<div id="main-content">
+    <!-- Top Navbar -->
+    <?php
+    renderadminTopnav();
+    ?>
+    <!-- Dashboard Body -->
+    <div class="p-4 p-lg-5">
+        <!-- Hero Header -->
+        <div class="row align-items-end mb-5 g-4">
+            <div class="col-md-8">
+                <h2 class="display-6 fw-bold mb-2">Systems Overview</h2>
+                <p class="text-muted lead mb-0">Safeguarding the digital sanctuary. Monitoring live activity across
+                    Kenya.</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <div class="d-flex gap-2 justify-content-md-end">
+                    <button class="btn btn-haven-secondary">Export Report</button>
+                    <button class="btn btn-haven-primary shadow-sm">New Organization</button>
+                </div>
+            </div>
+        </div>
+        <!-- Top Row Metrics -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-4">
+                <div class="card-haven">
+                    <div class="d-flex justify-content-between">
+                        <div class="metric-icon bg-primary-subtle text-primary">
+                            <span class="material-symbols-outlined">folder_managed</span>
+                        </div>
+                        <span
+                            class="badge bg-success-subtle text-success rounded-pill px-3 py-2 align-self-start">+12%</span>
+                    </div>
+                    <h3 class="display-5 fw-black text-dark mb-0">1,422</h3>
+                    <p class="text-muted fw-medium mt-1">Total Active Cases</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card-haven">
+                    <div class="d-flex justify-content-between">
+                        <div class="metric-icon bg-success-subtle text-success">
+                            <span class="material-symbols-outlined">verified_user</span>
+                        </div>
+                        <span class="text-muted small fw-bold mt-1">Action Required</span>
+                    </div>
+                    <h3 class="display-5 fw-black text-dark mb-0">24</h3>
+                    <p class="text-muted fw-medium mt-1">Pending Organization Approvals</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card-haven bg-primary text-white">
+                    <div class="d-flex justify-content-between mb-4">
+                        <h5 class="fw-bold mb-0">System Health</h5>
+                        <span class="material-symbols-outlined">settings_input_antenna</span>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-2 opacity-75">
+                            <span>Uptime Status</span>
+                            <span>99.98%</span>
+                        </div>
+                        <div class="progress bg-white bg-opacity-25" style="height: 6px;">
+                            <div class="progress-bar bg-info" style="width: 99.98%"></div>
+                        </div>
+                    </div>
+                    <p class="small mb-0 opacity-75">All 14 regional nodes are operational.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Middle Row -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+                <div class="card-haven">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0 d-flex align-items-center">
+                            <span class="material-symbols-outlined text-danger me-2">warning</span>
+                            System Alerts
+                        </h5>
+                        <a class="text-decoration-none small fw-bold" href="#">View History</a>
+                    </div>
+                    <div class="alert-item d-flex align-items-center border-danger">
+                        <div class="p-2 bg-danger-subtle rounded text-danger me-3">
+                            <span class="material-symbols-outlined">database_off</span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="fw-bold small text-dark">Mombasa Node Latency</div>
+                            <div class="text-muted" style="font-size: 11px;">Response times exceeded 1500ms in the
+                                Coast region. Investigation required.</div>
+                        </div>
+                        <button class="btn btn-light btn-sm fw-bold rounded-pill px-3 ms-2">Address</button>
+                    </div>
+                    <div class="alert-item d-flex align-items-center border-success mb-0">
+                        <div class="p-2 bg-success-subtle rounded text-success me-3">
+                            <span class="material-symbols-outlined">lock_reset</span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="fw-bold small text-dark">Security Protocol Update</div>
+                            <div class="text-muted" style="font-size: 11px;">Biometric bypass protection
+                                successfully deployed to 2,400 user endpoints.</div>
+                        </div>
+                        <span class="text-success small fw-bold ms-2">Completed</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card-haven">
+                    <h5 class="fw-bold mb-4">Recent Activity</h5>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-icon bg-primary-subtle text-primary">
+                                <span class="material-symbols-outlined" style="font-size: 12px;">person_add</span>
+                            </div>
+                            <div class="fw-bold small text-dark">New Organization</div>
+                            <div class="text-muted" style="font-size: 11px;">'Nairobi Hope Center' submitted
+                                registration for review.</div>
+                            <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;">2 minutes
+                                ago</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon bg-success-subtle text-success">
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 12px;">assignment_turned_in</span>
+                            </div>
+                            <div class="fw-bold small text-dark">Case Resolved</div>
+                            <div class="text-muted" style="font-size: 11px;">Case #8821 closed by Lead Worker S.
+                                Kamau.</div>
+                            <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;">45 minutes
+                                ago</div>
+                        </div>
+                        <div class="timeline-item pb-0">
+                            <div class="timeline-icon bg-secondary-subtle text-secondary">
+                                <span class="material-symbols-outlined" style="font-size: 12px;">security</span>
+                            </div>
+                            <div class="fw-bold small text-dark">Audit Trail Export</div>
+                            <div class="text-muted" style="font-size: 11px;">System-wide audit log exported by
+                                SuperAdmin.</div>
+                            <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;">2 hours ago
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Regional Impact Tracker -->
+        <div class="card-haven p-0 overflow-hidden mb-4">
+            <div class="row g-0">
+                <div class="col-lg-5 p-4 p-lg-5">
+                    <span class="badge bg-success-subtle text-success mb-3 px-3 py-2 text-uppercase fw-bold"
+                        style="font-size: 10px; letter-spacing: 1px;">Live Deployment</span>
+                    <h3 class="fw-black mb-4 h2">Regional Impact Tracker</h3>
+                    <p class="text-muted mb-5 lead fs-6">Visualizing support distribution across all 47 counties.
+                        Centralizing the data to ensure no survivor is left without a pathway to safety.</p>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between small fw-bold mb-2">
+                            <span>Nairobi County</span>
+                            <span class="text-success">452 Centers</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between small fw-bold mb-2">
+                            <span>Kiambu County</span>
+                            <span class="text-success">218 Centers</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar" style="width: 45%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 position-relative" style="min-height: 400px;">
+                    <img alt="Kenya Map" class="w-100 h-100 object-fit-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL4VUAE55s5jEcgLnuovCA3aQmoK6cSZwa09BgQXoSgW7wRjA4-bnZUn0T8iCtkjaGEU44iKoY6OmGt_PeJU_N3ZPM1qwtAbvBtEXdHnF5m42QDrZIxGE0wgKRetk6HurFtOLtLRVKweL1Ubk3Fo_T05F8CiK-tss7nqsZEG_ZNWFKxKiAY7_CIRnG8Bd54gJD7ALUXv54rLO0i-G7u3nfu8pSOKre73Wk37liisVLgeoVEiNTzbFuCDJ65JQI0dY3jufZqUGlCz3Z" />
+                    <div class="position-absolute top-0 end-0 p-4">
+                        <div class="bg-white px-3 py-2 rounded shadow-sm d-flex align-items-center gap-2">
+                            <span class="d-inline-block bg-success rounded-circle"
+                                style="width: 8px; height: 8px;"></span>
+                            <span class="fw-bold small text-dark">Live Feed Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer -->
+        <footer
+            class="mt-auto pt-5 pb-4 border-top border-light d-flex flex-column flex-md-row justify-content-between align-items-center text-muted small">
+            <p class="mb-3 mb-md-0">© 2024 The Sanctuary Admin. All Rights Reserved.</p>
+            <div class="d-flex gap-4">
+                <a class="text-muted text-decoration-none" href="#">Security Policy</a>
+                <a class="text-muted text-decoration-none" href="#">System Status</a>
+                <a class="text-muted text-decoration-none" href="#">API Documentation</a>
+            </div>
+        </footer>
+    </div>
+</div>
+<!-- Mobile Navigation Bar -->
+<div class="d-lg-none fixed-bottom bg-white border-top py-2 d-flex justify-content-around align-items-center"
+    style="z-index: 1001; box-shadow: 0 -5px 15px rgba(0,0,0,0.05);">
+    <a class="text-primary" href="#"><span class="material-symbols-outlined">insights</span></a>
+    <a class="text-muted" href="#"><span class="material-symbols-outlined">folder_shared</span></a>
+    <a class="text-muted" href="#"><span class="material-symbols-outlined">group</span></a>
+    <a class="text-muted" href="#"><span class="material-symbols-outlined">settings</span></a>
+</div>
+<?=
+
+    renderadminFooter();
+?>
