@@ -31,6 +31,7 @@ class Caseworkersorganizationsignup
         'ward',
         'village',
         'password',
+        'status',
 
     ];
 
