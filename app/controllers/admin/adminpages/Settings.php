@@ -6,6 +6,7 @@ namespace app\controllers;
 defined('ROOTPATH') or exit('Access Denied!');
 
 use app\core\Controller;
+use app\models\Adminmodel;
 
 /**
  * Settings class
@@ -14,7 +15,8 @@ class Settings extends Controller
 {
     public function index()
     {
-
-        $this->view('adminviews/adminpages/Settings');
+        $admin = new Adminmodel();
+        $data = $admin->getDashboardData();
+        $this->view('adminviews/adminpages/settings', $data);
     }
 }

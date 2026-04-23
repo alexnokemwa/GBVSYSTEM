@@ -6,6 +6,7 @@ namespace app\controllers;
 defined('ROOTPATH') or exit('Access Denied!');
 
 use app\core\Controller;
+use app\models\Adminmodel;
 
 /**
  * Manageorganization class
@@ -14,7 +15,8 @@ class Manageorganization extends Controller
 {
     public function index()
     {
-
-        $this->view('adminviews/adminpages/Manageorganization');
+        $admin = new Adminmodel();
+        $data = $admin->getOrganizationData();
+        $this->view('adminviews/adminpages/manageorganization', $data);
     }
 }

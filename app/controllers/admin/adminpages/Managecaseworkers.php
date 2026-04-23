@@ -6,6 +6,7 @@ namespace app\controllers;
 defined('ROOTPATH') or exit('Access Denied!');
 
 use app\core\Controller;
+use app\models\Adminmodel;
 
 /**
  * Managecaseworkers class
@@ -14,7 +15,8 @@ class Managecaseworkers extends Controller
 {
     public function index()
     {
-
-        $this->view('adminviews/adminpages/Managecaseworkers');
+        $admin = new Adminmodel();
+        $data = $admin->getCaseworkerData();
+        $this->view('adminviews/adminpages/managecaseworkers', $data);
     }
 }

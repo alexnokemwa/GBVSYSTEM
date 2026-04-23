@@ -6,6 +6,7 @@ namespace app\controllers;
 defined('ROOTPATH') or exit('Access Denied!');
 
 use app\core\Controller;
+use app\models\Adminmodel;
 
 /**
  * Analytics class
@@ -14,7 +15,8 @@ class Analytics extends Controller
 {
     public function index()
     {
-
-        $this->view('adminviews/adminpages/Analytics');
+        $admin = new Adminmodel();
+        $data = $admin->getAnalyticsData();
+        $this->view('adminviews/adminpages/analytics', $data);
     }
 }

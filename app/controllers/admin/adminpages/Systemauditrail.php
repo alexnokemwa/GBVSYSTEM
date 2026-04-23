@@ -6,6 +6,7 @@ namespace app\controllers;
 defined('ROOTPATH') or exit('Access Denied!');
 
 use app\core\Controller;
+use app\models\Adminmodel;
 
 /**
  * Systemauditrail class
@@ -14,7 +15,8 @@ class Systemauditrail extends Controller
 {
     public function index()
     {
-
-        $this->view('adminviews/adminpages/Systemauditrail');
+        $admin = new Adminmodel();
+        $data = $admin->getAuditTrailData();
+        $this->view('adminviews/adminpages/systemauditrail', $data);
     }
 }

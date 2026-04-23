@@ -6,6 +6,7 @@ namespace app\controllers;
 defined('ROOTPATH') or exit('Access Denied!');
 
 use app\core\Controller;
+use app\models\Adminmodel;
 
 /**
  * Manageusers class
@@ -14,7 +15,8 @@ class Manageusers extends Controller
 {
     public function index()
     {
-
-        $this->view('adminviews/adminpages/Manageusers');
+        $admin = new Adminmodel();
+        $data = $admin->getUserManagementData();
+        $this->view('adminviews/adminpages/manageusers', $data);
     }
 }
