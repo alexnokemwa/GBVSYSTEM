@@ -86,10 +86,13 @@ renderadminNav();
                         <div>
                             <small class="text-uppercase fw-bold opacity-75 ls-wide">Network Health</small>
                             <div class="d-flex align-items-center gap-4 mt-2">
-                                <h2 class="fw-black mb-0"><?= number_format((int) ($summary->counties_covered ?? 0)) ?></h2>
+                                <h2 class="fw-black mb-0"><?= number_format((int) ($summary->counties_covered ?? 0)) ?>
+                                </h2>
                                 <div class="flex-grow-1 bg-white bg-opacity-20 rounded-pill"
                                     style="height: 10px; min-width: 200px;">
-                                    <div class="bg-white h-100 rounded-pill" style="width: <?= min(100, max(8, ((int) ($summary->counties_covered ?? 0)) * 10)) ?>%;"></div>
+                                    <div class="bg-white h-100 rounded-pill"
+                                        style="width: <?= min(100, max(8, ((int) ($summary->counties_covered ?? 0)) * 10)) ?>%;">
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -185,7 +188,8 @@ renderadminNav();
             </div>
             <!-- Pagination -->
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center p-4 border-top">
-                <small class="text-muted mb-3 mb-sm-0">Showing <?= count($organizations) ?> organization<?= count($organizations) === 1 ? '' : 's' ?> in the current snapshot</small>
+                <small class="text-muted mb-3 mb-sm-0">Showing <?= count($organizations) ?>
+                    organization<?= count($organizations) === 1 ? '' : 's' ?> in the current snapshot</small>
                 <nav>
                     <ul class="pagination pagination-sm mb-0 gap-1">
                         <li class="page-item"><a class="page-link border-0 bg-light rounded-3 p-2 d-flex" href="#"><span

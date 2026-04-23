@@ -57,6 +57,11 @@ function redirect($path)
     header("Location: " . ROOT . "/" . $path);
     die;
 }
+function redirectadmin($path)
+{
+    header("Location: " . ROOTADMIN . "/" . $path);
+    die;
+}
 function redirectcaseworker($path)
 {
     header("Location: " . ROOTCASEWORKERS . "/" . $path);

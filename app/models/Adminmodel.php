@@ -11,6 +11,19 @@ class Adminmodel
     use Model;
 
     protected $table = 'cases';
+    private ?bool $usersStatusColumnExists = null;
+
+    private function hasUsersStatusColumn(): bool
+    {
+        if ($this->usersStatusColumnExists !== null) {
+            return $this->usersStatusColumnExists;
+        }
+
+        $column = $this->getRow("SHOW COLUMNS FROM users LIKE 'status'");
+        $this->usersStatusColumnExists = $column ? true : false;
+
+        return $this->usersStatusColumnExists;
+    }
 
     public function getDashboardData(): array
     {
@@ -46,6 +59,8 @@ class Adminmodel
 
     public function getUserManagementData(): array
     {
+        $userStatusSelect = $this->hasUsersStatusColumn() ? "COALESCE(status, 'active')" : "'active'";
+
         $summary = $this->getRow("
             SELECT
                 (SELECT COUNT(*) FROM users) AS total_users,
@@ -57,15 +72,19 @@ class Adminmodel
         $accounts = $this->query("
             SELECT
                 CAST(userid AS CHAR) AS record_id,
+                userid AS source_id,
+                'users' AS source_table,
                 name AS display_name,
                 email,
                 'Survivor Account' AS account_type,
-                'active' AS account_status,
+                {$userStatusSelect} AS account_status,
                 created_at
             FROM users
             UNION ALL
             SELECT
                 CAST(caseworkerid AS CHAR) AS record_id,
+                caseworkerid AS source_id,
+                'caseworkers' AS source_table,
                 full_name AS display_name,
                 email,
                 'Case Worker' AS account_type,
@@ -75,6 +94,8 @@ class Adminmodel
             UNION ALL
             SELECT
                 CAST(orgid AS CHAR) AS record_id,
+                orgid AS source_id,
+                'organizations' AS source_table,
                 admin_name AS display_name,
                 org_email AS email,
                 'Partner Admin' AS account_type,
@@ -89,6 +110,61 @@ class Adminmodel
             'summary' => $summary,
             'accounts' => $accounts,
         ];
+    }
+
+    public function suspendUserById(int $userId): void
+    {
+        if (!$this->hasUsersStatusColumn()) {
+            return;
+        }
+
+        $this->query("
+            UPDATE users
+            SET status = 'suspended'
+            WHERE userid = :userid
+        ", ['userid' => $userId]);
+    }
+
+    public function activateUserById(int $userId): void
+    {
+        if (!$this->hasUsersStatusColumn()) {
+            return;
+        }
+
+        $this->query("
+            UPDATE users
+            SET status = 'active'
+            WHERE userid = :userid
+        ", ['userid' => $userId]);
+    }
+
+    public function deleteUserById(int $userId): void
+    {
+        $this->query("
+            DELETE FROM users
+            WHERE userid = :userid
+        ", ['userid' => $userId]);
+    }
+
+    public function getUsersOnly(): array
+    {
+        $userStatusSelect = $this->hasUsersStatusColumn() ? "COALESCE(status, 'active')" : "'active'";
+
+        return $this->query("
+            SELECT
+                userid,
+                name,
+                email,
+                phone_number,
+                idno,
+                county,
+                ward,
+                village,
+                {$userStatusSelect} AS status,
+                created_at
+            FROM users
+            ORDER BY created_at DESC
+        ") ?: [];
     }
 
     public function getOrganizationData(): array

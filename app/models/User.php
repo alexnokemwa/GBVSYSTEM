@@ -30,6 +30,7 @@ class User
         'ward',
         'village',
         'password',
+        'status',
 
     ];
 
@@ -102,6 +103,7 @@ class User
             $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
             $data['date'] = date("Y-m-d H:i:s");
             $data['date_created'] = date("Y-m-d H:i:s");
+            $data['status'] = 'active';
             $this->insert($data);
 
             // Send welcome email

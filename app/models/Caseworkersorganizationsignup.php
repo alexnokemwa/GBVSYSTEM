@@ -55,6 +55,7 @@ class Caseworkersorganizationsignup
         'org_name' => [
             'alpha_space',
             'required',
+            'unique',
         ],
         'org_email' => [
             'email',

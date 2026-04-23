@@ -27,12 +27,12 @@ renderadminNav();
                 <p class="text-muted lead mb-0">Safeguarding the digital sanctuary. Monitoring live activity across
                     Kenya.</p>
             </div>
-            <div class="col-md-4 text-md-end">
-                <div class="d-flex gap-2 justify-content-md-end">
-                    <button class="btn btn-haven-secondary">Export Report</button>
-                    <button class="btn btn-haven-primary shadow-sm">New Organization</button>
+<div class="col-md-4 text-md-end">
+                    <div class="d-flex gap-2 justify-content-md-end">
+                        <button class="btn btn-haven-secondary" id="exportReportBtn">Export Report</button>
+                        <button class="btn btn-haven-primary shadow-sm" data-bs-toggle="modal" data-bs-target="#organizationSignupModal">New Organization</button>
+                    </div>
                 </div>
-            </div>
         </div>
         <!-- Top Row Metrics -->
         <div class="row g-4 mb-4">
