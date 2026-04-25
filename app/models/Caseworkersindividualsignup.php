@@ -104,7 +104,7 @@ class Caseworkersindividualsignup
             // Check that email is not already used by an organization
             $orgModel = new \app\models\Caseworkersorganizationsignup();
             if ($orgModel->first(['org_email' => $data['email']])) {
-                $this->errors['email'] = "This email is already registered as an organization account. Please use a different email.";
+                $this->errors['email'] = "Email already in use";
                 return;
             }
 
