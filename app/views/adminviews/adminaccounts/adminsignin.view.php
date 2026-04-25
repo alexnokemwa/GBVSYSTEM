@@ -41,7 +41,7 @@
         .btn-primary {
             background-color: var(--bs-primary);
             border-color: var(--bs-primary);
-            padding: 0.8rem 1.5rem;
+            padding:0.8rem 1.5rem;
             font-weight: 700;
             border-radius: var(--sanctuary-radius);
             transition: all 0.3s ease;
@@ -187,18 +187,29 @@
 </head>
 
 <body>
+    <!-- Language Switcher -->
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 1050;">
+        <div class="dropdown">
+            <button class="btn btn-outline-primary btn-sm dropdown-toggle border-0" type="button" data-bs-toggle="dropdown">
+                <span class="material-symbols-outlined">language</span>
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="<?= ROOT ?>/language/set/en">English</a></li>
+                <li><a class="dropdown-item" href="<?= ROOT ?>/language/set/sw">Swahili</a></li>
+            </ul>
+        </div>
+    </div>
     <main class="container flex-grow-1 d-flex align-items-center py-5">
         <div class="row w-100 align-items-center g-5">
             <!-- Left Side: Guardian Portal Info -->
             <div class="col-lg-5">
                 <div class="badge-secure">
                     <span class="material-symbols-outlined fill-1" style="font-size: 14px;">verified_user</span>
-                    Secure Gateway
+                    <?= __('secure_gateway', 'Secure Gateway') ?>
                 </div>
-                <h1 class="display-3 portal-title">Guardian Portal</h1>
+                <h1 class="display-3 portal-title"><?= __('guardian_portal', 'Guardian Portal') ?></h1>
                 <p class="lead text-muted mb-5" style="max-width: 450px;">
-                    Centralized command for Sanctuary Core administrators. Access high-integrity security protocols and
-                    environment management.
+                    <?= __('guardian_portal_desc', 'Centralized command for Sanctuary Core administrators. Access high-integrity security protocols and environment management.') ?>
                 </p>
                 <!-- Feature Card 1 -->
                 <div class="feature-card">
@@ -206,9 +217,8 @@
                         <span class="material-symbols-outlined">encrypted</span>
                     </div>
                     <div>
-                        <h5 class="fw-bold mb-1">Advanced Encryption</h5>
-                        <p class="small text-muted mb-0">End-to-end AES-256 bit protective tunneling for every admin
-                            session.</p>
+                        <h5 class="fw-bold mb-1"><?= __('advanced_encryption', 'Advanced Encryption') ?></h5>
+                        <p class="small text-muted mb-0"><?= __('advanced_encryption_desc', 'End-to-end AES-256 bit protective tunneling for every admin session.') ?></p>
                     </div>
                 </div>
                 <!-- Feature Card 2 -->
@@ -217,9 +227,8 @@
                         <span class="material-symbols-outlined">policy</span>
                     </div>
                     <div>
-                        <h5 class="fw-bold mb-1">Audit Transparency</h5>
-                        <p class="small text-muted mb-0">Immutable logging of all administrative actions for compliance
-                            monitoring.</p>
+                        <h5 class="fw-bold mb-1"><?= __('audit_transparency', 'Audit Transparency') ?></h5>
+                        <p class="small text-muted mb-0"><?= __('audit_transparency_desc', 'Immutable logging of all administrative actions for compliance monitoring.') ?></p>
                     </div>
                 </div>
             </div>
@@ -228,53 +237,53 @@
                 <div class="card w-100" style="max-width: 440px; overflow: hidden;">
                     <div class="sanctuary-gradient p-5 text-white position-relative">
                         <div class="position-relative z-1">
-                            <h2 class="h4 fw-bold mb-1">Admin Access</h2>
-                            <p class="small text-white-50 mb-0">Sanctuary Box Authentication Required</p>
+                            <h2 class="h4 fw-bold mb-1"><?= __('admin_access', 'Admin Access') ?></h2>
+                            <p class="small text-white-50 mb-0"><?= __('admin_auth_required', 'Sanctuary Box Authentication Required') ?></p>
                         </div>
                         <div class="position-absolute top-0 end-0 translate-middle-y mt-n5 me-n5 bg-white opacity-10 rounded-circle"
                             style="width: 150px; height: 150px; filter: blur(40px);"></div>
                     </div>
                     <div class="card-body p-5">
-                        <form>
-                            <div class="mb-4">
-                                <label class="small fw-bold text-uppercase ls-wide text-muted mb-2 d-block"
-                                    style="letter-spacing: 0.1em; font-size: 0.7rem;">Admin Email / ID</label>
-                                <div class="input-group-custom">
-                                    <span class="material-symbols-outlined">badge</span>
-                                    <input class="form-control" placeholder="admin.username" type="text" />
+                        <form method="post">
+                                <div class="mb-4">
+                                    <label class="small fw-bold text-uppercase ls-wide text-muted mb-2 d-block"
+                                        style="letter-spacing: 0.1em; font-size: 0.7rem;"><?= __('admin_email_id', 'Admin Email / ID') ?></label>
+                                    <div class="input-group-custom">
+                                        <span class="material-symbols-outlined">badge</span>
+                                        <input value="<?= old_value('email') ?>" name="email" class="form-control" placeholder="admin@sanctuary.org" type="text" />
+                                    </div>
+                                    <div class="text-danger"><?= $admin->getError('email') ?></div>
                                 </div>
-                            </div>
-                            <div class="mb-4">
-                                <label class="small fw-bold text-uppercase ls-wide text-muted mb-2 d-block"
-                                    style="letter-spacing: 0.1em; font-size: 0.7rem;">Secure Password</label>
-                                <div class="input-group-custom">
-                                    <span class="material-symbols-outlined">lock</span>
-                                    <input class="form-control" placeholder="••••••••••••" type="password" />
+                                <div class="mb-4">
+                                    <label class="small fw-bold text-uppercase ls-wide text-muted mb-2 d-block"
+                                        style="letter-spacing: 0.1em; font-size: 0.7rem;"><?= __('secure_password', 'Secure Password') ?></label>
+                                    <div class="input-group-custom">
+                                        <span class="material-symbols-outlined">lock</span>
+                                        <input value="<?= old_value('password') ?>" name="password" class="form-control" placeholder="••••••••••••" type="password" />
+                                    </div>
+                                    <div class="text-danger"><?= $admin->getError('password') ?></div>
                                 </div>
-                            </div>
                             <button
                                 class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2 mb-4"
-                                type="button">
-                                Sign In
+                                type="submit">
+                                <?= __('sign_in', 'Sign In') ?>
                                 <span class="material-symbols-outlined" style="font-size: 20px;">login</span>
                             </button>
                             <div class="d-flex justify-content-between align-items-center mb-5">
                                 <div class="form-check">
                                     <input class="form-check-input" id="rememberMe" type="checkbox" />
                                     <label class="form-check-label small text-muted" for="rememberMe">
-                                        Remember device
+                                        <?= __('remember_device', 'Remember device') ?>
                                     </label>
                                 </div>
-                                <a class="small fw-bold text-primary text-decoration-none" href="#">Forgot Password?</a>
+                                <a class="small fw-bold text-primary text-decoration-none" href="#"><?= __('forgot_password', 'Forgot Password?') ?></a>
                             </div>
                             <hr class="opacity-10 mb-4" />
                             <div class="security-note">
                                 <span class="material-symbols-outlined text-success"
                                     style="font-size: 1.25rem;">security</span>
                                 <p class="mb-0">
-                                    Notice: This is a restricted environment. Unauthorized access attempts are logged
-                                    and reported to Sanctuary Core security monitoring. By signing in, you agree to the
-                                    Managed Secure Environment policy.
+                                    <?= __('restricted_env_notice', 'Notice: This is a restricted environment. Unauthorized access attempts are logged and reported to Sanctuary Core security monitoring. By signing in, you agree to the Managed Secure Environment policy.') ?>
                                 </p>
                             </div>
                         </form>
@@ -286,14 +295,14 @@
     <footer class="footer bg-white">
         <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-4">
             <div class="footer-copyright">
-                © 2024 Sanctuary Core. Managed Secure Environment.
+                <?= __('sanctuary_core_copyright', '© 2024 Sanctuary Core. Managed Secure Environment.') ?>
             </div>
-            <div class="d-flex flex-wrap justify-content-center gap-4">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-                <a href="#">Compliance</a>
-                <a href="#">Legal Disclosure</a>
-            </div>
+                <div class="d-flex flex-wrap justify-content-center gap-4">
+                    <a href="#"><?= __('privacy_policy', 'Privacy Policy') ?></a>
+                    <a href="#"><?= __('terms_of_service', 'Terms of Service') ?></a>
+                    <a href="#"><?= __('compliance', 'Compliance') ?></a>
+                    <a href="#"><?= __('legal_disclosure', 'Legal Disclosure') ?></a>
+                </div>
         </div>
     </footer>
     <!-- Bootstrap Bundle JS -->

@@ -11,209 +11,284 @@ $organizations = $organizations ?? [];
 <?php
 renderadminNav();
 ?>
+<!-- Main Content -->
 <div id="main-content">
-    <!-- Top Navbar -->
+    <!-- Top Nav -->
     <?php
     renderadminTopnav();
     ?>
     <!-- Page Content -->
-    <div class="container-fluid p-4 p-md-5" style="max-width: 1600px;">
-        <!-- Header -->
-        <div class="row align-items-end mb-5 g-4">
-            <div class="col-md-8">
-                <h1 class="fw-extrabold display-6 mb-1">Partner Directory</h1>
-                <p class="text-muted mb-0 lead fs-6" style="max-width: 700px;">Oversee and manage your global
-                    network of certified organizations and active safe house operations from a unified sanctuary.
-                </p>
-            </div>
-            <div class="col-md-4 text-md-end">
-                <div class="d-flex gap-2 justify-content-md-end">
-                    <button class="btn btn-light fw-bold px-4 py-2 rounded-3 border-0">Download Report</button>
-                    <button
-                        class="btn btn-success fw-bold px-4 py-2 rounded-3 shadow-sm d-flex align-items-center gap-2">
-                        <span class="material-symbols-outlined">add_circle</span>
-                        Register Partner
-                    </button>
-                </div>
-            </div>
-        </div>
-        <!-- Bento Stats Grid -->
-        <div class="row g-4 mb-5">
-            <!-- Growth Card -->
-            <div class="col-lg-6">
-                <div class="card h-100 p-4 border-0 position-relative overflow-hidden">
-                    <div class="position-relative z-1">
-                        <small class="text-uppercase fw-bold text-muted ls-wide">Total Network Growth</small>
-                        <h2 class="display-4 fw-black my-2"><?= number_format((int) ($summary->total_organizations ?? 0)) ?></h2>
-                        <div class="badge-growth d-inline-flex align-items-center">
-                            <span class="material-symbols-outlined fs-6 me-1">trending_up</span>
-                            Registered organizations
-                        </div>
-                    </div>
-                    <div class="position-absolute bottom-0 end-0 opacity-10" style="width: 250px;">
-                        <img alt="Growth" class="img-fluid"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAF6NMFNFg8yFH8rQpQTHsXS3iRqbgWiS6FOZ-A9UmEVjM2huGKIMAfGpx26j6HcZh8QYSvOHs_htQcnWomGw-LqF5tx8yvuEyJexWkJKLNZgJxNcEg8wOSyKxnjlA4BDmOIQ8yn-N-4CBCvEu5TW37BRRrBT0STNTOiqyRyIT7t2tV7ptvWhtkR4hazT0O9xAaKUmSe8NRuR9cCaR1_sMMPIOUidZdgZTwxqXQprwxZ75FrqwzL0ppsz-be3JPzCcoP7Q7On_VYIN" />
-                    </div>
-                </div>
-            </div>
-            <!-- Status Column -->
-            <div class="col-lg-3">
-                <div class="card h-100 p-4 border-start border-4 border-primary">
-                    <div class="bg-primary bg-opacity-10 text-primary rounded-3 d-flex align-items-center justify-content-center mb-4"
-                        style="width: 48px; height: 48px;">
-                        <span class="material-symbols-outlined">pending_actions</span>
-                    </div>
-                    <small class="text-uppercase fw-bold text-muted ls-wide">Awaiting Approval</small>
-                    <h3 class="fw-extrabold mt-1"><?= number_format((int) ($summary->ngos ?? 0)) ?></h3>
-                    <p class="small text-muted mt-2 mb-0">NGO partners on record</p>
-                </div>
-            </div>
-            <div class="col-lg-3">
-                <div class="card h-100 p-4 border-start border-4 border-success">
-                    <div class="bg-success bg-opacity-10 text-success rounded-3 d-flex align-items-center justify-content-center mb-4"
-                        style="width: 48px; height: 48px;">
-                        <span class="material-symbols-outlined">home_health</span>
-                    </div>
-                    <small class="text-uppercase fw-bold text-muted ls-wide">Active Safe Houses</small>
-                    <h3 class="fw-extrabold mt-1"><?= number_format((int) ($summary->medical_facilities ?? 0)) ?></h3>
-                    <p class="small text-muted mt-2 mb-0">Medical facilities registered</p>
-                </div>
-            </div>
-            <!-- Health Card -->
-            <div class="col-12">
-                <div class="card stat-card-blue p-4 border-0">
-                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center g-3">
-                        <div>
-                            <small class="text-uppercase fw-bold opacity-75 ls-wide">Network Health</small>
-                            <div class="d-flex align-items-center gap-4 mt-2">
-                                <h2 class="fw-black mb-0"><?= number_format((int) ($summary->counties_covered ?? 0)) ?>
-                                </h2>
-                                <div class="flex-grow-1 bg-white bg-opacity-20 rounded-pill"
-                                    style="height: 10px; min-width: 200px;">
-                                    <div class="bg-white h-100 rounded-pill"
-                                        style="width: <?= min(100, max(8, ((int) ($summary->counties_covered ?? 0)) * 10)) ?>%;">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="small opacity-75 mb-0 mt-3 mt-md-0">Distinct counties currently represented in the
-                            partner network.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Directory Management -->
-        <div class="table-container p-2">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center p-4 gap-3">
-                <div class="d-flex align-items-center gap-2 overflow-auto w-100 w-md-auto pb-2 pb-md-0">
-                    <span class="fw-bold text-muted small text-nowrap me-2">Filter By:</span>
-                    <select class="form-select form-select-sm border-0 bg-light rounded-3 px-3 fw-medium"
-                        style="width: auto;">
-                        <option>All Types</option>
-                        <option>NGO</option>
-                    </select>
-                    <select class="form-select form-select-sm border-0 bg-light rounded-3 px-3 fw-medium"
-                        style="width: auto;">
-                        <option>Status: All</option>
-                        <option>Active</option>
-                    </select>
-                    <button class="btn btn-link text-muted p-0">
-                        <span class="material-symbols-outlined fs-5">filter_list_off</span>
-                    </button>
-                </div>
-                <div class="position-relative search-container w-100 w-md-auto" style="min-width: 280px;">
-                    <span class="material-symbols-outlined fs-6">search</span>
-                    <input class="form-control form-control-sm border-0 bg-light rounded-3 ps-5"
-                        placeholder="Search directory..." type="text" />
-                </div>
-            </div>
-            <div class="table-responsive">
-                <table class="table mb-0">
-                    <thead>
-                        <tr>
-                            <th>Organization Name</th>
-                            <th>Type</th>
-                            <th>Verification</th>
-                            <th>Status</th>
-                            <th class="text-end">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php if (!empty($organizations)): ?>
-                            <?php foreach ($organizations as $organization): ?>
-                                <?php
-                                $type = (string) $organization->org_type;
-                                $isMedical = stripos($type, 'hospital') !== false || stripos($type, 'medical') !== false || stripos($type, 'clinic') !== false;
-                                $typeClass = $type === 'NGO' ? 'bg-primary bg-opacity-10 text-primary' : ($isMedical ? 'bg-success bg-opacity-10 text-success' : 'bg-light text-muted');
-                                ?>
-                                <tr>
-                                    <td>
-                                        <div class="d-flex align-items-center gap-3">
-                                            <div class="org-logo bg-light d-flex align-items-center justify-content-center">
-                                                <span class="material-symbols-outlined text-muted">corporate_fare</span>
-                                            </div>
-                                            <div>
-                                                <div class="fw-bold"><?= esc($organization->org_name) ?></div>
-                                                <div class="small text-muted">Admin: <?= esc($organization->admin_name) ?></div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td><span class="status-pill <?= $typeClass ?>"><?= esc($type) ?></span></td>
-                                    <td>
-                                        <div class="d-flex align-items-center gap-1 small fw-medium">
-                                            <span class="material-symbols-outlined text-success fs-6">verified</span>
-                                            <?= esc($organization->county) ?>, <?= esc($organization->ward) ?>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center gap-2 small fw-bold">
-                                            <div class="rounded-circle bg-success" style="width: 8px; height: 8px;"></div>
-                                            Active
-                                        </div>
-                                    </td>
-                                    <td class="text-end">
-                                        <button class="btn btn-light btn-sm rounded-circle p-2">
-                                            <span class="material-symbols-outlined fs-5">more_vert</span>
-                                        </button>
-                                    </td>
-                                </tr>
-                            <?php endforeach; ?>
-                        <?php else: ?>
-                            <tr>
-                                <td class="py-4 text-muted" colspan="5">No organizations have been registered yet.</td>
-                            </tr>
-                        <?php endif; ?>
-                    </tbody>
-                </table>
-            </div>
-            <!-- Pagination -->
-            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center p-4 border-top">
-                <small class="text-muted mb-3 mb-sm-0">Showing <?= count($organizations) ?>
-                    organization<?= count($organizations) === 1 ? '' : 's' ?> in the current snapshot</small>
-                <nav>
-                    <ul class="pagination pagination-sm mb-0 gap-1">
-                        <li class="page-item"><a class="page-link border-0 bg-light rounded-3 p-2 d-flex" href="#"><span
-                                    class="material-symbols-outlined fs-6">chevron_left</span></a></li>
-                        <li class="page-item active"><a class="page-link border-0 rounded-3 px-3 fw-bold" href="#">1</a>
-                        </li>
-                        <li class="page-item"><a class="page-link border-0 bg-light rounded-3 px-3 fw-bold text-dark"
-                                href="#">2</a>
-                        </li>
-                        <li class="page-item"><a class="page-link border-0 bg-light rounded-3 px-3 fw-bold text-dark"
-                                href="#">3</a>
-                        </li>
-                        <li class="page-item"><a class="page-link border-0 bg-light rounded-3 p-2 d-flex" href="#"><span
-                                    class="material-symbols-outlined fs-6">chevron_right</span></a></li>
-                    </ul>
+    <div class="p-4 p-lg-5">
+        <!-- Header Section -->
+        <div class="row align-items-end mb-5 gy-4">
+            <div class="col-lg-8">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2" style="font-size: 12px; font-weight: 500;">
+                        <li class="breadcrumb-item text-muted">Console</li>
+                        <li aria-current="page" class="breadcrumb-item active text-primary">Partner Directory</li>
+                    </ol>
                 </nav>
+                <h1 class="display-5 fw-black mb-2" style="font-weight: 900;">Partner Directory</h1>
+                <p class="text-muted mb-0" style="max-width: 600px;">Oversee and manage your global network of certified organizations and active safe house operations from a unified sanctuary.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <div class="d-flex gap-2 justify-content-lg-end">
+                    <a class="btn btn-light rounded-pill px-4 py-2 fw-bold text-primary border-0"
+                        href="<?= ROOTADMIN ?>/manageorganization/exportorganizations" target="_blank"
+                        style="background-color: #e7e8e9;">
+                        <span class="material-symbols-outlined me-1" style="font-size: 20px;">download</span> Export
+                        List
+                    </a>
+                    <button class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-lg border-0"
+                        data-bs-target="#addOrgModal" data-bs-toggle="modal" type="button"
+                        style="background: linear-gradient(to right, #005dac, #1976d2);">
+                        <span class="material-symbols-outlined me-1" style="font-size: 20px;">add</span> Register Partner
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Stats Grid -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="stat-card primary">
+                    <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
+                        Total Organizations</p>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;"><?= number_format(count($organizations)) ?></h3>
+                    <div class="d-flex align-items-center text-success small fw-bold">
+                        <span class="material-symbols-outlined me-1" style="font-size: 16px;">trending_up</span>
+                        Live directory snapshot
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card secondary">
+                    <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
+                        NGOs</p>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;">
+                        <?= number_format((int) ($summary->ngos ?? 0)) ?></h3>
+                    <div class="text-muted small">Partner NGOs</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card tertiary">
+                    <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
+                        Medical Facilities</p>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;">
+                        <?= number_format((int) ($summary->medical_facilities ?? 0)) ?></h3>
+                    <div class="text-muted small fw-bold">Healthcare partners</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card error">
+                    <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
+                        Counties Covered</p>
+                    <h3 class="fw-black mb-3" style="font-weight: 900;">
+                        <?= number_format((int) ($summary->counties_covered ?? 0)) ?></h3>
+                    <div class="text-primary small fw-bold">Geographic reach</div>
+                </div>
+            </div>
+        </div>
+        <!-- Table Container -->
+        <div class="table-container shadow-sm">
+            <div class="table-inner">
+                <!-- Filters Row -->
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mb-4">
+                    <div class="d-flex p-1 bg-light rounded-pill" style="background-color: #f1f3f5 !important;">
+                        <button class="filter-pill active" type="button" data-filter="all">All Types</button>
+                        <button class="filter-pill" type="button" data-filter="ngo">NGOs</button>
+                        <button class="filter-pill" type="button" data-filter="medical">Medical</button>
+                    </div>
+                    <div class="position-relative w-100" style="max-width: 320px;">
+                        <span class="material-symbols-outlined search-icon">filter_list</span>
+                        <input class="form-control border-0 rounded-3 py-2 ps-5" id="orgSearchInput"
+                            placeholder="Filter by name or type..." style="background-color: #f1f3f5; font-size: 14px;"
+                            type="text" />
+                    </div>
+                </div>
+                <?php if ($msg = message('', true)): ?>
+                    <div class="alert alert-success py-2 px-3 mb-3 small fw-semibold"><?= esc($msg) ?></div>
+                <?php endif; ?>
+                <!-- Bootstrap Table -->
+                <div class="table-responsive">
+                    <table class="table custom-table mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-3">Organization</th>
+                                <th>Type</th>
+                                <th>Admin</th>
+                                <th>Location</th>
+                                <th>Date Registered</th>
+                                <th class="text-end pe-3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if (!empty($organizations)): ?>
+                                <?php foreach ($organizations as $org): ?>
+                                    <?php
+                                    $type = (string) $org->org_type;
+                                    $isMedical = stripos($type, 'hospital') !== false || stripos($type, 'medical') !== false || stripos($type, 'clinic') !== false;
+                                    $filterType = $type === 'NGO' ? 'ngo' : ($isMedical ? 'medical' : 'other');
+                                    ?>
+                                    <tr data-filter-type="<?= $filterType ?>"
+                                        data-search="<?= esc(strtolower((string) $org->org_name . ' ' . (string) $org->org_type . ' ' . (string) $org->admin_name)) ?>">
+                                        <td class="ps-3">
+                                            <div class="d-flex align-items-center gap-3">
+                                                <div class="avatar-circle" style="background-color: #d4e3ff; color: #005dac;">
+                                                    <?= esc(substr($org->org_name, 0, 1)) ?>
+                                                </div>
+                                                <div>
+                                                    <div class="fw-bold mb-0"><?= esc($org->org_name) ?></div>
+                                                    <div class="text-muted small"><?= esc($org->org_email) ?></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-type <?= $type === 'NGO' ? 'badge-case-worker' : 'badge-partner' ?>"><?= esc($org->org_type) ?></span></td>
+                                        <td class="fw-medium"><?= esc($org->admin_name) ?></td>
+                                        <td class="text-muted small"><?= esc($org->county) ?>, <?= esc($org->ward) ?></td>
+                                        <td class="text-muted small fw-medium">
+                                            <?= date('M d, Y', strtotime((string) $org->date_created)) ?></td>
+                                        <td class="text-end pe-3">
+                                            <div class="d-flex justify-content-end gap-1">
+                                                <form action="<?= ROOTADMIN ?>/manageorganization/delete/<?= (int) $org->orgid ?>"
+                                                    method="post" onsubmit="return confirm('Delete this organization permanently?');">
+                                                    <button class="action-btn delete" title="Delete Organization" type="submit">
+                                                        <span class="material-symbols-outlined">delete</span>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <tr>
+                                    <td class="ps-3 py-4 text-muted" colspan="6">No organizations have been registered yet.</td>
+                                </tr>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Pagination -->
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 pt-4 border-top border-light">
+                    <p class="text-muted small fw-medium mb-0">Showing <?= count($organizations) ?>
+                        organization<?= count($organizations) === 1 ? '' : 's' ?> in the current snapshot</p>
+                    <nav aria-label="Page navigation" class="mt-3 mt-md-0">
+                        <ul class="pagination pagination-sm mb-0 gap-1 border-0">
+                            <li class="page-item">
+                                <a class="page-link border-0 rounded-3 text-muted" href="#"
+                                    style="background-color: #f1f3f5;">
+                                    <span class="material-symbols-outlined" style="font-size: 14px;">arrow_back_ios</span>
+                                </a>
+                            </li>
+                            <li class="page-item"><a class="page-link border-0 rounded-3 active fw-bold" href="#"
+                                    style="background-color: var(--bs-primary); width: 32px; height: 32px; text-align: center;">1</a>
+                            </li>
+                            <li class="page-item"><a class="page-link border-0 rounded-3 text-dark fw-bold" href="#"
+                                    style="width: 32px; height: 32px; text-align: center; background: transparent;">2</a>
+                            </li>
+                            <li class="page-item px-2 d-flex align-items-center text-muted">...</li>
+                            <li class="page-item">
+                                <a class="page-link border-0 rounded-3 text-muted" href="#"
+                                    style="background-color: #f1f3f5;">
+                                    <span class="material-symbols-outlined" style="font-size: 14px;">arrow_forward_ios</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
             </div>
         </div>
     </div>
+    <div class="modal fade" id="addOrgModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">Register Partner Organization</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="<?= ROOTADMIN ?>/manageorganization/addorganization" method="post">
+                    <div class="modal-body pt-3">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Organization Name</label>
+                                <input class="form-control" name="org_name" required type="text">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Email</label>
+                                <input class="form-control" name="org_email" required type="email">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Organization Type</label>
+                                <input class="form-control" name="org_type" required type="text" placeholder="e.g. NGO, Hospital, Medical Clinic">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Admin Name</label>
+                                <input class="form-control" name="admin_name" required type="text">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">County</label>
+                                <input class="form-control" name="county" required type="text">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Ward</label>
+                                <input class="form-control" name="ward" required type="text">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button class="btn btn-light" data-bs-dismiss="modal" type="button">Cancel</button>
+                        <button class="btn btn-primary" type="submit">Register Organization</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer class="mt-auto py-4 px-5 border-top border-light d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div class="text-muted text-uppercase fw-bold" style="font-size: 10px; letter-spacing: 1px;">© 2024 GBV
+            Support Kenya - Admin Console</div>
+        <div class="d-flex gap-4">
+            <a class="text-decoration-none text-muted text-uppercase fw-bold" href="#"
+                style="font-size: 10px; letter-spacing: 1px;">Privacy Protocol</a>
+            <a class="text-decoration-none text-muted text-uppercase fw-bold" href="#"
+                style="font-size: 10px; letter-spacing: 1px;">Security Audit</a>
+            <a class="text-decoration-none text-muted text-uppercase fw-bold" href="#"
+                style="font-size: 10px; letter-spacing: 1px;">System Health: 99.9%</a>
+        </div>
+    </footer>
 </div>
-<!-- Floating Help Button -->
-<button class="btn-help shadow-lg" title="Need Support?">
-    <span class="material-symbols-outlined">help_outline</span>
-</button>
+<script>
+    (function () {
+        const filterButtons = document.querySelectorAll('.filter-pill[data-filter]');
+        const searchInput = document.getElementById('orgSearchInput');
+        const rows = document.querySelectorAll('.custom-table tbody tr[data-filter-type]');
+        let currentFilter = 'all';
+
+        const applyFilters = () => {
+            const searchText = (searchInput?.value || '').trim().toLowerCase();
+
+            rows.forEach((row) => {
+                const rowType = row.getAttribute('data-filter-type') || 'all';
+                const rowSearch = row.getAttribute('data-search') || '';
+                const typeMatches = currentFilter === 'all' || rowType === currentFilter;
+                const searchMatches = searchText === '' || rowSearch.includes(searchText);
+                row.style.display = (typeMatches && searchMatches) ? '' : 'none';
+            });
+        };
+
+        filterButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                currentFilter = button.getAttribute('data-filter') || 'all';
+                filterButtons.forEach((btn) => btn.classList.remove('active'));
+                button.classList.add('active');
+                applyFilters();
+            });
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', applyFilters);
+        }
+    })();
+</script>
 <?=
 
     renderadminFooter();

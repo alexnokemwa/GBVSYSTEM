@@ -30,13 +30,21 @@
             <span class="material-symbols-outlined">history</span>
             Audit Trail
         </a>
-        <a class="nav-link active" href="<?= ROOTADMIN ?>/analytics">
+        <a class="nav-link" href="<?= ROOTADMIN ?>/analytics">
             <span class="material-symbols-outlined">insights</span>
             Analytics
+        </a>
+        <a class="nav-link" href="<?= ROOTADMIN ?>/reports">
+            <span class="material-symbols-outlined">assessment</span>
+            Reports
         </a>
         <a class="nav-link" href="<?= ROOTADMIN ?>/notifications">
             <span class="material-symbols-outlined">notifications</span>
             Notifications
+        </a>
+        <a class="nav-link" href="<?= ROOTADMIN ?>/managesignupcodes">
+            <span class="material-symbols-outlined">admin_panel_settings</span>
+            Signup Codes
         </a>
         <a class="nav-link" href="<?= ROOTADMIN ?>/settings">
             <span class="material-symbols-outlined">settings</span>
