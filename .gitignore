@@ -1,0 +1,33 @@
+# Database files
+database/
+
+# Log files
+logs/
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment / config
+.env
+.env.local
+
+# Uploaded assets (user uploads)
+public/uploads/*
+caseworkers/uploads/*
+
+# Temp / cache
+temp/
+cache/
+/task_progress.md
+/check_table.php
+/status
