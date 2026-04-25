@@ -454,8 +454,28 @@ class Teammanagement extends Controller
 
             $ses->set('team_success', __('member_invited', 'Caseworker has been added to your organization successfully. An email notification has been sent.'));
         } else {
-            // Caseworker doesn't exist in the system
-            $ses->set('team_error', __('caseworker_not_found', 'No caseworker found with this email address. The caseworker must first sign up on the platform before they can be invited to your organization.'));
+            // Caseworker doesn't exist in the system - send invitation email with signup link
+            $emailModel = new Email();
+            $signupLink = ROOTCASEWORKERS . '/caseworkersignup?org=' . urlencode($orgName);
+            $subject = "You're invited to join " . $orgName;
+            $message = "
+                <h2 style='color: #2c3e50;'>Hello,</h2>
+                <p>You have been invited to join the organization <strong>" . $orgName . "</strong> as a <strong>$professional_role</strong>.</p>
+                <p>To accept this invitation, please click the button below to create your account:</p>
+                <div style='text-align: center; margin: 30px 0;'>
+                    <a href='" . $signupLink . "' style='display: inline-block; padding: 14px 28px; background: #3498db; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 16px; font-weight: bold;'>Accept Invitation & Sign Up</a>
+                </div>
+                <p>Once you sign up, you will automatically be linked to <strong>" . $orgName . "</strong> and can start managing cases.</p>
+                <div style='margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px;'>
+                    <p style='margin: 0;'><strong>Organization:</strong> " . $orgName . "</p>
+                    <p style='margin: 5px 0 0 0;'><strong>Role:</strong> $professional_role</p>
+                </div>
+                <p>If you did not expect this invitation, please ignore this email.</p>
+                <p>Regards,<br>Team " . APP_NAME . "</p>
+            ";
+            $emailModel->send($email, $subject, $message);
+
+            $ses->set('team_success', __('invitation_sent', 'Invitation email has been sent successfully. The caseworker will be added to your organization once they sign up.'));
         }
 
         redirectcaseworker('Teammanagement');

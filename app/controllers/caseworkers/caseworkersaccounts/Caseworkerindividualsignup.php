@@ -26,6 +26,9 @@ class Caseworkerindividualsignup extends Controller
         // Fetch organizations for the dropdown
         $data['row'] = $org->findAll();
 
+        // Check if coming from an invitation link with a pre-selected org
+        $data['invited_org'] = trim($_GET['org'] ?? '');
+
         if ($req->posted()) {
             $postData = $req->POST();
             $orgName = $postData['organization'] ?? '';

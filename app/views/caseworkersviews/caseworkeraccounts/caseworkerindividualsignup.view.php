@@ -73,20 +73,35 @@ rendercaseworkerTopNavnotsignedin();
                                 </option>
                                 <?php if (!empty($row)): ?>
                                     <?php foreach ($row as $org): ?>
-                                        <option value="<?= $org->org_name ?>" <?= old_value('organization') == $org->org_name ? 'selected' : '' ?>>
+                                        <?php
+                                        $selected = false;
+                                        if (old_value('organization') == $org->org_name) {
+                                            $selected = true;
+                                        } elseif (!empty($invited_org) && strtolower(trim($invited_org)) === strtolower(trim($org->org_name))) {
+                                            $selected = true;
+                                        }
+                                        ?>
+                                        <option value="<?= $org->org_name ?>" <?= $selected ? 'selected' : '' ?>>
                                             <?= $org->org_name ?>
                                         </option>
                                     <?php endforeach; ?>
                                 <?php else: ?>
-                                    <option value="The Sanctuary" <?= old_value('organization') == 'The Sanctuary' ? 'selected' : '' ?>>
-                                        <?= __('the_sanctuary', 'GBV System') ?>
-                                    </option>
-                                    <option value="Safe Haven" <?= old_value('organization') == 'Safe Haven' ? 'selected' : '' ?>>
-                                        <?= __('safe_haven', 'Safe Haven') ?>
-                                    </option>
-                                    <option value="Hope Center" <?= old_value('organization') == 'Hope Center' ? 'selected' : '' ?>>
-                                        <?= __('hope_center', 'Hope Center') ?>
-                                    </option>
+                                    <?php
+                                    $defaultOrgs = ['The Sanctuary', 'Safe Haven', 'Hope Center'];
+                                    ?>
+                                    <?php foreach ($defaultOrgs as $orgName): ?>
+                                        <?php
+                                        $selected = false;
+                                        if (old_value('organization') == $orgName) {
+                                            $selected = true;
+                                        } elseif (!empty($invited_org) && strtolower(trim($invited_org)) === strtolower(trim($orgName))) {
+                                            $selected = true;
+                                        }
+                                        ?>
+                                        <option value="<?= $orgName ?>" <?= $selected ? 'selected' : '' ?>>
+                                            <?= __(strtolower(str_replace(' ', '_', $orgName)), $orgName) ?>
+                                        </option>
+                                    <?php endforeach; ?>
                                 <?php endif; ?>
                             </select>
                         </div>
