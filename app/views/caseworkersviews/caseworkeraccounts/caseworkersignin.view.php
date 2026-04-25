@@ -14,11 +14,13 @@ rendercaseworkerHeader();
                 </p>
             </header>
             <form method="post">
-                <!-- Pending approval status message -->
-                <?php $statusError = $caseworkerindividualsignin->getError('status'); ?>
+                <!-- Pending/suspended status message -->
+                <?php $statusError = $caseworkerindividualsignin->getError('status') ?: $organizationsignin->getError('status'); ?>
                 <?php if (!empty($statusError)): ?>
-                    <div class="alert alert-warning d-flex align-items-center gap-2 mb-4 py-2 small" role="alert">
-                        <span class="material-symbols-outlined fs-5">hourglass_top</span>
+                    <?php $isWarning = strpos($statusError, 'pending') !== false; ?>
+                    <div class="alert <?= $isWarning ? 'alert-warning' : 'alert-danger' ?> d-flex align-items-center gap-2 mb-4 py-2 small"
+                        role="alert">
+                        <span class="material-symbols-outlined fs-5"><?= $isWarning ? 'hourglass_top' : 'block' ?></span>
                         <span><?= $statusError ?></span>
                     </div>
                 <?php endif; ?>

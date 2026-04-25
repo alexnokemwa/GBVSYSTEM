@@ -124,6 +124,17 @@ class Caseworkersorganizationsignup
 
             //confirm password
             if (password_verify($data['password'], $row->password)) {
+                // Check if organization account is active
+                $status = strtolower(trim($row->status ?? ''));
+                if ($status === 'pending') {
+                    $this->errors['status'] = "Your organization account is pending approval. Please wait for the system administrator to activate your account.";
+                    return;
+                }
+                if ($status === 'suspended') {
+                    $this->errors['status'] = "Your organization account has been suspended. Please contact the system administrator.";
+                    return;
+                }
+
                 $ses = new Session();
                 $ses->auth($row);
                 redirectcaseworker('Organizationdashboard');

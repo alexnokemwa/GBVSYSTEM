@@ -78,22 +78,37 @@ class Manageorganization extends Controller
             redirectadmin('manageorganization');
         }
 
-        $admin = new Adminmodel();
+        $orgModel = new \app\models\Caseworkersorganizationsignup();
+
+        // Prepare data with all required fields
         $data = [
             'org_name' => trim((string) ($_POST['org_name'] ?? '')),
             'org_email' => trim((string) ($_POST['org_email'] ?? '')),
+            'org_phone_number' => trim((string) ($_POST['org_phone_number'] ?? '')),
+            'org_idno' => trim((string) ($_POST['org_idno'] ?? '')),
             'org_type' => trim((string) ($_POST['org_type'] ?? '')),
             'admin_name' => trim((string) ($_POST['admin_name'] ?? '')),
             'county' => trim((string) ($_POST['county'] ?? '')),
             'ward' => trim((string) ($_POST['ward'] ?? '')),
+            'village' => trim((string) ($_POST['village'] ?? '')),
+            'password' => bin2hex(random_bytes(8)), // Generate a random password for admin-created orgs
+            'status' => 'active', // Admin-created orgs are active by default
         ];
 
-        $admin->query("
-            INSERT INTO organizations (org_name, org_email, org_type, admin_name, county, ward, date_created)
-            VALUES (:org_name, :org_email, :org_type, :admin_name, :county, :ward, NOW())
-        ", $data);
+        // Validate using the model's validation rules
+        if ($orgModel->validate($data)) {
+            $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+            $orgModel->insert($data);
+            message('Organization registered successfully.');
+        } else {
+            // Store validation errors in session to display on the page
+            $errorMessages = [];
+            foreach ($orgModel->errors as $field => $msg) {
+                $errorMessages[] = ucfirst(str_replace('_', ' ', $field)) . ': ' . $msg;
+            }
+            message('Validation failed: ' . implode('; ', $errorMessages));
+        }
 
-        message('Organization registered successfully.');
         redirectadmin('manageorganization');
     }
 

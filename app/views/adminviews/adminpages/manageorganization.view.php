@@ -208,8 +208,8 @@ renderadminNav();
                             <?php else: ?>
                                 <tr>
                                     <td class="ps-3 py-4 text-muted" colspan="7">No organizations have been registered yet.
-                                        </td>
-                                    </tr>
+                                    </td>
+                                </tr>
                             <?php endif; ?>
                         </tbody>
                     </table>
@@ -267,6 +267,15 @@ renderadminNav();
                                 <input class="form-control" name="org_email" required type="email">
                             </div>
                             <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Phone Number</label>
+                                <input class="form-control" name="org_phone_number" required type="text"
+                                    placeholder="+2547XXXXXXXX">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">ID/Registration Number</label>
+                                <input class="form-control" name="org_idno" required type="text">
+                            </div>
+                            <div class="col-md-6">
                                 <label class="form-label small fw-semibold">Organization Type</label>
                                 <input class="form-control" name="org_type" required type="text"
                                     placeholder="e.g. NGO, Hospital, Medical Clinic">
@@ -282,6 +291,10 @@ renderadminNav();
                             <div class="col-md-6">
                                 <label class="form-label small fw-semibold">Ward</label>
                                 <input class="form-control" name="ward" required type="text">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Village</label>
+                                <input class="form-control" name="village" required type="text">
                             </div>
                         </div>
                     </div>
