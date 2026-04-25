@@ -14,6 +14,15 @@ rendercaseworkerHeader();
                 </p>
             </header>
             <form method="post">
+                <!-- Pending approval status message -->
+                <?php $statusError = $caseworkerindividualsignin->getError('status'); ?>
+                <?php if (!empty($statusError)): ?>
+                    <div class="alert alert-warning d-flex align-items-center gap-2 mb-4 py-2 small" role="alert">
+                        <span class="material-symbols-outlined fs-5">hourglass_top</span>
+                        <span><?= $statusError ?></span>
+                    </div>
+                <?php endif; ?>
+
                 <div class="mb-4 position-relative">
                     <label
                         class="form-label small fw-bold text-muted"><?= __('email_address', 'Email Address') ?></label>
@@ -59,14 +68,16 @@ rendercaseworkerHeader();
             </form>
             <div class="mt-4 text-center">
                 <p class="text-white-50 mb-0 d-none d-md-block">
-                    <?= __('military_grade_protection', 'Military-grade protection') ?></p>
+                    <?= __('military_grade_protection', 'Military-grade protection') ?>
+                </p>
                 <a class="text-decoration-none small fw-bold" href="#"
                     style="color: var(--primary);"><?= __('forgot_password', 'Forgot Password?') ?></a>
                 <div class="d-flex align-items-center justify-content-center my-3 opacity-25">
                     <h1 class="h3 fw-bold text-dark mb-1"><?= __('professional_registry', 'Professional Registry') ?>
                     </h1>
                     <p class="text-muted small mb-0">
-                        <?= __('secure_caseworker_access', 'Secure access for verified responders.') ?></p>
+                        <?= __('secure_caseworker_access', 'Secure access for verified responders.') ?>
+                    </p>
                     <hr class="w-25 mx-2" />
                     <span class="small"><?= __('or_text', 'or') ?></span>
                     <hr class="w-25 mx-2" />

@@ -302,52 +302,6 @@ renderorganizationNav();
                                                         </button>
                                                         <ul
                                                             class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
-                                                            <li>
-                                                                <a class="dropdown-item d-flex align-items-center gap-2 py-2"
-                                                                    href="<?= ROOTCASEWORKERS ?>/Teammanagement/viewprofile?id=<?= $cw->caseworkerid ?>">
-                                                                    <span
-                                                                        class="material-symbols-outlined fs-6 text-primary">visibility</span>
-                                                                    <?= __('view_profile', 'View Profile') ?>
-                                                                </a>
-                                                            </li>
-                                                            <li>
-                                                                <a class="dropdown-item d-flex align-items-center gap-2 py-2"
-                                                                    href="<?= ROOTCASEWORKERS ?>/Teammanagement/edit?id=<?= $cw->caseworkerid ?>">
-                                                                    <span
-                                                                        class="material-symbols-outlined fs-6 text-warning">edit</span>
-                                                                    <?= __('edit', 'Edit') ?>
-                                                                </a>
-                                                            </li>
-                                                            <li>
-                                                                <hr class="dropdown-divider">
-                                                            </li>
-                                                            <li>
-                                                                <?php if (strtolower(trim($cw->status ?? 'pending')) === 'active'): ?>
-                                                                    <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-danger"
-                                                                        href="<?= ROOTCASEWORKERS ?>/Teammanagement/togglestatus?id=<?= $cw->caseworkerid ?>"
-                                                                        onclick="return confirm('<?= __('confirm_suspend', 'Are you sure you want to suspend this team member?') ?>')">
-                                                                        <span class="material-symbols-outlined fs-6">block</span>
-                                                                        <?= __('suspend', 'Suspend') ?>
-                                                                    </a>
-                                                                <?php else: ?>
-                                                                    <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-success"
-                                                                        href="<?= ROOTCASEWORKERS ?>/Teammanagement/togglestatus?id=<?= $cw->caseworkerid ?>"
-                                                                        onclick="return confirm('<?= __('confirm_activate', 'Are you sure you want to activate this team member?') ?>')">
-                                                                        <span
-                                                                            class="material-symbols-outlined fs-6">check_circle</span>
-                                                                        <?= __('activate', 'Activate') ?>
-                                                                    </a>
-                                                                <?php endif; ?>
-                                                            </li>
-                                                            <li>
-                                                                <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-danger"
-                                                                    href="<?= ROOTCASEWORKERS ?>/Teammanagement/remove?id=<?= $cw->caseworkerid ?>"
-                                                                    onclick="return confirm('<?= __('confirm_remove', 'Are you sure you want to remove this team member from your organization? This action cannot be undone.') ?>')">
-                                                                    <span
-                                                                        class="material-symbols-outlined fs-6">person_remove</span>
-                                                                    <?= __('remove', 'Remove') ?>
-                                                                </a>
-                                                            </li>
                                                         </ul>
                                                     </div>
                                                 </td>

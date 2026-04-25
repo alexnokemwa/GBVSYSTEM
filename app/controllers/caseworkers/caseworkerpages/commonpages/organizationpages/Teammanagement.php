@@ -329,9 +329,15 @@ class Teammanagement extends Controller
             redirectcaseworker('Teammanagement');
         }
 
-        // Toggle status
+        // Toggle status: pending -> active, active -> suspended, suspended -> active
         $currentStatus = strtolower(trim($caseworker->status ?? 'pending'));
-        $newStatus = ($currentStatus === 'active') ? 'suspended' : 'active';
+        if ($currentStatus === 'pending') {
+            $newStatus = 'active';
+        } elseif ($currentStatus === 'active') {
+            $newStatus = 'suspended';
+        } else {
+            $newStatus = 'active';
+        }
 
         $cwModel->update($caseworkerid, ['status' => $newStatus], 'caseworkerid');
 
@@ -428,11 +434,11 @@ class Teammanagement extends Controller
                 redirectcaseworker('Teammanagement');
             }
 
-            // Caseworker exists but has no org - assign them
+            // Caseworker exists but has no org - assign them as pending (admin must approve)
             $cwModel->update($existingCaseworker->caseworkerid, [
                 'orgid' => $orgid,
                 'professional_role' => $professional_role,
-                'status' => 'active'
+                'status' => 'pending'
             ], 'caseworkerid');
 
             // Send notification email

@@ -108,6 +108,11 @@ class Caseworkersindividualsignup
             unset($data['confirm_password']);
             unset($data['terms']);
 
+            // Set default status to 'pending' - admin must approve before login
+            if (!isset($data['status']) || empty($data['status'])) {
+                $data['status'] = 'pending';
+            }
+
             $this->insert($data);
             redirectcaseworker('caseworkersignin');
         }
@@ -121,6 +126,13 @@ class Caseworkersindividualsignup
 
             //confirm password
             if (password_verify($data['password'], $row->password)) {
+                // Check if account is pending approval
+                $status = strtolower(trim($row->status ?? ''));
+                if ($status === 'pending') {
+                    $this->errors['status'] = "Your account is pending approval. Please wait for your organization administrator to activate your account.";
+                    return;
+                }
+
                 $ses = new Session();
                 $ses->auth($row);
                 redirectcaseworker($this->getProfessionalRoleRoute($row->professional_role ?? ''));
