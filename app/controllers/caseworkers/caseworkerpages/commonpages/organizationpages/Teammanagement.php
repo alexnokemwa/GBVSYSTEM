@@ -8,6 +8,7 @@ defined('ROOTPATH') or exit('Access Denied!');
 use app\core\Controller;
 use app\models\Caseworkersindividualsignup;
 use app\models\Caseworkersorganizationsignup;
+use app\models\Email;
 use app\models\Reportcasemodel;
 use app\models\Session;
 
@@ -370,6 +371,92 @@ class Teammanagement extends Controller
         $cwModel->update($caseworkerid, ['orgid' => null, 'status' => 'pending'], 'caseworkerid');
 
         $ses->set('team_success', __('member_removed', 'Team member has been removed from your organization.'));
+
+        redirectcaseworker('Teammanagement');
+    }
+
+    /**
+     * Invite a caseworker to join the organization
+     */
+    public function invite()
+    {
+        $ses = new Session();
+        if (!$ses->isLoggedIn()) {
+            redirectcaseworker('caseworkersignin');
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            redirectcaseworker('Teammanagement');
+        }
+
+        $cwModel = new Caseworkersindividualsignup();
+        $orgModel = new Caseworkersorganizationsignup();
+
+        $orgid = $ses->user('orgid');
+        $email = trim($_POST['email'] ?? '');
+        $professional_role = trim($_POST['professional_role'] ?? '');
+
+        // Validate inputs
+        if (empty($email) || empty($professional_role)) {
+            $ses->set('team_error', __('invite_required_fields', 'Please provide both email and professional role.'));
+            redirectcaseworker('Teammanagement');
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $ses->set('team_error', __('invalid_email', 'Please provide a valid email address.'));
+            redirectcaseworker('Teammanagement');
+        }
+
+        // Get org info for the email
+        $org = $orgModel->first(['orgid' => $orgid]);
+        $orgName = $org ? $org->org_name : 'Your Organization';
+
+        // Check if a caseworker with this email exists
+        $existingCaseworker = $cwModel->first(['email' => $email]);
+
+        if ($existingCaseworker) {
+            // Caseworker exists - check if they already belong to an org
+            $existingOrgId = $existingCaseworker->orgid ?? 0;
+
+            if (!empty($existingOrgId) && $existingOrgId > 0) {
+                // Already belongs to an organization
+                if ((int) $existingOrgId === (int) $orgid) {
+                    $ses->set('team_error', __('already_in_team', 'This caseworker is already a member of your organization.'));
+                } else {
+                    $ses->set('team_error', __('belongs_to_other_org', 'This caseworker already belongs to another organization.'));
+                }
+                redirectcaseworker('Teammanagement');
+            }
+
+            // Caseworker exists but has no org - assign them
+            $cwModel->update($existingCaseworker->caseworkerid, [
+                'orgid' => $orgid,
+                'professional_role' => $professional_role,
+                'status' => 'active'
+            ], 'caseworkerid');
+
+            // Send notification email
+            $emailModel = new Email();
+            $name = $existingCaseworker->full_name ?? 'Caseworker';
+            $subject = "You've been added to " . $orgName;
+            $message = "
+                <h2 style='color: #2c3e50;'>Hello $name,</h2>
+                <p>You have been added to the organization <strong>" . $orgName . "</strong> as a <strong>$professional_role</strong>.</p>
+                <p>You can now log in to your account to access team resources and manage cases.</p>
+                <div style='margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px;'>
+                    <p style='margin: 0;'><strong>Organization:</strong> " . $orgName . "</p>
+                    <p style='margin: 5px 0 0 0;'><strong>Role:</strong> $professional_role</p>
+                </div>
+                <p>If you have any questions, please contact your organization administrator.</p>
+                <p>Regards,<br>Team " . APP_NAME . "</p>
+            ";
+            $emailModel->send($email, $subject, $message);
+
+            $ses->set('team_success', __('member_invited', 'Caseworker has been added to your organization successfully. An email notification has been sent.'));
+        } else {
+            // Caseworker doesn't exist in the system
+            $ses->set('team_error', __('caseworker_not_found', 'No caseworker found with this email address. The caseworker must first sign up on the platform before they can be invited to your organization.'));
+        }
 
         redirectcaseworker('Teammanagement');
     }
