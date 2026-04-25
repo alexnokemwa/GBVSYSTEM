@@ -25,6 +25,18 @@ $caseworkerses = new Session();
         </div>
     </footer>
 <?php else: ?>
+    <!-- Broadcast Notification Banner (visible to all logged-in caseworkers) -->
+    <div id="broadcast-banner" class="broadcast-banner d-none">
+        <div class="container-fluid px-4 py-2 d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-2">
+                <span class="material-symbols-outlined broadcast-banner-icon">campaign</span>
+                <span id="broadcast-banner-text" class="small fw-medium"></span>
+            </div>
+            <button type="button" class="btn-close btn-close-white" onclick="dismissBroadcastBanner()"
+                aria-label="Close"></button>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer-section mt-5">
         <div class="container-fluid px-4">
@@ -55,7 +67,7 @@ $caseworkerses = new Session();
 
 <script>
     /**
-     * Send a broadcast message via AJAX
+     * Send a broadcast message via AJAX (used on Organization Dashboard)
      */
     function sendBroadcast() {
         const messageEl = document.getElementById('broadcast-message');
@@ -73,7 +85,6 @@ $caseworkerses = new Session();
             return;
         }
 
-        // Disable button and show loading
         btnEl.disabled = true;
         btnEl.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Sending...';
         statusEl.className = 'alert d-none mb-3 py-2 small';
@@ -89,21 +100,16 @@ $caseworkerses = new Session();
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    // Show success message
                     statusEl.className = 'alert alert-success mb-3 py-2 small';
                     statusEl.textContent = 'Broadcast sent successfully!';
                     statusEl.classList.remove('d-none');
-
-                    // Clear the textarea
                     messageEl.value = '';
 
-                    // Add the new broadcast to the list
                     const broadcastsContainer = document.getElementById('recent-broadcasts');
                     const bc = data.broadcast;
                     const icon = bc.priority === 'urgent' ? 'emergency' : (bc.priority === 'important' ? 'priority_high' : 'campaign');
                     const time = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
-                    // Add header if first broadcast
                     let headerHtml = '';
                     if (!broadcastsContainer.querySelector('hr')) {
                         headerHtml = '<hr class="border-white border-opacity-25 my-3">' +
@@ -125,7 +131,6 @@ $caseworkerses = new Session();
 
                     broadcastsContainer.prepend(newItem);
 
-                    // Auto-hide success message after 3 seconds
                     setTimeout(() => {
                         statusEl.classList.add('d-none');
                     }, 3000);
@@ -145,6 +150,53 @@ $caseworkerses = new Session();
                 btnEl.innerHTML = 'Send Secure Message';
             });
     }
+
+    /**
+     * Dismiss the broadcast notification banner
+     */
+    function dismissBroadcastBanner() {
+        const banner = document.getElementById('broadcast-banner');
+        if (banner) {
+            banner.classList.add('d-none');
+        }
+    }
+
+    /**
+     * Fetch latest broadcasts for the caseworker's organization and show banner
+     */
+    function fetchBroadcasts() {
+        const banner = document.getElementById('broadcast-banner');
+        const bannerText = document.getElementById('broadcast-banner-text');
+        if (!banner || !bannerText) return;
+
+        fetch('<?= ROOTCASEWORKERS ?>/Organizationdashboard/get_broadcasts')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.broadcasts && data.broadcasts.length > 0) {
+                    // Show the latest broadcast in the banner
+                    const latest = data.broadcasts[0];
+                    const priorityLabel = latest.priority === 'urgent' ? '🔴 URGENT' : (latest.priority === 'important' ? '⚡ IMPORTANT' : '📢');
+                    bannerText.innerHTML = '<strong>' + priorityLabel + ':</strong> ' + latest.message + ' <span class="opacity-75">— ' + latest.sender_name + '</span>';
+                    banner.classList.remove('d-none');
+                }
+            })
+            .catch(() => {
+                // Silently fail - don't disrupt the user
+            });
+    }
+
+    /**
+     * Poll for new broadcasts every 30 seconds
+     */
+    document.addEventListener('DOMContentLoaded', function () {
+        // Check if user is logged in (broadcast-banner exists in DOM)
+        if (document.getElementById('broadcast-banner')) {
+            // Initial fetch after 2 seconds
+            setTimeout(fetchBroadcasts, 2000);
+            // Then poll every 30 seconds
+            setInterval(fetchBroadcasts, 30000);
+        }
+    });
 </script>
 </body>
 

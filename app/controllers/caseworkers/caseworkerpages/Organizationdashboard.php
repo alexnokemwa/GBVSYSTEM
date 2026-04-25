@@ -119,6 +119,45 @@ class Organizationdashboard extends Controller
     }
 
     /**
+     * Fetch recent broadcasts for a caseworker's organization (AJAX)
+     * Used by caseworker dashboards (Police, Hospital, Counseling, Ngos) to display broadcasts
+     */
+    public function get_broadcasts()
+    {
+        $ses = new Session();
+        if (!$ses->isLoggedIn()) {
+            http_response_code(401);
+            echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+            exit;
+        }
+
+        $orgid = $ses->user('orgid');
+        if (!$orgid) {
+            echo json_encode(['success' => true, 'broadcasts' => []]);
+            exit;
+        }
+
+        $broadcastModel = new Broadcast();
+        $broadcasts = $broadcastModel->getRecentBroadcasts($orgid, 10);
+
+        $result = [];
+        if ($broadcasts) {
+            foreach ($broadcasts as $b) {
+                $result[] = [
+                    'broadcastid' => $b->broadcastid,
+                    'sender_name' => $b->sender_name,
+                    'message' => $b->message,
+                    'priority' => $b->priority,
+                    'created_at' => $b->created_at
+                ];
+            }
+        }
+
+        echo json_encode(['success' => true, 'broadcasts' => $result]);
+        exit;
+    }
+
+    /**
      * Send a broadcast message via AJAX
      */
     public function send_broadcast()
