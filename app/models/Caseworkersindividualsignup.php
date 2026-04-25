@@ -101,6 +101,13 @@ class Caseworkersindividualsignup
     public function individualcaseworkersignup($data)
     {
         if ($this->validate($data)) {
+            // Check that email is not already used by an organization
+            $orgModel = new \app\models\Caseworkersorganizationsignup();
+            if ($orgModel->first(['org_email' => $data['email']])) {
+                $this->errors['email'] = "This email is already registered as an organization account. Please use a different email.";
+                return;
+            }
+
             // Hash the password
             $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
 
