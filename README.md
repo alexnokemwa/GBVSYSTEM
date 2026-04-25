@@ -80,13 +80,14 @@ GBVSYSTEM/
 
 2. **Configure the database**
    - Create a MySQL database named `gbvsystem`
-   - Import the SQL schema files from the `database/` directory (in order):
-     - `gbvsystem_public_module.sql`
-     - `gbvsystem_admin_module.sql`
-     - `gbvsystem_caseworkers_module.sql`
-     - `admin_alerts.sql`
-     - `users_status_migration.sql`
-     - `migrations/2026_04_24_create_admin_signup_codes_table.sql`
+   - Import the SQL schema files from the `database/` directory **in this order** (respects foreign key dependencies):
+
+     | # | File | Tables | Description |
+     |---|------|--------|-------------|
+     | 1 | `gbvsystem_public_module.sql` | `users`, `cases`, `contact_messages` | Public reporting & user accounts |
+     | 2 | `gbvsystem_admin_module.sql` | `admins`, `admin_signup_codes` | Admin authentication & signup codes |
+     | 3 | `gbvsystem_caseworkers_module.sql` | `caseworkers`, `organizations` | Case worker accounts & organizations |
+     | 4 | `gbvsystem_case_management.sql` | `caseupdates`, `investigations`, `referrals` | Case management workflow |
 
 3. **Configure the application**
    - Open `app/core/config.php`

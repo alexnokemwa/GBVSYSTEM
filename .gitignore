@@ -1,5 +1,10 @@
-# Database files
-database/
+# Database files - ignore auto-populated/generated data only
+# Schema files (*.sql) are tracked in version control
+database/data/
+database/exports/
+database/backups/
+database/*_data.sql
+database/*_dump.sql
 
 # Log files
 logs/

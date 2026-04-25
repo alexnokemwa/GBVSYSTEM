@@ -1,20 +1,71 @@
-USE gbvsystem;
 
-CREATE TABLE IF NOT EXISTS caseworkers (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    full_name VARCHAR(255) NOT NULL,
-    staff_id VARCHAR(50) NOT NULL UNIQUE,
-    department ENUM('Crisis Intervention', 'Long-term Advocacy', 'Medical Support', 'Legal Assistance') NOT NULL,
-    organization ENUM('The Sanctuary', 'Safe Haven', 'Hope Center') NOT NULL,
-    professional_role ENUM('Doctor', 'Police Officer', 'Community Worker', 'Legal Assistance') NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    phone_number VARCHAR(50) NOT NULL,
-    password_hash VARCHAR(255) NOT NULL,
-    terms_accepted TINYINT(1) DEFAULT 0,
-    status ENUM('pending', 'active', 'suspended') DEFAULT 'pending',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    INDEX idx_staff_id (staff_id),
-    INDEX idx_email (email),
-    INDEX idx_status (status)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `caseworkers` (
+  `caseworkerid` int(11) NOT NULL AUTO_INCREMENT,
+  `full_name` varchar(255) NOT NULL,
+  `staff_id` varchar(50) NOT NULL,
+  `department` varchar(100) NOT NULL,
+  `organization` varchar(100) NOT NULL,
+  `orgid` int(10) unsigned DEFAULT NULL,
+  `professional_role` varchar(100) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `phone_number` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `status` enum('pending','active','suspended') DEFAULT 'pending',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`caseworkerid`),
+  UNIQUE KEY `staff_id` (`staff_id`),
+  UNIQUE KEY `email` (`email`),
+  KEY `idx_staff_id` (`staff_id`),
+  KEY `idx_email` (`email`),
+  KEY `idx_status` (`status`),
+  KEY `orgid` (`orgid`),
+  CONSTRAINT `caseworkers_ibfk_1` FOREIGN KEY (`orgid`) REFERENCES `organizations` (`orgid`) ON DELETE SET NULL
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `organizations` (
+  `orgid` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `org_name` varchar(150) NOT NULL,
+  `org_email` varchar(150) NOT NULL,
+  `org_phone_number` varchar(20) NOT NULL,
+  `org_idno` varchar(50) NOT NULL,
+  `org_type` varchar(100) NOT NULL,
+  `admin_name` varchar(150) NOT NULL,
+  `county` varchar(100) NOT NULL,
+  `ward` varchar(100) NOT NULL,
+  `village` varchar(150) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `status` enum('pending','approved','rejected','suspended') NOT NULL DEFAULT 'pending',
+  `reviewed_at` timestamp NULL DEFAULT NULL,
+  `date_created` datetime NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`orgid`),
+  UNIQUE KEY `org_email` (`org_email`),
+  UNIQUE KEY `org_phone_number` (`org_phone_number`),
+  UNIQUE KEY `org_idno` (`org_idno`)
+) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
