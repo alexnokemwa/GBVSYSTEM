@@ -56,17 +56,19 @@ class Manageorganization extends Controller
         }
 
         $currentStatus = strtolower(trim($org->status ?? 'pending'));
-        if ($currentStatus === 'active') {
+        if ($currentStatus === 'approved') {
             $newStatus = 'suspended';
         } elseif ($currentStatus === 'pending') {
-            $newStatus = 'active';
+            $newStatus = 'approved';
+        } elseif ($currentStatus === 'suspended') {
+            $newStatus = 'approved';
         } else {
-            $newStatus = 'active';
+            $newStatus = 'approved';
         }
 
         $admin->query("UPDATE organizations SET status = ? WHERE orgid = ?", [$newStatus, $orgId]);
 
-        $statusLabel = ($newStatus === 'active') ? 'approved' : 'suspended';
+        $statusLabel = ($newStatus === 'approved') ? 'approved' : 'suspended';
         message("Organization {$statusLabel} successfully.");
 
         redirectadmin('manageorganization');
@@ -92,7 +94,7 @@ class Manageorganization extends Controller
             'ward' => trim((string) ($_POST['ward'] ?? '')),
             'village' => trim((string) ($_POST['village'] ?? '')),
             'password' => bin2hex(random_bytes(8)), // Generate a random password for admin-created orgs
-            'status' => 'active', // Admin-created orgs are active by default
+            'status' => 'approved', // Admin-created orgs are approved by default
         ];
 
         // Validate using the model's validation rules

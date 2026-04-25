@@ -157,13 +157,18 @@ renderadminNav();
                                             <?php
                                             $orgStatus = strtolower(trim($org->status ?? 'pending'));
                                             $statusBadge = match ($orgStatus) {
-                                                'active' => 'bg-success-subtle text-success',
+                                                'approved' => 'bg-success-subtle text-success',
                                                 'suspended' => 'bg-danger-subtle text-danger',
                                                 default => 'bg-warning-subtle text-warning'
                                             };
+                                            $displayStatus = match ($orgStatus) {
+                                                'approved' => 'Active',
+                                                'suspended' => 'Suspended',
+                                                default => 'Pending'
+                                            };
                                             ?>
                                             <span class="badge <?= $statusBadge ?> rounded-pill px-3 py-1 fw-semibold">
-                                                <?= esc(ucfirst($org->status ?? 'Pending')) ?>
+                                                <?= $displayStatus ?>
                                             </span>
                                         </td>
                                         <td class="text-muted small fw-medium">
@@ -171,7 +176,7 @@ renderadminNav();
                                         </td>
                                         <td class="text-end pe-3">
                                             <div class="d-flex justify-content-end gap-1">
-                                                <?php if ($orgStatus === 'active'): ?>
+                                                <?php if ($orgStatus === 'approved'): ?>
                                                     <a class="action-btn suspend"
                                                         href="<?= ROOTADMIN ?>/manageorganization/togglestatus?id=<?= (int) $org->orgid ?>"
                                                         title="Suspend Organization"
