@@ -36,6 +36,42 @@ class Manageorganization extends Controller
         redirectadmin('manageorganization');
     }
 
+    /**
+     * Toggle organization status (approve/suspend/activate)
+     */
+    public function togglestatus()
+    {
+        $orgId = (int) ($_GET['id'] ?? 0);
+        if ($orgId <= 0) {
+            message('Invalid organization ID.');
+            redirectadmin('manageorganization');
+        }
+
+        $admin = new Adminmodel();
+        $org = $admin->getRow("SELECT status FROM organizations WHERE orgid = ?", [$orgId]);
+
+        if (!$org) {
+            message('Organization not found.');
+            redirectadmin('manageorganization');
+        }
+
+        $currentStatus = strtolower(trim($org->status ?? 'pending'));
+        if ($currentStatus === 'active') {
+            $newStatus = 'suspended';
+        } elseif ($currentStatus === 'pending') {
+            $newStatus = 'active';
+        } else {
+            $newStatus = 'active';
+        }
+
+        $admin->query("UPDATE organizations SET status = ? WHERE orgid = ?", [$newStatus, $orgId]);
+
+        $statusLabel = ($newStatus === 'active') ? 'approved' : 'suspended';
+        message("Organization {$statusLabel} successfully.");
+
+        redirectadmin('manageorganization');
+    }
+
     public function addorganization()
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

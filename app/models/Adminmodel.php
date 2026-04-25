@@ -179,7 +179,7 @@ class Adminmodel
         ") ?: (object) [];
 
         $organizations = $this->query("
-            SELECT orgid, org_name, org_email, org_type, admin_name, county, ward, date_created
+            SELECT orgid, org_name, org_email, org_type, admin_name, county, ward, date_created, status
             FROM organizations
             ORDER BY date_created DESC
             LIMIT 10

@@ -29,7 +29,8 @@ renderadminNav();
                     </ol>
                 </nav>
                 <h1 class="display-5 fw-black mb-2" style="font-weight: 900;">Partner Directory</h1>
-                <p class="text-muted mb-0" style="max-width: 600px;">Oversee and manage your global network of certified organizations and active safe house operations from a unified sanctuary.</p>
+                <p class="text-muted mb-0" style="max-width: 600px;">Oversee and manage your global network of certified
+                    organizations and active safe house operations from a unified sanctuary.</p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <div class="d-flex gap-2 justify-content-lg-end">
@@ -42,7 +43,8 @@ renderadminNav();
                     <button class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-lg border-0"
                         data-bs-target="#addOrgModal" data-bs-toggle="modal" type="button"
                         style="background: linear-gradient(to right, #005dac, #1976d2);">
-                        <span class="material-symbols-outlined me-1" style="font-size: 20px;">add</span> Register Partner
+                        <span class="material-symbols-outlined me-1" style="font-size: 20px;">add</span> Register
+                        Partner
                     </button>
                 </div>
             </div>
@@ -65,7 +67,8 @@ renderadminNav();
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         NGOs</p>
                     <h3 class="fw-black mb-3" style="font-weight: 900;">
-                        <?= number_format((int) ($summary->ngos ?? 0)) ?></h3>
+                        <?= number_format((int) ($summary->ngos ?? 0)) ?>
+                    </h3>
                     <div class="text-muted small">Partner NGOs</div>
                 </div>
             </div>
@@ -74,7 +77,8 @@ renderadminNav();
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Medical Facilities</p>
                     <h3 class="fw-black mb-3" style="font-weight: 900;">
-                        <?= number_format((int) ($summary->medical_facilities ?? 0)) ?></h3>
+                        <?= number_format((int) ($summary->medical_facilities ?? 0)) ?>
+                    </h3>
                     <div class="text-muted small fw-bold">Healthcare partners</div>
                 </div>
             </div>
@@ -83,7 +87,8 @@ renderadminNav();
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Counties Covered</p>
                     <h3 class="fw-black mb-3" style="font-weight: 900;">
-                        <?= number_format((int) ($summary->counties_covered ?? 0)) ?></h3>
+                        <?= number_format((int) ($summary->counties_covered ?? 0)) ?>
+                    </h3>
                     <div class="text-primary small fw-bold">Geographic reach</div>
                 </div>
             </div>
@@ -117,6 +122,7 @@ renderadminNav();
                                 <th>Type</th>
                                 <th>Admin</th>
                                 <th>Location</th>
+                                <th>Status</th>
                                 <th>Date Registered</th>
                                 <th class="text-end pe-3">Actions</th>
                             </tr>
@@ -142,15 +148,55 @@ renderadminNav();
                                                 </div>
                                             </div>
                                         </td>
-                                        <td><span class="badge badge-type <?= $type === 'NGO' ? 'badge-case-worker' : 'badge-partner' ?>"><?= esc($org->org_type) ?></span></td>
+                                        <td><span
+                                                class="badge badge-type <?= $type === 'NGO' ? 'badge-case-worker' : 'badge-partner' ?>"><?= esc($org->org_type) ?></span>
+                                        </td>
                                         <td class="fw-medium"><?= esc($org->admin_name) ?></td>
                                         <td class="text-muted small"><?= esc($org->county) ?>, <?= esc($org->ward) ?></td>
+                                        <td>
+                                            <?php
+                                            $orgStatus = strtolower(trim($org->status ?? 'pending'));
+                                            $statusBadge = match ($orgStatus) {
+                                                'active' => 'bg-success-subtle text-success',
+                                                'suspended' => 'bg-danger-subtle text-danger',
+                                                default => 'bg-warning-subtle text-warning'
+                                            };
+                                            ?>
+                                            <span class="badge <?= $statusBadge ?> rounded-pill px-3 py-1 fw-semibold">
+                                                <?= esc(ucfirst($org->status ?? 'Pending')) ?>
+                                            </span>
+                                        </td>
                                         <td class="text-muted small fw-medium">
-                                            <?= date('M d, Y', strtotime((string) $org->date_created)) ?></td>
+                                            <?= date('M d, Y', strtotime((string) $org->date_created)) ?>
+                                        </td>
                                         <td class="text-end pe-3">
                                             <div class="d-flex justify-content-end gap-1">
-                                                <form action="<?= ROOTADMIN ?>/manageorganization/delete/<?= (int) $org->orgid ?>"
-                                                    method="post" onsubmit="return confirm('Delete this organization permanently?');">
+                                                <?php if ($orgStatus === 'active'): ?>
+                                                    <a class="action-btn suspend"
+                                                        href="<?= ROOTADMIN ?>/manageorganization/togglestatus?id=<?= (int) $org->orgid ?>"
+                                                        title="Suspend Organization"
+                                                        onclick="return confirm('Suspend this organization? All members will be logged out.');">
+                                                        <span class="material-symbols-outlined">block</span>
+                                                    </a>
+                                                <?php elseif ($orgStatus === 'pending'): ?>
+                                                    <a class="action-btn approve"
+                                                        href="<?= ROOTADMIN ?>/manageorganization/togglestatus?id=<?= (int) $org->orgid ?>"
+                                                        title="Approve Organization"
+                                                        onclick="return confirm('Approve this organization? Members will be able to log in.');">
+                                                        <span class="material-symbols-outlined">how_to_reg</span>
+                                                    </a>
+                                                <?php else: ?>
+                                                    <a class="action-btn approve"
+                                                        href="<?= ROOTADMIN ?>/manageorganization/togglestatus?id=<?= (int) $org->orgid ?>"
+                                                        title="Activate Organization"
+                                                        onclick="return confirm('Activate this organization?');">
+                                                        <span class="material-symbols-outlined">check_circle</span>
+                                                    </a>
+                                                <?php endif; ?>
+                                                <form
+                                                    action="<?= ROOTADMIN ?>/manageorganization/delete/<?= (int) $org->orgid ?>"
+                                                    method="post"
+                                                    onsubmit="return confirm('Delete this organization permanently?');">
                                                     <button class="action-btn delete" title="Delete Organization" type="submit">
                                                         <span class="material-symbols-outlined">delete</span>
                                                     </button>
@@ -161,14 +207,16 @@ renderadminNav();
                                 <?php endforeach; ?>
                             <?php else: ?>
                                 <tr>
-                                    <td class="ps-3 py-4 text-muted" colspan="6">No organizations have been registered yet.</td>
-                                </tr>
+                                    <td class="ps-3 py-4 text-muted" colspan="7">No organizations have been registered yet.
+                                        </td>
+                                    </tr>
                             <?php endif; ?>
                         </tbody>
                     </table>
                 </div>
                 <!-- Pagination -->
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 pt-4 border-top border-light">
+                <div
+                    class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 pt-4 border-top border-light">
                     <p class="text-muted small fw-medium mb-0">Showing <?= count($organizations) ?>
                         organization<?= count($organizations) === 1 ? '' : 's' ?> in the current snapshot</p>
                     <nav aria-label="Page navigation" class="mt-3 mt-md-0">
@@ -176,7 +224,8 @@ renderadminNav();
                             <li class="page-item">
                                 <a class="page-link border-0 rounded-3 text-muted" href="#"
                                     style="background-color: #f1f3f5;">
-                                    <span class="material-symbols-outlined" style="font-size: 14px;">arrow_back_ios</span>
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 14px;">arrow_back_ios</span>
                                 </a>
                             </li>
                             <li class="page-item"><a class="page-link border-0 rounded-3 active fw-bold" href="#"
@@ -189,7 +238,8 @@ renderadminNav();
                             <li class="page-item">
                                 <a class="page-link border-0 rounded-3 text-muted" href="#"
                                     style="background-color: #f1f3f5;">
-                                    <span class="material-symbols-outlined" style="font-size: 14px;">arrow_forward_ios</span>
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 14px;">arrow_forward_ios</span>
                                 </a>
                             </li>
                         </ul>
@@ -218,7 +268,8 @@ renderadminNav();
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small fw-semibold">Organization Type</label>
-                                <input class="form-control" name="org_type" required type="text" placeholder="e.g. NGO, Hospital, Medical Clinic">
+                                <input class="form-control" name="org_type" required type="text"
+                                    placeholder="e.g. NGO, Hospital, Medical Clinic">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small fw-semibold">Admin Name</label>
@@ -243,7 +294,8 @@ renderadminNav();
         </div>
     </div>
     <!-- Footer -->
-    <footer class="mt-auto py-4 px-5 border-top border-light d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+    <footer
+        class="mt-auto py-4 px-5 border-top border-light d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
         <div class="text-muted text-uppercase fw-bold" style="font-size: 10px; letter-spacing: 1px;">© 2024 GBV
             Support Kenya - Admin Console</div>
         <div class="d-flex gap-4">

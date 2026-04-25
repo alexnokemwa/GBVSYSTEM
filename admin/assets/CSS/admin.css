@@ -411,6 +411,14 @@ body {
     color: var(--bs-primary);
 }
 
+.action-btn.approve:hover {
+    color: #198754;
+}
+
+.action-btn.suspend:hover {
+    color: #dc3545;
+}
+
 .action-btn.delete:hover {
     color: #dc3545;
 }
@@ -1348,14 +1356,15 @@ main {
 
 .table-container .table,
 .table-container .table-responsive,
-.table-container > .table-responsive,
-.table-container > .p-4,
-.table-container > .px-4,
-.table-container > .table-inner {
+.table-container>.table-responsive,
+.table-container>.p-4,
+.table-container>.px-4,
+.table-container>.table-inner {
     background-color: #fff;
 }
 
 @media (max-width: 991.98px) {
+
     #main-content,
     .main-content,
     .main-wrapper,
