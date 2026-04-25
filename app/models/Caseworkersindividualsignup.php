@@ -21,7 +21,6 @@ class Caseworkersindividualsignup
 
     protected $allowedColumns = [
 
-
         'full_name',
         'staff_id',
         'department',
@@ -30,7 +29,7 @@ class Caseworkersindividualsignup
         'professional_role',
         'email',
         'phone_number',
-        'password'
+        'password',
     ];
 
     /*****************************
@@ -60,7 +59,7 @@ class Caseworkersindividualsignup
             'required',
         ],
         'department' => [
-            'alpha_space',
+            'alpha_numeric_symbol_space',
             'required',
         ],
         'organization' => [
@@ -69,7 +68,6 @@ class Caseworkersindividualsignup
         ],
         'orgid' => [
             'numeric',
-            'required',
         ],
         'professional_role' => [
             'alpha_space',
@@ -81,7 +79,7 @@ class Caseworkersindividualsignup
             'required',
         ],
         'phone_number' => [
-            'numeric',
+            'phone',
             'unique',
             'required',
         ],
@@ -102,8 +100,12 @@ class Caseworkersindividualsignup
     public function individualcaseworkersignup($data)
     {
         if ($this->validate($data)) {
-            //add extra user columns here
+            // Hash the password
             $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+
+            // Remove fields not in the database table
+            unset($data['confirm_password']);
+            unset($data['terms']);
 
             $this->insert($data);
             redirectcaseworker('caseworkersignin');

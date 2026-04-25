@@ -674,7 +674,7 @@
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="<?= ROOTCASEWORKERS ?>/hospital/accept_referral" method="POST">
+            <form action="<?= $acceptReferralUrl ?? ROOTCASEWORKERS . '/hospital/accept_referral' ?>" method="POST">
                 <input type="hidden" name="case_id" id="receive_case_id">
                 <input type="hidden" name="referral_id" id="receive_referral_id">
                 <div class="modal-body p-4">

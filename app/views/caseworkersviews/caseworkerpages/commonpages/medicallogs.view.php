@@ -177,9 +177,11 @@ rendercaseworkerNav();
                                                 class="badge <?= $statusClass ?> rounded-pill px-3 py-1 fw-semibold"><?= esc($case->status) ?></span>
                                         </td>
                                         <td class="pe-4 py-3 text-end">
-                                            <button class="btn btn-sm btn-link text-secondary p-1 border-0"><span
+                                            <button class="btn btn-sm btn-link text-secondary p-1 border-0"
+                                                onclick="showCaseDetails('<?= esc($case->caseid) ?>')"><span
                                                     class="material-symbols-outlined fs-6">visibility</span></button>
-                                            <button class="btn btn-sm btn-link text-secondary p-1 border-0"><span
+                                            <button class="btn btn-sm btn-link text-secondary p-1 border-0"
+                                                onclick="window.open('<?= ROOTCASEWORKERS ?>/medicallogs/print/<?= esc($case->caseid) ?>', '_blank')"><span
                                                     class="material-symbols-outlined fs-6">print</span></button>
                                         </td>
                                     </tr>

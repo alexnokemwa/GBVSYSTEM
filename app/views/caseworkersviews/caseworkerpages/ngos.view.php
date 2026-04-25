@@ -120,41 +120,39 @@ rendercaseworkerNav();
           <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
               <thead class="table-light">
-                <tr class="small text-uppercase fw-bold text-muted">
-                  <th class="ps-4 py-3"><?= __('case_number', 'Case Number') ?></th>
-                  <th class="py-3 d-none d-md-table-cell"><?= __('date', 'Date') ?></th>
-                  <h5 class="fw-bold text-dark mb-1"><?= __('critical_priority', 'Critical Priority') ?></h5>
-                  <p class="display-5 fw-bold text-dark mt-1 mb-1"><?= sprintf("%02d", $stats['critical'] ?? 0) ?></p>
-                  <p class="small text-dark opacity-75 mb-0"><?= __('unassigned_high_risk', 'Unassigned high-risk.') ?>
-                  </p>
-                  </th>
-                </tr>
+                 <tr class="small text-uppercase fw-bold text-muted">
+                   <th class="ps-4 py-3"><?= __('case_number', 'Case Number') ?></th>
+                   <th class="py-3 d-none d-md-table-cell"><?= __('date', 'Date') ?></th>
+                   <th class="py-3"><?= __('referral_type', 'Referral Type') ?></th>
+                   <th class="py-3 d-none d-sm-table-cell"><?= __('status', 'Status') ?></th>
+                   <th class="pe-4 py-3 text-end"><?= __('action', 'Action') ?></th>
+                 </tr>
               </thead>
               <tbody>
-                <?php if (!empty($data['new_cases'])): ?>
-                  <?php foreach ($data['new_cases'] as $case): ?>
-                    <tr>
-                      <td class="ps-4 fw-bold"><?= esc($case->case_number) ?></td>
-                      <td class="text-muted d-none d-md-table-cell"><?= date("M d, Y", strtotime($case->date_created)) ?>
-                      </td>
-                      <td>
-                        <div class="d-flex flex-wrap gap-1">
-                          <span
-                            class="badge badge-custom bg-primary bg-opacity-10 text-primary"><?= esc(strtoupper($case->incident_type)) ?></span>
-                        </div>
-                      </td>
-                      <td class="d-none d-sm-table-cell">
-                        <span class="small fw-bold text-warning">
-                          <span class="status-dot bg-warning"></span> <?= __('pending', 'Pending') ?>
-                        </span>
-                      </td>
-                      <td class="text-end pe-4">
-                        <button
-                          class="btn btn-link btn-sm text-primary text-decoration-none fw-bold p-0"><?= __('review', 'Review') ?></button>
-                      </td>
-                    </tr>
-                  <?php endforeach; ?>
-                <?php else: ?>
+                 <?php if (!empty($data['new_cases'])): ?>
+                   <?php foreach ($data['new_cases'] as $case): ?>
+                     <tr>
+                       <td class="ps-4 fw-bold"><?= esc($case->case_number) ?></td>
+                       <td class="text-muted d-none d-md-table-cell"><?= date("M d, Y", strtotime($case->created_at)) ?></td>
+                       <td>
+                         <span class="badge bg-primary bg-opacity-10 text-primary fw-bold">
+                           <?= esc(ucfirst($case->referral->referral_type ?? 'NGO Support')) ?>
+                         </span>
+                       </td>
+                       <td class="d-none d-sm-table-cell">
+                         <span class="small fw-bold text-warning">
+                           <span class="status-dot bg-warning"></span> <?= __('pending', 'Pending') ?>
+                         </span>
+                       </td>
+                       <td class="text-end pe-4">
+                         <button class="btn btn-link text-decoration-none fw-bold p-0 small"
+                           onclick="openReceiveReferredModal('<?= esc($case->caseid ?? '') ?>', '<?= esc($case->referral->referral_id ?? '') ?>')">
+                           <?= __('accept', 'Accept') ?>
+                         </button>
+                       </td>
+                     </tr>
+                   <?php endforeach; ?>
+                 <?php else: ?>
                   <tr>
                     <td colspan="5" class="text-center py-4 text-muted">
                       <?= __('no_new_referrals_area', 'No new referrals in your area.') ?>
@@ -230,8 +228,15 @@ rendercaseworkerNav();
       </div>
     </div>
   </div>
-  </div>
-</main>
+   </div>
+ </main>
+
+<?php
+// Set the accept referral URL for NGO
+$acceptReferralUrl = ROOTCASEWORKERS . '/ngos/accept_referral';
+// Include modals
+include('../app/views/caseworkersviews/caseworkerpartials/modals.view.php');
+?>
 
 <?php
 

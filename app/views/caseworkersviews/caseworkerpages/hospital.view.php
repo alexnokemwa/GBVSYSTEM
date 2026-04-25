@@ -47,7 +47,8 @@ rendercaseworkerNav();
         <h3 class="h4 fw-bold mb-4"><?= __('immediate_response', 'Immediate Response') ?></h3>
         <div class="row g-3 g-lg-4">
           <div class="col-12 col-md-4">
-            <div class="card action-card h-100 p-4" style="border-bottom-color: var(--bs-primary);">
+            <div class="card action-card h-100 p-4" style="border-bottom-color: var(--bs-primary); cursor: pointer;"
+              onclick="window.location.href='<?= ROOTCASEWORKERS ?>/incidentreports'">
               <div class="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center mb-3"
                 style="width: 48px; height: 48px;">
                 <span class="material-symbols-outlined text-primary"
@@ -62,7 +63,8 @@ rendercaseworkerNav();
             </div>
           </div>
           <div class="col-12 col-md-4">
-            <div class="card action-card h-100 p-4" style="border-bottom-color: var(--bs-success);">
+            <div class="card action-card h-100 p-4" style="border-bottom-color: var(--bs-success); cursor: pointer;"
+              onclick="window.location.href='<?= ROOTCASEWORKERS ?>/medicallogs'">
               <div class="rounded-circle bg-success-subtle d-flex align-items-center justify-content-center mb-3"
                 style="width: 48px; height: 48px;">
                 <span class="material-symbols-outlined text-success"
@@ -75,7 +77,8 @@ rendercaseworkerNav();
             </div>
           </div>
           <div class="col-12 col-md-4">
-            <div class="card action-card h-100 p-4" style="border-bottom-color: #6c757d;">
+            <div class="card action-card h-100 p-4" style="border-bottom-color: #6c757d; cursor: pointer;"
+              onclick="window.location.href='<?= ROOTCASEWORKERS ?>/caserecords'">
               <div class="rounded-circle bg-secondary-subtle d-flex align-items-center justify-content-center mb-3"
                 style="width: 48px; height: 48px;">
                 <span class="material-symbols-outlined text-secondary"

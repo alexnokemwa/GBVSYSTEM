@@ -28,6 +28,8 @@ class Caseworkersapp
       "../app/controllers/caseworkers/caseworkersaccounts/",
       "../app/controllers/caseworkers/caseworkerpages/",
       "../app/controllers/caseworkers/caseworkerpages/commonpages/",
+      "../app/controllers/caseworkers/caseworkerpages/commonpages/organization/",
+      "../app/controllers/caseworkers/caseworkerpages/commonpages/organizationpages/",
 
     ];
 

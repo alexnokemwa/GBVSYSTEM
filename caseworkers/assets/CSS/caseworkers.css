@@ -990,3 +990,184 @@ h2 {
     padding: 1.5rem;
   }
 }
+
+/* Organization-specific utility classes */
+.avatar-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+.hero-gradient-card {
+  border: none;
+  border-radius: 1rem;
+  background: var(--primary-gradient);
+  color: white;
+  box-shadow: var(--ambient-shadow);
+}
+
+.hero-gradient-card .material-symbols-outlined {
+  color: white;
+  opacity: 0.9;
+}
+
+.hero-gradient-card .btn-light {
+  background-color: #96f592 !important;
+  border-color: #96f592 !important;
+  color: #002204 !important;
+}
+
+.placeholder-white::placeholder {
+  color: white;
+  opacity: 1;
+}
+
+.badge-sanctuary {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.35rem 0.65rem;
+  border-radius: 2px;
+}
+
+.bg-primary-subtle {
+  background-color: rgba(0, 93, 172, 0.1);
+}
+
+.bg-success-subtle {
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+.bg-warning-subtle {
+  background-color: rgba(255, 193, 7, 0.15);
+}
+
+.bg-danger-subtle {
+  background-color: rgba(220, 53, 69, 0.1);
+}
+
+.bg-info-subtle {
+  background-color: rgba(23, 162, 184, 0.1);
+}
+
+.text-success {
+  color: var(--bs-success);
+}
+
+.text-warning {
+  color: #ffc107;
+}
+
+.text-danger {
+  color: var(--bs-danger);
+}
+
+.text-info {
+  color: #17a2b8;
+}
+
+.text-primary-dark {
+  color: #002204;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--primary) 0%, var(--primary) 60%, transparent 60%);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-icon {
+  position: absolute;
+  left: -1.65rem;
+  top: 0.25rem;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.text-uppercase {
+  text-transform: uppercase;
+}
+
+.tracking-tight {
+  letter-spacing: -0.025em;
+}
+
+.fw-black {
+  font-weight: 900;
+}
+
+.fs-7 {
+  font-size: 0.75rem;
+}
+
+.fs-8 {
+  font-size: 0.65rem;
+}
+
+.rounded-xl {
+  border-radius: 1rem;
+}
+
+.rounded-3 {
+  border-radius: 0.75rem;
+}
+
+.object-fit-cover {
+  object-fit: cover;
+}
+
+.lh-1 {
+  line-height: 1;
+}
+
+.ls-wider {
+  letter-spacing: 0.1em;
+}
+
+.shadow-sm {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}

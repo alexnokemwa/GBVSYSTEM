@@ -40,24 +40,24 @@ if (!empty($reportCases)) {
 <!-- Main Content Area -->
 <main class="main-content">
 
-<?php
-if (!function_exists('caseRecordStatusClasses')) {
-  function caseRecordStatusClasses($status)
-  {
-    $normalizedStatus = strtolower(trim((string) $status));
+  <?php
+  if (!function_exists('caseRecordStatusClasses')) {
+    function caseRecordStatusClasses($status)
+    {
+      $normalizedStatus = strtolower(trim((string) $status));
 
-    if ($normalizedStatus === 'closed') {
-      return ['text-success bg-success-subtle', 'bg-success'];
+      if ($normalizedStatus === 'closed') {
+        return ['text-success bg-success-subtle', 'bg-success'];
+      }
+
+      if (in_array($normalizedStatus, ['under review', 'under investigation', 'in progress', 'active'])) {
+        return ['text-primary bg-primary-subtle', 'bg-primary'];
+      }
+
+      return ['text-warning bg-warning-subtle', 'bg-warning'];
     }
-
-    if (in_array($normalizedStatus, ['under review', 'under investigation', 'in progress', 'active'])) {
-      return ['text-primary bg-primary-subtle', 'bg-primary'];
-    }
-
-    return ['text-warning bg-warning-subtle', 'bg-warning'];
   }
-}
-?>
+  ?>
 
   <!-- Top Navbar (from reference) -->
   <header class="top-navbar d-flex align-items-center justify-content-between px-3 px-lg-4">
@@ -263,7 +263,8 @@ if (!function_exists('caseRecordStatusClasses')) {
                           </span>
                         </td>
                         <td class="pe-4 py-3 text-end">
-                          <button class="btn btn-sm btn-link text-secondary p-1 border-0">
+                          <button class="btn btn-sm btn-link text-secondary p-1 border-0"
+                            onclick="showCaseDetails('<?= esc($case->caseid) ?>')">
                             <span class="material-symbols-outlined fs-6">visibility</span>
                           </button>
                         </td>
@@ -364,8 +365,8 @@ if (!function_exists('caseRecordStatusClasses')) {
             <td>${escapeHtml([item.village, item.ward, item.county].filter(Boolean).join(', '))}
               <div style="margin-top:6px; font-size:12px; color:#64748b;">
                 ${item.latitude && item.longitude
-                  ? 'Available coordinates login required'
-                  : 'No coordinates found'}
+          ? 'Available coordinates login required'
+          : 'No coordinates found'}
               </div>
             </td>
           </tr>

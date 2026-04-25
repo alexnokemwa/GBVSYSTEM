@@ -286,6 +286,11 @@ trait Model
                                 $this->errors[$column] = ucfirst($column) . " should start with a '+' followed by up to 12 numeric digits without spaces, making a total of 13 characters.";
                             }
                             break;
+                        case 'phone':
+                            if (!preg_match("/^[0-9\+\-\(\)\s]+$/", trim($data[$column]))) {
+                                $this->errors[$column] = ucfirst($column) . " should only contain numbers, +, -, (, ), and spaces";
+                            }
+                            break;
                         case 'unique':
 
                             $key = $this->getPrimaryKey();

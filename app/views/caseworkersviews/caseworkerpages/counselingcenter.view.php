@@ -44,7 +44,8 @@ rendercaseworkerNav();
     <!-- Top Action Cards (Quick Actions) -->
     <div class="row g-4 mb-5">
       <div class="col-12 col-md-6 col-lg-4">
-        <div class="card h-100 p-4 action-card">
+        <div class="card h-100 p-4 action-card" onclick="window.location.href='<?= ROOTCASEWORKERS ?>/caserecords'"
+          style="cursor: pointer;">
           <div class="icon-box text-primary">
             <span class="material-symbols-outlined fs-2">person_add</span>
           </div>
@@ -55,7 +56,8 @@ rendercaseworkerNav();
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-4">
-        <div class="card h-100 p-4 action-card">
+        <div class="card h-100 p-4 action-card" onclick="window.location.href='<?= ROOTCASEWORKERS ?>/incidentreports'"
+          style="cursor: pointer;">
           <div class="icon-box text-success">
             <span class="material-symbols-outlined fs-2">play_circle</span>
           </div>
@@ -66,7 +68,8 @@ rendercaseworkerNav();
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-4">
-        <div class="card h-100 p-4 action-card">
+        <div class="card h-100 p-4 action-card" onclick="window.location.href='<?= ROOTCASEWORKERS ?>/caserecords'"
+          style="cursor: pointer;">
           <div class="icon-box text-dark">
             <span class="material-symbols-outlined fs-2">task_alt</span>
           </div>
@@ -87,35 +90,40 @@ rendercaseworkerNav();
           </div>
           <div class="table-responsive">
             <table class="table table-borderless align-middle" style="min-width: 600px;">
-              <thead class="text-muted small fw-bold">
-                <tr>
-                  <th class="pb-3"><?= __('case_number', 'Case Number') ?></th>
-                  <th class="pb-3"><?= __('date', 'Date') ?></th>
-                  <th class="pb-3"><?= __('case_type', 'Case Type') ?></th>
-                  <th class="pb-3"><?= __('priority', 'Priority') ?></th>
-                  <th class="pb-3 text-end"><?= __('action', 'Action') ?></th>
-                </tr>
-              </thead>
+               <thead class="text-muted small fw-bold">
+                 <tr>
+                   <th class="pb-3"><?= __('case_number', 'Case Number') ?></th>
+                   <th class="pb-3"><?= __('date', 'Date') ?></th>
+                   <th class="pb-3"><?= __('referral_type', 'Referral Type') ?></th>
+                   <th class="pb-3"><?= __('priority', 'Priority') ?></th>
+                   <th class="pb-3 text-end"><?= __('action', 'Action') ?></th>
+                 </tr>
+               </thead>
               <tbody>
-                <?php if (!empty($data['new_cases'])): ?>
-                  <?php foreach ($data['new_cases'] as $case): ?>
-                    <tr class="border-top border-light">
-                      <td class="py-4"><span
-                          class="font-monospace text-muted small fw-bold"><?= esc($case->case_number) ?></span></td>
-                      <td class="py-4 small"><?= date("M d, Y", strtotime($case->created_at)) ?></td>
-                      <td class="py-4 small"><?= esc($case->incident_type) ?></td>
-                      <td class="py-4">
-                        <span class="badge bg-danger rounded-pill px-3 py-1 rounded-pill small fw-bold"
-                          style="font-size: 0.6rem;"><?= __('urgent', 'URGENT') ?></span>
-                      </td>
-                      <td class="py-4 text-end">
-                        <button class="btn btn-light btn-sm text-primary">
-                          <span class="material-symbols-outlined fs-6">open_in_new</span>
-                        </button>
-                      </td>
-                    </tr>
-                  <?php endforeach; ?>
-                <?php else: ?>
+                 <?php if (!empty($data['new_cases'])): ?>
+                   <?php foreach ($data['new_cases'] as $case): ?>
+                     <tr class="border-top border-light">
+                       <td class="py-4"><span
+                           class="font-monospace text-muted small fw-bold"><?= esc($case->case_number) ?></span></td>
+                       <td class="py-4 small"><?= date("M d, Y", strtotime($case->created_at)) ?></td>
+                       <td class="py-4 small">
+                         <span class="badge bg-primary bg-opacity-10 text-primary fw-bold">
+                           <?= esc(ucfirst($case->referral->referral_type ?? 'Counseling Services')) ?>
+                         </span>
+                       </td>
+                       <td class="py-4">
+                         <span class="badge bg-danger rounded-pill px-3 py-1 rounded-pill small fw-bold"
+                           style="font-size: 0.6rem;"><?= __('urgent', 'URGENT') ?></span>
+                       </td>
+                       <td class="py-4 text-end">
+                         <button class="btn btn-link text-decoration-none fw-bold p-0 small"
+                           onclick="openReceiveReferredModal('<?= esc($case->caseid ?? '') ?>', '<?= esc($case->referral->referral_id ?? '') ?>')">
+                           <?= __('accept', 'Accept') ?>
+                         </button>
+                       </td>
+                     </tr>
+                   <?php endforeach; ?>
+                 <?php else: ?>
                   <tr>
                     <td colspan="5" class="text-center py-4 text-muted">
                       <?= __('no_new_victims_counseling', 'No new victims needing counseling in your area.') ?>
@@ -142,10 +150,6 @@ rendercaseworkerNav();
                         style="width: 40px; height: 40px;">
                         <span class="material-symbols-outlined text-primary">person</span>
                       </div>
-                      <h5 class="fw-bold text-dark mb-1"><?= __('critical_priority', 'Critical Priority') ?></h5>
-                      <p class="display-5 fw-bold text-dark mt-1 mb-1"><?= sprintf("%02d", $stats['critical'] ?? 0) ?></p>
-                      <p class="small text-dark opacity-75 mb-0"><?= __('unassigned_high_risk', 'Unassigned high-risk.') ?>
-                      </p>
                       <div class="flex-grow-1">
                         <h6 class="fw-bold mb-0">Case <?= esc($file->case_number) ?></h6>
                         <small class="text-muted"><?= esc($file->latest_update->status ?? 'Counseling') ?></small>
@@ -183,6 +187,13 @@ rendercaseworkerNav();
     </div>
   </div>
 </main>
+
+<?php
+// Set the accept referral URL for Counseling
+$acceptReferralUrl = ROOTCASEWORKERS . '/counseling/accept_referral';
+// Include modals
+include('../app/views/caseworkersviews/caseworkerpartials/modals.view.php');
+?>
 
 <?php
 

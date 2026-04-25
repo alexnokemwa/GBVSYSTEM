@@ -49,8 +49,9 @@ class Organizationdashboard extends Controller
         $data['user'] = $ses->user();
         $data['caseworker_count'] = $caseworkers ? count($caseworkers) : 0;
 
-        // 2. Fetch Cases in Locality
+        // 2. Fetch Cases in this Organization
         $cases = $caseModel->where([
+            'orgid' => $orgid,
             'county' => $county,
             'ward' => $ward,
             'village' => $village
@@ -82,8 +83,7 @@ class Organizationdashboard extends Controller
             }
         }
 
-        // 3. Fetch Recent Activity from Case Updates in this locality
-        // Join would be better, but we can fetch latest updates and filter
+        // 3. Fetch Recent Activity from Cases & Updates in this organization
         $caseUpdateModel->order_column = 'created_at';
         $caseUpdateModel->order_type = 'desc';
         $caseUpdateModel->limit = 10;
@@ -92,16 +92,19 @@ class Organizationdashboard extends Controller
         $data['recent_activity'] = [];
         if ($recentUpdates) {
             foreach ($recentUpdates as $update) {
-                // Check if case belongs to locality
-                $c = $caseModel->first(['caseid' => $update->caseid]);
-                if ($c && $c->county == $county) {
+                // Check if case belongs to this organization
+                $c = $caseModel->first([
+                    'caseid' => $update->caseid,
+                    'orgid' => $orgid
+                ]);
+                if ($c) {
                     $update->case_number = $c->case_number;
                     $data['recent_activity'][] = $update;
                 }
-                if (count($data['recent_activity']) >= 5)
-                    break;
-            }
-        }
+                 if (count($data['recent_activity']) >= 5)
+                     break;
+             }
+         }
 
         $data['caseworkers'] = $caseworkers ? array_slice($caseworkers, 0, 5) : [];
         $data['org_name'] = $org ? $org->org_name : 'GBV System';

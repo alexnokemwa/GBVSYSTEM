@@ -421,6 +421,19 @@ function rendercaseworkerTopNavnotsignedin()
         echo "Top Navigation file not found: " . $caseworkertopnavnotsignedin;
     }
 }
+function renderorganizationNav()
+{
+    // Define the path to the organization nav file
+    $organizationnav = '../app/views/caseworkersviews/caseworkerpartials/organizationnav.view.php';
+
+    // Check if the file exists before including it
+    if (file_exists($organizationnav)) {
+        include($organizationnav);
+    } else {
+        echo "Organization Navigation file not found: " . $organizationnav;
+    }
+}
+
 function rendercaseworkerFooter()
 {
     // Define the path to the footer file

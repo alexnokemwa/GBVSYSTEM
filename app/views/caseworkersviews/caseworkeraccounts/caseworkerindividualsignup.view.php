@@ -78,7 +78,7 @@ rendercaseworkerTopNavnotsignedin();
                                         </option>
                                     <?php endforeach; ?>
                                 <?php else: ?>
-                                    <option value="GBV System" <?= old_value('organization') == 'GBV System' ? 'selected' : '' ?>>
+                                    <option value="The Sanctuary" <?= old_value('organization') == 'The Sanctuary' ? 'selected' : '' ?>>
                                         <?= __('the_sanctuary', 'GBV System') ?>
                                     </option>
                                     <option value="Safe Haven" <?= old_value('organization') == 'Safe Haven' ? 'selected' : '' ?>>
@@ -86,9 +86,6 @@ rendercaseworkerTopNavnotsignedin();
                                     </option>
                                     <option value="Hope Center" <?= old_value('organization') == 'Hope Center' ? 'selected' : '' ?>>
                                         <?= __('hope_center', 'Hope Center') ?>
-                                    </option>
-                                    <option value="Hope" <?= old_value('organization') == 'Hope' ? 'selected' : '' ?>>
-                                        <?= __('hope', 'Hope') ?>
                                     </option>
                                 <?php endif; ?>
                             </select>

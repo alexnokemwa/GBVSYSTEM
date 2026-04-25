@@ -38,10 +38,13 @@ class Hospital extends Controller
     $ward = $org ? $org->ward : $ses->user('ward');
     $village = $org ? $org->village : $ses->user('village');
 
+    // Get current caseworker ID for personal case filtering
+    $currentCaseworkerId = $ses->user('caseworkerid');
+
     // Get referrals for this organization
     $referrals = $referralModel->where(['receiving_org_id' => $orgid]);
-    
-    // Get cases referred to this organization
+
+    // Get cases referred to this organization and attach referral object
     $allCases = [];
     $referralCases = [];
     if ($referrals) {
@@ -50,8 +53,8 @@ class Hospital extends Controller
         if ($case) {
           $case->referral = $ref;
           $allCases[] = $case;
-          
-          // Track pending referrals separately
+
+          // Track pending referrals separately (unassigned)
           if ($ref->status === 'pending') {
             $referralCases[] = $case;
           }
@@ -61,7 +64,7 @@ class Hospital extends Controller
 
     $data['user'] = $ses->user();
     $data['referrals'] = $referrals ?? [];
-    $data['new_cases'] = [];
+    $data['new_cases'] = $referralCases; // pending referrals only
     $data['active_files'] = [];
     $data['total_resolved'] = 0;
 
@@ -70,11 +73,16 @@ class Hospital extends Controller
         $latest = $caseUpdateModel->first(['caseid' => $case->caseid]);
         $status = $latest ? $latest->status : 'Pending';
 
+        // Show only cases assigned to this caseworker in active files
+        $assignedToMe = ($case->referral && $case->referral->receiving_caseworker_id == $currentCaseworkerId);
+
         if ($status == 'Pending') {
-          $data['new_cases'][] = $case;
+          // Pending cases already in $new_cases
         } elseif ($status == 'In Progress' || $status == 'Medical Exam') {
-          $case->latest_update = $latest;
-          $data['active_files'][] = $case;
+          if ($assignedToMe) {
+            $case->latest_update = $latest;
+            $data['active_files'][] = $case;
+          }
         } elseif ($status == 'Resolved') {
           $data['total_resolved']++;
         }
@@ -83,6 +91,16 @@ class Hospital extends Controller
 
     $data['total_reports'] = count($allCases);
     $data['resolved_percent'] = ($data['total_reports'] > 0) ? round(($data['total_resolved'] / $data['total_reports']) * 100) : 0;
+
+    // Stats for dashboard cards
+    $data['stats'] = [
+      'critical' => count($data['new_cases']), // New referrals are critical priority
+    ];
+
+    // Pass all cases and partners for the referral modal
+    $data['all_cases'] = $allCases ?? [];
+    $allOrgs = $orgModel->where(['county' => $county]);
+    $data['partners'] = $allOrgs ? $allOrgs : [];
 
     $this->view('caseworkersviews/caseworkerpages/hospital', $data);
   }

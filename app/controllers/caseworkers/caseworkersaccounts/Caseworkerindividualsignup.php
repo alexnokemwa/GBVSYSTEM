@@ -20,19 +20,22 @@ class Caseworkerindividualsignup extends Controller
     {
 
         $data['individualsignup'] = new Caseworkersindividualsignup();
+        $org = new Caseworkersorganizationsignup();
         $req = new Request();
+
+        // Fetch organizations for the dropdown
+        $data['row'] = $org->findAll();
+
         if ($req->posted()) {
             $postData = $req->POST();
             $orgName = $postData['organization'] ?? '';
-            $org = new Caseworkersorganizationsignup();
             $orgRow = $org->first(['org_name' => $orgName]);
 
             if ($orgRow) {
                 $postData['orgid'] = $orgRow->orgid;
-            } else {
-                $postData['orgid'] = null;
             }
-            show($postData);
+            // If no matching organization, orgid is not set (optional field)
+
             $data['individualsignup']->individualcaseworkersignup($postData);
         }
         $this->view('caseworkersviews/caseworkeraccounts/Caseworkerindividualsignup', $data);

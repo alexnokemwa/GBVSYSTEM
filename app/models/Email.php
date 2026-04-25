@@ -116,4 +116,27 @@ class Email
         </html>
         ";
     }
+
+    /**
+     * Send welcome email for admin signup
+     */
+    public function sendAdminSignupWelcome($admin_data)
+    {
+        $subject = "Welcome to " . APP_NAME . " Admin Portal";
+        $name = $admin_data['full_name'] ?? 'Admin';
+
+        $message = "
+            <h2 style='color: #2c3e50;'>Hello $name,</h2>
+            <p>Welcome to the <strong>" . APP_NAME . " Admin Portal</strong>. Your administrator account has been successfully created.</p>
+            <p>You now have access to the administrative dashboard where you can manage cases, users, and system settings securely.</p>
+            <div style='margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px;'>
+                <p style='margin: 0;'><strong>Login Email:</strong> " . $admin_data['email'] . "</p>
+                <p style='margin: 5px 0 0 0;'><strong>Role:</strong> " . ucwords(str_replace('_', ' ', $admin_data['role'])) . "</p>
+            </div>
+            <p>If you did not sign up for this account, please contact the system administrator immediately.</p>
+            <p>Stay secure,<br>Team " . APP_NAME . "</p>
+        ";
+
+        return $this->send($admin_data['email'], $subject, $message);
+    }
 }
