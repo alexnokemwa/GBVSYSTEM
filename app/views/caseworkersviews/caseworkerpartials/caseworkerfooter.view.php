@@ -25,18 +25,6 @@ $caseworkerses = new Session();
         </div>
     </footer>
 <?php else: ?>
-    <!-- Broadcast Notification Banner (visible to all logged-in caseworkers) -->
-    <div id="broadcast-banner" class="broadcast-banner d-none">
-        <div class="container-fluid px-4 py-2 d-flex align-items-center justify-content-between">
-            <div class="d-flex align-items-center gap-2">
-                <span class="material-symbols-outlined broadcast-banner-icon">campaign</span>
-                <span id="broadcast-banner-text" class="small fw-medium"></span>
-            </div>
-            <button type="button" class="btn-close btn-close-white" onclick="dismissBroadcastBanner()"
-                aria-label="Close"></button>
-        </div>
-    </div>
-
     <!-- Footer -->
     <footer class="footer-section mt-5">
         <div class="container-fluid px-4">
@@ -162,7 +150,7 @@ $caseworkerses = new Session();
     }
 
     /**
-     * Fetch latest broadcasts for the caseworker's organization and show banner
+     * Fetch latest broadcasts for the caseworker's organization and show banner + notification badge
      */
     function fetchBroadcasts() {
         const banner = document.getElementById('broadcast-banner');
@@ -178,11 +166,79 @@ $caseworkerses = new Session();
                     const priorityLabel = latest.priority === 'urgent' ? '🔴 URGENT' : (latest.priority === 'important' ? '⚡ IMPORTANT' : '📢');
                     bannerText.innerHTML = '<strong>' + priorityLabel + ':</strong> ' + latest.message + ' <span class="opacity-75">— ' + latest.sender_name + '</span>';
                     banner.classList.remove('d-none');
+
+                    // Update notification badge on bell icon
+                    updateNotificationBadge(data.broadcasts);
                 }
             })
             .catch(() => {
                 // Silently fail - don't disrupt the user
             });
+    }
+
+    /**
+     * Update the notification bell icon with badge count and dropdown
+     */
+    function updateNotificationBadge(broadcasts) {
+        // Find the notifications button in the top navbar
+        const notifBtn = document.querySelector('.top-navbar .material-symbols-outlined:first-child');
+        if (!notifBtn) return;
+
+        const btnParent = notifBtn.closest('button');
+        if (!btnParent) return;
+
+        // Remove existing badge and dropdown
+        const existingBadge = btnParent.querySelector('.broadcast-notif-badge');
+        const existingDropdown = document.getElementById('broadcast-notif-dropdown');
+        if (existingBadge) existingBadge.remove();
+        if (existingDropdown) existingDropdown.remove();
+
+        // Add badge with count
+        const badge = document.createElement('span');
+        badge.className = 'broadcast-notif-badge';
+        badge.textContent = broadcasts.length;
+        badge.style.cssText = 'position:absolute;top:-4px;right:-4px;background:#dc3545;color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;';
+        btnParent.style.position = 'relative';
+        btnParent.appendChild(badge);
+
+        // Create dropdown
+        const dropdown = document.createElement('div');
+        dropdown.id = 'broadcast-notif-dropdown';
+        dropdown.className = 'broadcast-notif-dropdown';
+        dropdown.style.cssText = 'display:none;position:absolute;top:100%;right:0;width:360px;max-height:400px;overflow-y:auto;background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.15);z-index:1060;margin-top:8px;';
+
+        let dropdownHtml = '<div class="p-3 border-bottom"><h6 class="fw-bold mb-0">Broadcasts (' + broadcasts.length + ')</h6></div>';
+        broadcasts.forEach(function (b) {
+            const icon = b.priority === 'urgent' ? 'emergency' : (b.priority === 'important' ? 'priority_high' : 'campaign');
+            const bgColor = b.priority === 'urgent' ? '#fff5f5' : (b.priority === 'important' ? '#fffbe6' : '#f8f9fa');
+            const borderColor = b.priority === 'urgent' ? '#dc3545' : (b.priority === 'important' ? '#ffc107' : '#dee2e6');
+            dropdownHtml += '<div class="p-3 border-bottom" style="background:' + bgColor + ';border-left:3px solid ' + borderColor + ';">' +
+                '<div class="d-flex justify-content-between align-items-start">' +
+                '<strong class="small">' + b.sender_name + '</strong>' +
+                '<small class="text-muted" style="font-size:10px;">' + new Date(b.created_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + '</small>' +
+                '</div>' +
+                '<p class="small mb-0 mt-1">' + b.message + '</p>' +
+                '</div>';
+        });
+        dropdown.innerHTML = dropdownHtml;
+        btnParent.appendChild(dropdown);
+
+        // Toggle dropdown on click
+        btnParent.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const dd = document.getElementById('broadcast-notif-dropdown');
+            if (dd) {
+                dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+            }
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function closeNotif(e) {
+            const dd = document.getElementById('broadcast-notif-dropdown');
+            if (dd && !dd.contains(e.target) && !btnParent.contains(e.target)) {
+                dd.style.display = 'none';
+            }
+        });
     }
 
     /**

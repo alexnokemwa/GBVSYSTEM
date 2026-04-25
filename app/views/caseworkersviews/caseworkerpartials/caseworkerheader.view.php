@@ -21,3 +21,14 @@
 </head>
 
 <body>
+  <!-- Broadcast Notification Banner (visible to all logged-in caseworkers) -->
+  <div id="broadcast-banner" class="broadcast-banner d-none">
+    <div class="container-fluid px-4 py-2 d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <span class="material-symbols-outlined broadcast-banner-icon">campaign</span>
+        <span id="broadcast-banner-text" class="small fw-medium"></span>
+      </div>
+      <button type="button" class="btn-close btn-close-white" onclick="dismissBroadcastBanner()"
+        aria-label="Close"></button>
+    </div>
+  </div>
