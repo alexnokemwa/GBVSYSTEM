@@ -80,12 +80,36 @@ class Session
         return 0;
     }
 
-    /** checks if user is logged in **/
+    /** checks if user is logged in and their status is still active **/
     public function isLoggedIn(): bool
     {
         $this->startSession();
 
         if (!empty($_SESSION[$this->userkey])) {
+
+            // Verify the user's status is still active (not suspended/pending)
+            $user = $_SESSION[$this->userkey];
+            $userId = $user->caseworkerid ?? $user->orgid ?? null;
+            $isOrg = !empty($user->orgid) && empty($user->caseworkerid);
+
+            if ($userId) {
+                if ($isOrg) {
+                    $model = new \app\models\Caseworkersorganizationsignup();
+                    $dbUser = $model->first(['orgid' => $userId]);
+                } else {
+                    $model = new \app\models\Caseworkersindividualsignup();
+                    $dbUser = $model->first(['caseworkerid' => $userId]);
+                }
+
+                if ($dbUser) {
+                    $status = strtolower(trim($dbUser->status ?? ''));
+                    if ($status !== 'active') {
+                        // User has been suspended or is pending - log them out
+                        $this->logout();
+                        return false;
+                    }
+                }
+            }
 
             return true;
         }
