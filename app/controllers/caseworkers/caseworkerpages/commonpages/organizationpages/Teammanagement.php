@@ -171,7 +171,7 @@ class Teammanagement extends Controller
         }
 
         // Fetch case counts for this caseworker
-        $assignedCases = $caseModel->where(['assigned_to' => $caseworkerid]);
+        $assignedCases = $caseModel->where(['caseworker_id' => $caseworkerid]);
         $activeCases = 0;
         $resolvedCases = 0;
         $pendingCases = 0;
@@ -367,7 +367,7 @@ class Teammanagement extends Controller
         }
 
         // Remove org association instead of deleting the record
-        $cwModel->update($caseworkerid, ['orgid' => 0, 'status' => 'pending'], 'caseworkerid');
+        $cwModel->update($caseworkerid, ['orgid' => null, 'status' => 'pending'], 'caseworkerid');
 
         $ses->set('team_success', __('member_removed', 'Team member has been removed from your organization.'));
 

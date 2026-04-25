@@ -30,6 +30,7 @@ class Caseworkersindividualsignup
         'email',
         'phone_number',
         'password',
+        'status',
     ];
 
     /*****************************
