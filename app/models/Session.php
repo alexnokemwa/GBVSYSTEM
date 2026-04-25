@@ -87,24 +87,45 @@ class Session
 
         if (!empty($_SESSION[$this->userkey])) {
 
-            // Verify the user's status is still active (not suspended/pending)
             $user = $_SESSION[$this->userkey];
-            $userId = $user->caseworkerid ?? $user->orgid ?? null;
-            $isOrg = !empty($user->orgid) && empty($user->caseworkerid);
 
-            if ($userId) {
-                if ($isOrg) {
-                    $model = new \app\models\Caseworkersorganizationsignup();
-                    $dbUser = $model->first(['orgid' => $userId]);
-                } else {
-                    $model = new \app\models\Caseworkersindividualsignup();
-                    $dbUser = $model->first(['caseworkerid' => $userId]);
-                }
+            // Determine user type and verify status accordingly:
+            // 1. Organization accounts (have orgid, no caseworkerid) -> check organizations table status
+            // 2. Caseworkers belonging to an org (have both caseworkerid and orgid) -> check organization's status
+            // 3. Individual caseworkers (have caseworkerid, no orgid) -> check caseworkers table status
+            $isOrgAccount = !empty($user->orgid) && empty($user->caseworkerid);
+            $isOrgMember = !empty($user->caseworkerid) && !empty($user->orgid);
+            $isIndividual = !empty($user->caseworkerid) && empty($user->orgid);
 
+            if ($isOrgAccount) {
+                // Organization account - check organization status
+                $model = new \app\models\Caseworkersorganizationsignup();
+                $dbUser = $model->first(['orgid' => $user->orgid]);
                 if ($dbUser) {
                     $status = strtolower(trim($dbUser->status ?? ''));
                     if ($status !== 'active') {
-                        // User has been suspended or is pending - log them out
+                        $this->logout();
+                        return false;
+                    }
+                }
+            } elseif ($isOrgMember) {
+                // Caseworker belonging to an organization - check organization's status
+                $orgModel = new \app\models\Caseworkersorganizationsignup();
+                $org = $orgModel->first(['orgid' => $user->orgid]);
+                if ($org) {
+                    $orgStatus = strtolower(trim($org->status ?? ''));
+                    if ($orgStatus !== 'active') {
+                        $this->logout();
+                        return false;
+                    }
+                }
+            } elseif ($isIndividual) {
+                // Individual caseworker - check their own status
+                $model = new \app\models\Caseworkersindividualsignup();
+                $dbUser = $model->first(['caseworkerid' => $user->caseworkerid]);
+                if ($dbUser) {
+                    $status = strtolower(trim($dbUser->status ?? ''));
+                    if ($status !== 'active') {
                         $this->logout();
                         return false;
                     }
