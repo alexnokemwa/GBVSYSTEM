@@ -180,11 +180,18 @@ $caseworkerses = new Session();
      * Update the notification bell icon with badge count and dropdown
      */
     function updateNotificationBadge(broadcasts) {
-        // Find the notifications button in the top navbar
-        const notifBtn = document.querySelector('.top-navbar .material-symbols-outlined:first-child');
-        if (!notifBtn) return;
+        // Find the notifications icon specifically in the top navbar
+        const allIcons = document.querySelectorAll('.top-navbar .material-symbols-outlined');
+        let notifIcon = null;
+        for (let icon of allIcons) {
+            if (icon.textContent.trim() === 'notifications') {
+                notifIcon = icon;
+                break;
+            }
+        }
+        if (!notifIcon) return;
 
-        const btnParent = notifBtn.closest('button');
+        const btnParent = notifIcon.closest('button');
         if (!btnParent) return;
 
         // Remove existing badge and dropdown

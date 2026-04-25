@@ -189,8 +189,8 @@ class Organizationdashboard extends Controller
         }
 
         $orgid = $ses->user('orgid');
-        $sender_id = $ses->user('id');
-        $sender_name = $ses->user('full_name') ?: $ses->user('name') ?: 'Organization Admin';
+        $sender_id = $ses->user('orgid');
+        $sender_name = $ses->user('admin_name') ?: $ses->user('full_name') ?: $ses->user('name') ?: 'Organization Admin';
 
         $broadcastModel = new Broadcast();
         $result = $broadcastModel->sendBroadcast($orgid, $sender_id, $sender_name, $message, $priority);
