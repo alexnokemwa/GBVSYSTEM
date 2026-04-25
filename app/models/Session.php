@@ -99,22 +99,24 @@ class Session
 
             if ($isOrgAccount) {
                 // Organization account - check organization status
+                // Organizations use ENUM('pending','approved','rejected','suspended')
                 $model = new \app\models\Caseworkersorganizationsignup();
                 $dbUser = $model->first(['orgid' => $user->orgid]);
                 if ($dbUser) {
                     $status = strtolower(trim($dbUser->status ?? ''));
-                    if ($status !== 'active') {
+                    if ($status !== 'approved') {
                         $this->logout();
                         return false;
                     }
                 }
             } elseif ($isOrgMember) {
                 // Caseworker belonging to an organization - check organization's status
+                // Organizations use ENUM('pending','approved','rejected','suspended')
                 $orgModel = new \app\models\Caseworkersorganizationsignup();
                 $org = $orgModel->first(['orgid' => $user->orgid]);
                 if ($org) {
                     $orgStatus = strtolower(trim($org->status ?? ''));
-                    if ($orgStatus !== 'active') {
+                    if ($orgStatus !== 'approved') {
                         $this->logout();
                         return false;
                     }
