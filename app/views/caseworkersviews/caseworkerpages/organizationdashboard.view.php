@@ -9,8 +9,8 @@ renderorganizationNav();
     <!-- Top Navbar -->
     <header class="top-navbar d-flex align-items-center justify-content-between px-3 px-lg-4">
         <div class="d-flex align-items-center gap-2">
-            <button aria-controls="mobileSidebar" class="btn d-lg-none p-0 border-0 me-2" data-bs-target="#mobileSidebar"
-                data-bs-toggle="offcanvas" type="button">
+            <button aria-controls="mobileSidebar" class="btn d-lg-none p-0 border-0 me-2"
+                data-bs-target="#mobileSidebar" data-bs-toggle="offcanvas" type="button">
                 <span class="material-symbols-outlined fs-2">menu</span>
             </button>
             <div>
@@ -210,20 +210,57 @@ renderorganizationNav();
                     <p class="small opacity-75 mb-3">
                         <?= __('quick_broadcast_desc', 'Send a secure update to all active caseworkers currently on duty.') ?>
                     </p>
-                    <textarea
+                    <div id="broadcast-status" class="alert d-none mb-3 py-2 small"></div>
+                    <textarea id="broadcast-message"
                         class="form-control bg-white bg-opacity-10 border-white border-opacity-25 text-white placeholder-white p-3 rounded-xl mb-3"
                         placeholder="<?= __('type_secure_msg', 'Type your secure message here...') ?>" rows="4"
                         style="resize: none;"></textarea>
-                    <button class="btn btn-light w-100 py-2 fw-bold rounded-xl text-primary-dark">
-                        <?= __('send_secure_msg', 'Send Secure Message') ?>
-                    </button>
+                    <div class="d-flex gap-2 mb-3">
+                        <select id="broadcast-priority"
+                            class="form-select form-select-sm bg-white bg-opacity-10 border-white border-opacity-25 text-white"
+                            style="font-size: 0.8rem;">
+                            <option value="normal"><?= __('normal', 'Normal') ?></option>
+                            <option value="important"><?= __('important', 'Important') ?></option>
+                            <option value="urgent"><?= __('urgent', 'Urgent') ?></option>
+                        </select>
+                        <button id="broadcast-send-btn"
+                            class="btn btn-light flex-grow-1 py-2 fw-bold rounded-xl text-primary-dark"
+                            onclick="sendBroadcast()">
+                            <?= __('send_secure_msg', 'Send Secure Message') ?>
+                        </button>
+                    </div>
+                    <!-- Recent Broadcasts -->
+                    <div id="recent-broadcasts">
+                        <?php if (!empty($broadcasts)): ?>
+                            <hr class="border-white border-opacity-25 my-3">
+                            <h6 class="text-white-50 small fw-bold mb-2"><?= __('recent_broadcasts', 'Recent Broadcasts') ?>
+                            </h6>
+                            <?php foreach ($broadcasts as $bc): ?>
+                                <div class="broadcast-item d-flex align-items-start gap-2 mb-2 p-2 rounded"
+                                    style="background: rgba(255,255,255,0.05);">
+                                    <span class="material-symbols-outlined text-white-50" style="font-size: 16px;">
+                                        <?= $bc->priority === 'urgent' ? 'emergency' : ($bc->priority === 'important' ? 'priority_high' : 'campaign') ?>
+                                    </span>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between">
+                                            <strong class="text-white small"><?= esc($bc->sender_name) ?></strong>
+                                            <small class="text-white-50"
+                                                style="font-size: 10px;"><?= date('M d, H:i', strtotime($bc->created_at)) ?></small>
+                                        </div>
+                                        <p class="text-white-50 small mb-0"><?= esc($bc->message) ?></p>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </div>
                 </div>
+
                 <!-- Recent Activity -->
                 <div class="card border-0 p-4">
                     <h5 class="fw-bold mb-4"><?= __('recent_activity', 'Recent Activity') ?></h5>
                     <div class="timeline">
-                    <?php if (!empty($recent_activity)): ?>
-                        <?php foreach ($recent_activity as $activity): ?>
+                        <?php if (!empty($recent_activity)): ?>
+                            <?php foreach ($recent_activity as $activity): ?>
                                 <div class="timeline-item">
                                     <div class="timeline-icon text-primary">
                                         <span class="material-symbols-outlined fs-7" style="font-size: 14px;">history</span>

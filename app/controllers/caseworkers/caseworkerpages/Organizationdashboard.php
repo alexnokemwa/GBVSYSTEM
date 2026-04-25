@@ -10,7 +10,9 @@ use app\models\Reportcasemodel;
 use app\models\Caseupdatemodel;
 use app\models\Caseworkersorganizationsignup;
 use app\models\Caseworkersindividualsignup;
+use app\models\Broadcast;
 use app\models\Session;
+
 
 /**
  * Organizationdashboard class
@@ -101,14 +103,74 @@ class Organizationdashboard extends Controller
                     $update->case_number = $c->case_number;
                     $data['recent_activity'][] = $update;
                 }
-                 if (count($data['recent_activity']) >= 5)
-                     break;
-             }
-         }
+                if (count($data['recent_activity']) >= 5)
+                    break;
+            }
+        }
+
+        // 4. Fetch recent broadcasts for this organization
+        $broadcastModel = new Broadcast();
+        $data['broadcasts'] = $broadcastModel->getRecentBroadcasts($orgid, 5);
 
         $data['caseworkers'] = $caseworkers ? array_slice($caseworkers, 0, 5) : [];
         $data['org_name'] = $org ? $org->org_name : 'GBV System';
 
         $this->view('caseworkersviews/caseworkerpages/organizationdashboard', $data);
+    }
+
+    /**
+     * Send a broadcast message via AJAX
+     */
+    public function send_broadcast()
+    {
+        $ses = new Session();
+        if (!$ses->isLoggedIn()) {
+            http_response_code(401);
+            echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+            exit;
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            echo json_encode(['success' => false, 'message' => 'Method not allowed']);
+            exit;
+        }
+
+        $message = trim($_POST['message'] ?? '');
+        $priority = trim($_POST['priority'] ?? 'normal');
+
+        if (empty($message)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'Message cannot be empty']);
+            exit;
+        }
+
+        if (!in_array($priority, ['normal', 'important', 'urgent'])) {
+            $priority = 'normal';
+        }
+
+        $orgid = $ses->user('orgid');
+        $sender_id = $ses->user('id');
+        $sender_name = $ses->user('full_name') ?: $ses->user('name') ?: 'Organization Admin';
+
+        $broadcastModel = new Broadcast();
+        $result = $broadcastModel->sendBroadcast($orgid, $sender_id, $sender_name, $message, $priority);
+
+        if ($result) {
+            echo json_encode([
+                'success' => true,
+                'message' => 'Broadcast sent successfully',
+                'broadcast' => [
+                    'sender_name' => $sender_name,
+                    'message' => $message,
+                    'priority' => $priority,
+                    'created_at' => date('Y-m-d H:i:s')
+                ]
+            ]);
+        } else {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'message' => 'Failed to send broadcast']);
+        }
+        exit;
     }
 }
