@@ -267,17 +267,19 @@ class Organizationdashboard extends Controller
         }
 
         $orgid = $ses->user('orgid');
-        $sender_id = $ses->user('orgid');
+        $sender_id = $ses->user('orgid') ?: $ses->user('caseworkerid');
         $sender_name = $ses->user('admin_name') ?: $ses->user('full_name') ?: $ses->user('name') ?: 'Organization Admin';
 
         $broadcastModel = new Broadcast();
-        $result = $broadcastModel->sendBroadcast($orgid, $sender_id, $sender_name, $message, $priority);
+        $lastId = $broadcastModel->sendBroadcast($orgid, $sender_id, $sender_name, $message, $priority);
 
-        if ($result) {
+        if ($lastId) {
             echo json_encode([
                 'success' => true,
                 'message' => 'Broadcast sent successfully',
                 'broadcast' => [
+                    'broadcastid' => $lastId,
+                    'sender_id' => $sender_id,
                     'sender_name' => $sender_name,
                     'message' => $message,
                     'priority' => $priority,

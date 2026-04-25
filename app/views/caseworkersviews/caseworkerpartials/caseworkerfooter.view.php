@@ -107,12 +107,21 @@ $caseworkerses = new Session();
                     const newItem = document.createElement('div');
                     newItem.className = 'broadcast-item d-flex align-items-start gap-2 mb-2 p-2 rounded';
                     newItem.style = 'background: rgba(255,255,255,0.05);';
+                    newItem.setAttribute('data-broadcast-id', bc.broadcastid);
+                    // Add delete button if the sender matches current user
+                    let deleteBtnHtml = '';
+                    if (bc.sender_id) {
+                        deleteBtnHtml = '<button type="button" class="btn p-0 border-0 text-white-50 delete-broadcast-btn" style="font-size: 14px; line-height: 1;" onclick="deleteBroadcast(' + bc.broadcastid + ', this)" title="Delete broadcast"><span class="material-symbols-outlined" style="font-size: 14px;">close</span></button>';
+                    }
                     newItem.innerHTML = headerHtml +
                         '<span class="material-symbols-outlined text-white-50" style="font-size: 16px;">' + icon + '</span>' +
                         '<div class="flex-grow-1">' +
                         '<div class="d-flex justify-content-between">' +
                         '<strong class="text-white small">' + bc.sender_name + '</strong>' +
+                        '<div class="d-flex align-items-center gap-1">' +
+                        deleteBtnHtml +
                         '<small class="text-white-50" style="font-size: 10px;">' + time + '</small>' +
+                        '</div>' +
                         '</div>' +
                         '<p class="text-white-50 small mb-0">' + bc.message + '</p>' +
                         '</div>';

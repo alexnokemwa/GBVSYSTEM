@@ -67,8 +67,16 @@ class Broadcast
      */
     public function deleteBroadcast($broadcastid, $sender_id)
     {
-        $query = "DELETE FROM $this->table WHERE broadcastid = :broadcastid AND sender_id = :sender_id";
-        return $this->query($query, ['broadcastid' => $broadcastid, 'sender_id' => $sender_id]);
+        // First check if the broadcast belongs to this sender
+        $broadcast = $this->first(['broadcastid' => $broadcastid, 'sender_id' => $sender_id]);
+        if (!$broadcast) {
+            return false;
+        }
+        // Delete from broadcast_seen table
+        $this->query("DELETE FROM broadcast_seen WHERE broadcastid = :broadcastid", ['broadcastid' => $broadcastid]);
+        // Delete the broadcast itself
+        $this->delete($broadcastid, 'broadcastid');
+        return true;
     }
 
     /**
