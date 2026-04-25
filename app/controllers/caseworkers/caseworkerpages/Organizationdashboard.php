@@ -132,6 +132,7 @@ class Organizationdashboard extends Controller
         }
 
         $orgid = $ses->user('orgid');
+        $userId = $ses->user('orgid') ?: $ses->user('caseworkerid');
         if (!$orgid) {
             echo json_encode(['success' => true, 'broadcasts' => []]);
             exit;
@@ -139,12 +140,14 @@ class Organizationdashboard extends Controller
 
         $broadcastModel = new Broadcast();
         $broadcasts = $broadcastModel->getRecentBroadcasts($orgid, 10);
+        $unseenBroadcasts = $broadcastModel->getUnseenBroadcasts($orgid, $userId);
 
         $result = [];
         if ($broadcasts) {
             foreach ($broadcasts as $b) {
                 $result[] = [
                     'broadcastid' => $b->broadcastid,
+                    'sender_id' => $b->sender_id,
                     'sender_name' => $b->sender_name,
                     'message' => $b->message,
                     'priority' => $b->priority,
@@ -153,7 +156,82 @@ class Organizationdashboard extends Controller
             }
         }
 
-        echo json_encode(['success' => true, 'broadcasts' => $result]);
+        echo json_encode([
+            'success' => true,
+            'broadcasts' => $result,
+            'unseen_count' => $unseenBroadcasts ? count($unseenBroadcasts) : 0
+        ]);
+        exit;
+    }
+
+    /**
+     * Delete a broadcast message via AJAX (only the sender can delete)
+     */
+    public function delete_broadcast()
+    {
+        $ses = new Session();
+        if (!$ses->isLoggedIn()) {
+            http_response_code(401);
+            echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+            exit;
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            echo json_encode(['success' => false, 'message' => 'Method not allowed']);
+            exit;
+        }
+
+        $broadcastid = (int) ($_POST['broadcastid'] ?? 0);
+        if (!$broadcastid) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'Invalid broadcast ID']);
+            exit;
+        }
+
+        $sender_id = $ses->user('orgid');
+        $broadcastModel = new Broadcast();
+        $result = $broadcastModel->deleteBroadcast($broadcastid, $sender_id);
+
+        if ($result) {
+            echo json_encode(['success' => true, 'message' => 'Broadcast deleted successfully']);
+        } else {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'message' => 'You can only delete your own broadcasts']);
+        }
+        exit;
+    }
+
+    /**
+     * Mark a broadcast as seen by the current user via AJAX
+     */
+    public function mark_broadcast_seen()
+    {
+        $ses = new Session();
+        if (!$ses->isLoggedIn()) {
+            http_response_code(401);
+            echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+            exit;
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            echo json_encode(['success' => false, 'message' => 'Method not allowed']);
+            exit;
+        }
+
+        $broadcastid = (int) ($_POST['broadcastid'] ?? 0);
+        if (!$broadcastid) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'Invalid broadcast ID']);
+            exit;
+        }
+
+        $userId = $ses->user('orgid') ?: $ses->user('caseworkerid');
+        $broadcastModel = new Broadcast();
+        $broadcastModel->markAsSeen($broadcastid, $userId);
+
+        echo json_encode(['success' => true]);
         exit;
     }
 

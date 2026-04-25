@@ -235,17 +235,30 @@ renderorganizationNav();
                             <hr class="border-white border-opacity-25 my-3">
                             <h6 class="text-white-50 small fw-bold mb-2"><?= __('recent_broadcasts', 'Recent Broadcasts') ?>
                             </h6>
+                            <?php $currentUserId = $user->orgid ?? null; ?>
                             <?php foreach ($broadcasts as $bc): ?>
                                 <div class="broadcast-item d-flex align-items-start gap-2 mb-2 p-2 rounded"
-                                    style="background: rgba(255,255,255,0.05);">
+                                    style="background: rgba(255,255,255,0.05);" data-broadcast-id="<?= $bc->broadcastid ?>">
                                     <span class="material-symbols-outlined text-white-50" style="font-size: 16px;">
                                         <?= $bc->priority === 'urgent' ? 'emergency' : ($bc->priority === 'important' ? 'priority_high' : 'campaign') ?>
                                     </span>
                                     <div class="flex-grow-1">
                                         <div class="d-flex justify-content-between">
                                             <strong class="text-white small"><?= esc($bc->sender_name) ?></strong>
-                                            <small class="text-white-50"
-                                                style="font-size: 10px;"><?= date('M d, H:i', strtotime($bc->created_at)) ?></small>
+                                            <div class="d-flex align-items-center gap-1">
+                                                <?php if ($currentUserId && $bc->sender_id == $currentUserId): ?>
+                                                    <button type="button"
+                                                        class="btn p-0 border-0 text-white-50 delete-broadcast-btn"
+                                                        style="font-size: 14px; line-height: 1;"
+                                                        onclick="deleteBroadcast(<?= $bc->broadcastid ?>, this)"
+                                                        title="Delete broadcast">
+                                                        <span class="material-symbols-outlined"
+                                                            style="font-size: 14px;">close</span>
+                                                    </button>
+                                                <?php endif; ?>
+                                                <small class="text-white-50"
+                                                    style="font-size: 10px;"><?= date('M d, H:i', strtotime($bc->created_at)) ?></small>
+                                            </div>
                                         </div>
                                         <p class="text-white-50 small mb-0"><?= esc($bc->message) ?></p>
                                     </div>

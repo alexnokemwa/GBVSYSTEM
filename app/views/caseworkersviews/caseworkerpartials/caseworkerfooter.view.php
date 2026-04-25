@@ -140,11 +140,60 @@ $caseworkerses = new Session();
     }
 
     /**
-     * Dismiss the broadcast notification banner
+     * Delete a broadcast message (only the sender can delete)
+     */
+    function deleteBroadcast(broadcastid, btnElement) {
+        if (!confirm('Delete this broadcast?')) return;
+
+        const formData = new FormData();
+        formData.append('broadcastid', broadcastid);
+
+        fetch('<?= ROOTCASEWORKERS ?>/Organizationdashboard/delete_broadcast', {
+            method: 'POST',
+            body: formData
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Remove the broadcast item from the DOM
+                    const item = btnElement.closest('.broadcast-item');
+                    if (item) {
+                        item.remove();
+                    }
+                    // Show success feedback
+                    const statusEl = document.getElementById('broadcast-status');
+                    if (statusEl) {
+                        statusEl.className = 'alert alert-success mb-3 py-2 small';
+                        statusEl.textContent = 'Broadcast deleted';
+                        statusEl.classList.remove('d-none');
+                        setTimeout(() => { statusEl.classList.add('d-none'); }, 3000);
+                    }
+                } else {
+                    alert(data.message || 'Failed to delete broadcast');
+                }
+            })
+            .catch(() => {
+                alert('Network error. Please try again.');
+            });
+    }
+
+    /**
+     * Dismiss the broadcast notification banner and mark as seen
      */
     function dismissBroadcastBanner() {
         const banner = document.getElementById('broadcast-banner');
         if (banner) {
+            // Get the broadcast ID from the data attribute
+            const broadcastid = banner.getAttribute('data-broadcast-id');
+            if (broadcastid) {
+                // Mark as seen via AJAX
+                const formData = new FormData();
+                formData.append('broadcastid', broadcastid);
+                fetch('<?= ROOTCASEWORKERS ?>/Organizationdashboard/mark_broadcast_seen', {
+                    method: 'POST',
+                    body: formData
+                }).catch(() => { });
+            }
             banner.classList.add('d-none');
         }
     }
@@ -161,14 +210,19 @@ $caseworkerses = new Session();
             .then(response => response.json())
             .then(data => {
                 if (data.success && data.broadcasts && data.broadcasts.length > 0) {
-                    // Show the latest broadcast in the banner
+                    // Show the latest unseen broadcast in the banner
                     const latest = data.broadcasts[0];
                     const priorityLabel = latest.priority === 'urgent' ? '🔴 URGENT' : (latest.priority === 'important' ? '⚡ IMPORTANT' : '📢');
                     bannerText.innerHTML = '<strong>' + priorityLabel + ':</strong> ' + latest.message + ' <span class="opacity-75">— ' + latest.sender_name + '</span>';
+                    banner.setAttribute('data-broadcast-id', latest.broadcastid);
                     banner.classList.remove('d-none');
 
-                    // Update notification badge on bell icon
-                    updateNotificationBadge(data.broadcasts);
+                    // Update notification badge on bell icon with unseen count
+                    updateNotificationBadge(data.broadcasts, data.unseen_count || 0);
+                } else {
+                    // No broadcasts - hide banner and badge
+                    banner.classList.add('d-none');
+                    removeNotificationBadge();
                 }
             })
             .catch(() => {
@@ -177,9 +231,32 @@ $caseworkerses = new Session();
     }
 
     /**
-     * Update the notification bell icon with badge count and dropdown
+     * Remove the notification badge and dropdown
      */
-    function updateNotificationBadge(broadcasts) {
+    function removeNotificationBadge() {
+        const allIcons = document.querySelectorAll('.top-navbar .material-symbols-outlined');
+        let notifIcon = null;
+        for (let icon of allIcons) {
+            if (icon.textContent.trim() === 'notifications') {
+                notifIcon = icon;
+                break;
+            }
+        }
+        if (!notifIcon) return;
+        const btnParent = notifIcon.closest('button');
+        if (!btnParent) return;
+        const existingBadge = btnParent.querySelector('.broadcast-notif-badge');
+        const existingDropdown = document.getElementById('broadcast-notif-dropdown');
+        if (existingBadge) existingBadge.remove();
+        if (existingDropdown) existingDropdown.remove();
+    }
+
+    /**
+     * Update the notification bell icon with badge count and dropdown
+     * @param {Array} broadcasts - All broadcasts for the dropdown list
+     * @param {number} unseenCount - Count of unseen broadcasts for the badge
+     */
+    function updateNotificationBadge(broadcasts, unseenCount) {
         // Find the notifications icon specifically in the top navbar
         const allIcons = document.querySelectorAll('.top-navbar .material-symbols-outlined');
         let notifIcon = null;
@@ -200,15 +277,20 @@ $caseworkerses = new Session();
         if (existingBadge) existingBadge.remove();
         if (existingDropdown) existingDropdown.remove();
 
-        // Add badge with count
-        const badge = document.createElement('span');
-        badge.className = 'broadcast-notif-badge';
-        badge.textContent = broadcasts.length;
-        badge.style.cssText = 'position:absolute;top:-4px;right:-4px;background:#dc3545;color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;';
-        btnParent.style.position = 'relative';
-        btnParent.appendChild(badge);
+        // Use unseenCount for the badge (default to broadcasts.length if not provided)
+        const badgeCount = (typeof unseenCount !== 'undefined') ? unseenCount : broadcasts.length;
 
-        // Create dropdown
+        // Only show badge if there are unseen broadcasts
+        if (badgeCount > 0) {
+            const badge = document.createElement('span');
+            badge.className = 'broadcast-notif-badge';
+            badge.textContent = badgeCount;
+            badge.style.cssText = 'position:absolute;top:-4px;right:-4px;background:#dc3545;color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;';
+            btnParent.style.position = 'relative';
+            btnParent.appendChild(badge);
+        }
+
+        // Create dropdown with all broadcasts
         const dropdown = document.createElement('div');
         dropdown.id = 'broadcast-notif-dropdown';
         dropdown.className = 'broadcast-notif-dropdown';
