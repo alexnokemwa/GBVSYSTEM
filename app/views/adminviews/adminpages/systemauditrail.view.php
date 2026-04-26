@@ -29,17 +29,10 @@ renderadminNav();
                     </ol>
                 </nav>
                 <h1 class="display-5 fw-black mb-2" style="font-weight: 900;">Audit Trail</h1>
-                <p class="text-muted mb-0" style="max-width: 600px;">Track and monitor all system activities, user actions, and security events across the platform.</p>
+                <p class="text-muted mb-0" style="max-width: 600px;">Track and monitor all system activities, user
+                    actions, and security events across the platform.</p>
             </div>
             <div class="col-lg-4 text-lg-end">
-                <div class="d-flex gap-2 justify-content-lg-end">
-                    <a class="btn btn-light rounded-pill px-4 py-2 fw-bold text-primary border-0"
-                        href="<?= ROOTADMIN ?>/systemauditrail/exportaudits" target="_blank"
-                        style="background-color: #e7e8e9;">
-                        <span class="material-symbols-outlined me-1" style="font-size: 20px;">download</span> Export
-                        Report
-                    </a>
-                </div>
             </div>
         </div>
         <!-- Stats Grid -->
@@ -60,7 +53,8 @@ renderadminNav();
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Pending Events</p>
                     <h3 class="fw-black mb-3" style="font-weight: 900;">
-                        <?= number_format((int) ($summary->pending_events ?? 0)) ?></h3>
+                        <?= number_format((int) ($summary->pending_events ?? 0)) ?>
+                    </h3>
                     <div class="text-warning small fw-bold">Awaiting review</div>
                 </div>
             </div>
@@ -69,7 +63,8 @@ renderadminNav();
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Resolved Events</p>
                     <h3 class="fw-black mb-3" style="font-weight: 900;">
-                        <?= number_format((int) ($summary->resolved_events ?? 0)) ?></h3>
+                        <?= number_format((int) ($summary->resolved_events ?? 0)) ?>
+                    </h3>
                     <div class="text-success small fw-bold">Completed</div>
                 </div>
             </div>
@@ -78,7 +73,8 @@ renderadminNav();
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Active Days</p>
                     <h3 class="fw-black mb-3" style="font-weight: 900;">
-                        <?= number_format((int) ($summary->active_days ?? 0)) ?></h3>
+                        <?= number_format((int) ($summary->active_days ?? 0)) ?>
+                    </h3>
                     <div class="text-primary small fw-bold">System activity</div>
                 </div>
             </div>
@@ -96,8 +92,8 @@ renderadminNav();
                     <div class="position-relative w-100" style="max-width: 320px;">
                         <span class="material-symbols-outlined search-icon">filter_list</span>
                         <input class="form-control border-0 rounded-3 py-2 ps-5" id="auditSearchInput"
-                            placeholder="Filter by user or action..." style="background-color: #f1f3f5; font-size: 14px;"
-                            type="text" />
+                            placeholder="Filter by user or action..."
+                            style="background-color: #f1f3f5; font-size: 14px;" type="text" />
                     </div>
                 </div>
                 <?php if ($msg = message('', true)): ?>
@@ -131,17 +127,23 @@ renderadminNav();
                                     ?>
                                     <tr data-filter-type="<?= $status ?>"
                                         data-search="<?= esc(strtolower((string) ($event->user_name ?: 'System') . ' ' . (string) $event->update_description)) ?>">
-                                        <td class="ps-3 fw-medium"><?= date('M d, Y H:i', strtotime((string) $event->created_at)) ?></td>
+                                        <td class="ps-3 fw-medium">
+                                            <?= date('M d, Y H:i', strtotime((string) $event->created_at)) ?>
+                                        </td>
                                         <td>
                                             <div class="d-flex align-items-center gap-2">
-                                                <div class="avatar-circle bg-primary-subtle text-primary"><?= esc($initials) ?></div>
+                                                <div class="avatar-circle bg-primary-subtle text-primary"><?= esc($initials) ?>
+                                                </div>
                                                 <span class="fw-medium"><?= esc($event->user_name ?: 'System') ?></span>
                                             </div>
                                         </td>
                                         <td class="small"><?= esc(substr((string) $event->update_description, 0, 50)) ?></td>
-                                        <td class="fw-medium text-primary"><?= esc($event->case_number ?: ('Case #' . $event->caseid)) ?></td>
+                                        <td class="fw-medium text-primary">
+                                            <?= esc($event->case_number ?: ('Case #' . $event->caseid)) ?>
+                                        </td>
                                         <td>
-                                            <div class="<?= $status === 'resolved' || $status === 'closed' ? 'status-active' : ($status === 'pending' ? 'status-pending' : 'status-suspended text-danger') ?> small fw-bold">
+                                            <div
+                                                class="<?= $status === 'resolved' || $status === 'closed' ? 'status-active' : ($status === 'pending' ? 'status-pending' : 'status-suspended text-danger') ?> small fw-bold">
                                                 <span class="status-dot"></span>
                                                 <?= ucfirst($status) ?>
                                             </div>
@@ -164,7 +166,8 @@ renderadminNav();
                     </table>
                 </div>
                 <!-- Pagination -->
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 pt-4 border-top border-light">
+                <div
+                    class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 pt-4 border-top border-light">
                     <p class="text-muted small fw-medium mb-0">Showing <?= count($events) ?>
                         event<?= count($events) === 1 ? '' : 's' ?> in the current snapshot</p>
                     <nav aria-label="Page navigation" class="mt-3 mt-md-0">
@@ -172,7 +175,8 @@ renderadminNav();
                             <li class="page-item">
                                 <a class="page-link border-0 rounded-3 text-muted" href="#"
                                     style="background-color: #f1f3f5;">
-                                    <span class="material-symbols-outlined" style="font-size: 14px;">arrow_back_ios</span>
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 14px;">arrow_back_ios</span>
                                 </a>
                             </li>
                             <li class="page-item"><a class="page-link border-0 rounded-3 active fw-bold" href="#"
@@ -185,7 +189,8 @@ renderadminNav();
                             <li class="page-item">
                                 <a class="page-link border-0 rounded-3 text-muted" href="#"
                                     style="background-color: #f1f3f5;">
-                                    <span class="material-symbols-outlined" style="font-size: 14px;">arrow_forward_ios</span>
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 14px;">arrow_forward_ios</span>
                                 </a>
                             </li>
                         </ul>
@@ -195,7 +200,8 @@ renderadminNav();
         </div>
     </div>
     <!-- Footer -->
-    <footer class="mt-auto py-4 px-5 border-top border-light d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+    <footer
+        class="mt-auto py-4 px-5 border-top border-light d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
         <div class="text-muted text-uppercase fw-bold" style="font-size: 10px; letter-spacing: 1px;">© 2024 GBV
             Support Kenya - Admin Console</div>
         <div class="d-flex gap-4">
@@ -241,7 +247,4 @@ renderadminNav();
         }
     })();
 </script>
-<?=
-
-    renderadminFooter();
-?>
+<?php renderadminFooter(); ?>

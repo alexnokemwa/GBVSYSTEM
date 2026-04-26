@@ -21,7 +21,7 @@ class Adminhome extends Controller
 
         // Merge data: counts from dashboard, charts from analytics
         $data = [
-            'counts' => $dashboard['counts'] ?? (object)[],
+            'counts' => $dashboard['counts'] ?? (object) [],
             'recent_cases' => $dashboard['recent_cases'] ?? [],
             'recent_activity' => $dashboard['recent_activity'] ?? [],
             // Chart data
@@ -73,10 +73,10 @@ class Adminhome extends Controller
         echo '<div class="section">';
         echo '<h3>Dashboard Summary</h3>';
         echo '<div class="stats-grid">';
-        echo '<div class="stat-box"><h4>Total Cases</h4><div class="value">' . number_format((int)($counts->total_cases ?? 0)) . '</div></div>';
-        echo '<div class="stat-box"><h4>Organizations</h4><div class="value">' . number_format((int)($counts->total_organizations ?? 0)) . '</div></div>';
-        echo '<div class="stat-box"><h4>Pending Workers</h4><div class="value">' . number_format((int)($counts->pending_workers ?? 0)) . '</div></div>';
-        echo '<div class="stat-box"><h4>Total Updates</h4><div class="value">' . number_format((int)($counts->total_updates ?? 0)) . '</div></div>';
+        echo '<div class="stat-box"><h4>Total Cases</h4><div class="value">' . number_format((int) ($counts->total_cases ?? 0)) . '</div></div>';
+        echo '<div class="stat-box"><h4>Organizations</h4><div class="value">' . number_format((int) ($counts->total_organizations ?? 0)) . '</div></div>';
+        echo '<div class="stat-box"><h4>Pending Workers</h4><div class="value">' . number_format((int) ($counts->pending_workers ?? 0)) . '</div></div>';
+        echo '<div class="stat-box"><h4>Total Updates</h4><div class="value">' . number_format((int) ($counts->total_updates ?? 0)) . '</div></div>';
         echo '</div></div>';
 
         if (!empty($recent_cases)) {
@@ -84,17 +84,20 @@ class Adminhome extends Controller
             echo '<h3>Recent Cases</h3>';
             echo '<table><thead><tr><th>#</th><th>Case Number</th><th>Incident Type</th><th>County</th><th>Priority</th><th>Date</th></tr></thead><tbody>';
             foreach ($recent_cases as $i => $case) {
-                $priorityClass = strtolower((string)($case->priority ?? 'standard'));
-                if ($priorityClass === 'critical') $badgeClass = 'badge-critical';
-                elseif ($priorityClass === 'urgent') $badgeClass = 'badge-urgent';
-                else $badgeClass = 'badge-standard';
+                $priorityClass = strtolower((string) ($case->priority ?? 'standard'));
+                if ($priorityClass === 'critical')
+                    $badgeClass = 'badge-critical';
+                elseif ($priorityClass === 'urgent')
+                    $badgeClass = 'badge-urgent';
+                else
+                    $badgeClass = 'badge-standard';
                 echo '<tr>';
                 echo '<td>' . ($i + 1) . '</td>';
                 echo '<td>' . esc($case->case_number ?: ('Case #' . $case->caseid)) . '</td>';
                 echo '<td>' . esc($case->incident_type) . '</td>';
                 echo '<td>' . esc($case->county) . '</td>';
                 echo '<td><span class="badge ' . $badgeClass . '">' . esc($case->priority ?: 'Standard') . '</span></td>';
-                echo '<td>' . date('M d, Y', strtotime((string)$case->created_at)) . '</td>';
+                echo '<td>' . date('M d, Y', strtotime((string) $case->created_at)) . '</td>';
                 echo '</tr>';
             }
             echo '</tbody></table></div>';
@@ -106,13 +109,14 @@ class Adminhome extends Controller
             foreach ($recent_activity as $activity) {
                 echo '<div class="activity-item">';
                 echo '<div style="font-weight:600; font-size:14px;">' . esc($activity->status ?: 'Update Logged') . '</div>';
-                echo '<div style="font-size:13px; color:#555;">' . esc(($activity->case_number ?: 'Case update') . ': ' . substr((string)$activity->update_description, 0, 100)) . '</div>';
-                echo '<div class="date">' . date('M d, Y g:i a', strtotime((string)$activity->created_at)) . '</div>';
+                echo '<div style="font-size:13px; color:#555;">' . esc(($activity->case_number ?: 'Case update') . ': ' . substr((string) $activity->update_description, 0, 100)) . '</div>';
+                echo '<div class="date">' . date('M d, Y g:i a', strtotime((string) $activity->created_at)) . '</div>';
                 echo '</div>';
             }
             echo '</div>';
         }
 
         echo '</body></html>';
+        die;
     }
 }

@@ -9,8 +9,8 @@ renderorganizationNav();
     <!-- Top Navbar -->
     <header class="top-navbar d-flex align-items-center justify-content-between px-3 px-lg-4">
         <div class="d-flex align-items-center gap-2">
-            <button aria-controls="mobileSidebar" class="btn d-lg-none p-0 border-0 me-2" data-bs-target="#mobileSidebar"
-                data-bs-toggle="offcanvas" type="button">
+            <button aria-controls="mobileSidebar" class="btn d-lg-none p-0 border-0 me-2"
+                data-bs-target="#mobileSidebar" data-bs-toggle="offcanvas" type="button">
                 <span class="material-symbols-outlined fs-2">menu</span>
             </button>
             <div>
@@ -128,6 +128,63 @@ renderorganizationNav();
                 </div>
             </div>
 
+            <!-- Filter Section -->
+            <div class="card border-0 shadow-sm mb-4" style="border-radius: 1rem;">
+                <div class="card-body p-4">
+                    <form method="GET" action="" class="row g-3 align-items-end" id="workloadFilterForm">
+                        <!-- Date Range -->
+                        <div class="col-12 col-sm-6 col-md-3">
+                            <label class="form-label small fw-semibold text-muted mb-1">
+                                <span class="material-symbols-outlined fs-6 align-middle me-1">calendar_today</span>
+                                <?= __('date_from', 'Date From') ?>
+                            </label>
+                            <input type="date" class="form-control form-control-sm" name="date_from" id="dateFrom"
+                                value="<?= esc($date_from ?? '') ?>" />
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-3">
+                            <label class="form-label small fw-semibold text-muted mb-1">
+                                <span class="material-symbols-outlined fs-6 align-middle me-1">calendar_month</span>
+                                <?= __('date_to', 'Date To') ?>
+                            </label>
+                            <input type="date" class="form-control form-control-sm" name="date_to" id="dateTo"
+                                value="<?= esc($date_to ?? '') ?>" />
+                        </div>
+
+                        <!-- Caseworker Filter -->
+                        <div class="col-12 col-sm-6 col-md-3">
+                            <label class="form-label small fw-semibold text-muted mb-1">
+                                <span class="material-symbols-outlined fs-6 align-middle me-1">person</span>
+                                <?= __('caseworker', 'Caseworker') ?>
+                            </label>
+                            <select class="form-select form-select-sm" name="caseworker" id="filterCaseworker">
+                                <option value=""><?= __('all_caseworkers', 'All Caseworkers') ?></option>
+                                <?php if (!empty($caseworkers)): ?>
+                                    <?php foreach ($caseworkers as $cw): ?>
+                                        <option value="<?= $cw->caseworkerid ?>" <?= ($filter_caseworker ?? '') == $cw->caseworkerid ? 'selected' : '' ?>>
+                                            <?= esc($cw->full_name) ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                <?php endif; ?>
+                            </select>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="col-12 col-md-3 d-flex gap-2">
+                            <button type="submit"
+                                class="btn btn-primary btn-sm rounded-pill flex-fill d-flex align-items-center justify-content-center gap-1">
+                                <span class="material-symbols-outlined fs-6">search</span>
+                                <?= __('filter', 'Filter') ?>
+                            </button>
+                            <a href="<?= ROOTCASEWORKERS ?>/Workload"
+                                class="btn btn-outline-secondary btn-sm rounded-pill flex-fill d-flex align-items-center justify-content-center gap-1">
+                                <span class="material-symbols-outlined fs-6">clear</span>
+                                <?= __('clear', 'Clear') ?>
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
             <!-- Workload Distribution Table -->
             <div class="card border-0 shadow-sm" style="border-radius: 1rem;">
                 <div
@@ -161,7 +218,8 @@ renderorganizationNav();
                                 <th class="ps-4 py-3 border-0 fw-semibold"><?= __('caseworker', 'Caseworker') ?></th>
                                 <th class="px-3 py-3 border-0 fw-semibold"><?= __('role', 'Role') ?></th>
                                 <th class="px-3 py-3 border-0 fw-semibold text-center">
-                                    <?= __('active_cases', 'Active') ?></th>
+                                    <?= __('active_cases', 'Active') ?>
+                                </th>
                                 <th class="px-3 py-3 border-0 fw-semibold text-center"><?= __('pending', 'Pending') ?>
                                 </th>
                                 <th class="px-3 py-3 border-0 fw-semibold text-center"><?= __('total', 'Total') ?></th>

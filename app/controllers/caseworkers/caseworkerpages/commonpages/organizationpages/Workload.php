@@ -36,6 +36,11 @@ class Workload extends Controller
         $ward = $org ? $org->ward : $ses->user('ward');
         $village = $org ? $org->village : $ses->user('village');
 
+        // Get filter parameters from GET request
+        $date_from = $_GET['date_from'] ?? '';
+        $date_to = $_GET['date_to'] ?? '';
+        $filter_caseworker = $_GET['caseworker'] ?? '';
+
         // Fetch all caseworkers in this organization
         $caseworkers = $cwModel->where(['orgid' => $orgid]);
 
@@ -52,13 +57,24 @@ class Workload extends Controller
         $data['org_name'] = $org ? $org->org_name : 'GBV System';
         $data['total_cases'] = $allCases ? count($allCases) : 0;
         $data['total_caseworkers'] = $caseworkers ? count($caseworkers) : 0;
+        $data['caseworkers'] = $caseworkers ?: [];
+
+        // Filter values to pass back to view
+        $data['date_from'] = $date_from;
+        $data['date_to'] = $date_to;
+        $data['filter_caseworker'] = $filter_caseworker;
 
         // Calculate workload per caseworker
         $data['workload_data'] = [];
         if ($caseworkers) {
             foreach ($caseworkers as $cw) {
+                // Apply caseworker filter
+                if (!empty($filter_caseworker) && $cw->caseworkerid != $filter_caseworker) {
+                    continue;
+                }
+
                 // Get all cases assigned to this caseworker within this organization
-                $cwCases = $allCases ? array_filter($allCases, function($c) use ($cw) {
+                $cwCases = $allCases ? array_filter($allCases, function ($c) use ($cw) {
                     return $c->caseworker_id == $cw->caseworkerid;
                 }) : [];
 
@@ -67,6 +83,18 @@ class Workload extends Controller
 
                 if (!empty($cwCases)) {
                     foreach ($cwCases as $case) {
+                        // Apply date filter on incident_date
+                        $incidentDate = $case->incident_date ?? '';
+                        if (!empty($date_from) && strtotime($incidentDate) < strtotime($date_from)) {
+                            continue;
+                        }
+                        if (!empty($date_to)) {
+                            $dateToEnd = $date_to . ' 23:59:59';
+                            if (strtotime($incidentDate) > strtotime($dateToEnd)) {
+                                continue;
+                            }
+                        }
+
                         // Get latest update status for this case
                         $caseUpdateModel->order_column = 'created_at';
                         $caseUpdateModel->order_type = 'desc';

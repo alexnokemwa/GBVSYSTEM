@@ -381,6 +381,11 @@ body {
     box-shadow: 0 0 8px rgba(25, 135, 84, 0.5);
 }
 
+.status-pending .status-dot {
+    background-color: #ffc107;
+    box-shadow: 0 0 8px rgba(255, 193, 7, 0.5);
+}
+
 .status-suspended .status-dot {
     background-color: #dc3545;
     box-shadow: 0 0 8px rgba(220, 53, 69, 0.5);

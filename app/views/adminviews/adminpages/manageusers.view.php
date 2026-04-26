@@ -30,16 +30,10 @@ renderadminNav();
                 </nav>
                 <h1 class="display-5 fw-black mb-2" style="font-weight: 900;">System Guardians &amp; Members</h1>
                 <p class="text-muted mb-0" style="max-width: 600px;">Oversee administrative access, manage survivor
-                    accounts with sensitivity, and maintain the integrity of the sanctuary's secure environment.</p>
+                    accounts with sensitivity, and maintain the integrity of the system's secure environment.</p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <div class="d-flex gap-2 justify-content-lg-end">
-                    <a class="btn btn-light rounded-pill px-4 py-2 fw-bold text-primary border-0"
-                        href="<?= ROOTADMIN ?>/manageusers/exportusers" target="_blank"
-                        style="background-color: #e7e8e9;">
-                        <span class="material-symbols-outlined me-1" style="font-size: 20px;">download</span> Export
-                        List
-                    </a>
                     <button class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-lg border-0"
                         data-bs-target="#addGuardModal" data-bs-toggle="modal" type="button"
                         style="background: linear-gradient(to right, #005dac, #1976d2);">
@@ -98,7 +92,7 @@ renderadminNav();
                     <div class="d-flex p-1 bg-light rounded-pill" style="background-color: #f1f3f5 !important;">
                         <button class="filter-pill active" type="button" data-filter="all">All Users</button>
                         <button class="filter-pill" type="button" data-filter="survivor">Survivor Accounts</button>
-                        <button class="filter-pill" type="button" data-filter="staff">Sanctuary Staff</button>
+                        <button class="filter-pill" type="button" data-filter="staff">System Staff</button>
                     </div>
                     <div class="position-relative w-100" style="max-width: 320px;">
                         <span class="material-symbols-outlined search-icon">filter_list</span>
@@ -341,7 +335,4 @@ renderadminNav();
         }
     })();
 </script>
-<?=
-
-    renderadminFooter();
-?>
+<?php renderadminFooter(); ?>

@@ -47,14 +47,16 @@ renderadminNav();
                     <div class="row g-4">
                         <div class="col-12">
                             <label class="form-label">Site Name</label>
-                            <input class="form-control" type="text" value="The Sanctuary Portal" />
-                            <div class="text-muted small mt-2">Visible in browsers, headers, and system notifications.</div>
+                            <input class="form-control" type="text" value="GBV System Portal" />
+                            <div class="text-muted small mt-2">Visible in browsers, headers, and system notifications.
+                            </div>
                         </div>
                         <div class="col-12">
                             <div class="filter-section d-flex justify-content-between align-items-center">
                                 <div>
                                     <div class="fw-bold">Maintenance Mode</div>
-                                    <div class="small text-muted">Prevent public access while updates are in progress.</div>
+                                    <div class="small text-muted">Prevent public access while updates are in progress.
+                                    </div>
                                 </div>
                                 <div class="form-check form-switch m-0">
                                     <input class="form-check-input" style="width: 2.75rem; height: 1.4rem;"
@@ -64,7 +66,7 @@ renderadminNav();
                         </div>
                         <div class="col-md-8">
                             <label class="form-label">Support Email</label>
-                            <input class="form-control" type="email" value="support@thesanctuary.org" />
+                            <input class="form-control" type="email" value="support@gbvsystem.org" />
                         </div>
                         <div class="col-md-4 d-flex align-items-end">
                             <button class="btn btn-haven-primary w-100 py-3">Verify Address</button>

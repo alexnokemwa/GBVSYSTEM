@@ -200,6 +200,24 @@ renderorganizationNav();
                             </select>
                         </div>
 
+                        <!-- Caseworker Filter -->
+                        <div class="col-12 col-sm-6 col-md-2">
+                            <label class="form-label small fw-semibold text-muted mb-1">
+                                <span class="material-symbols-outlined fs-6 align-middle me-1">person</span>
+                                <?= __('caseworker', 'Caseworker') ?>
+                            </label>
+                            <select class="form-select form-select-sm" name="caseworker" id="filterCaseworker">
+                                <option value=""><?= __('all_caseworkers', 'All Caseworkers') ?></option>
+                                <?php if (!empty($caseworkers)): ?>
+                                    <?php foreach ($caseworkers as $cw): ?>
+                                        <option value="<?= $cw->caseworkerid ?>" <?= ($filter_caseworker ?? '') == $cw->caseworkerid ? 'selected' : '' ?>>
+                                            <?= esc($cw->full_name) ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                <?php endif; ?>
+                            </select>
+                        </div>
+
                         <!-- Action Buttons -->
                         <div class="col-12 col-md-2 d-flex gap-2">
                             <button type="submit"

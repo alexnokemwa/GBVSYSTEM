@@ -34,6 +34,10 @@ class Casemetrics extends Controller
         $ward = $org ? $org->ward : $ses->user('ward');
         $village = $org ? $org->village : $ses->user('village');
 
+        // Get filter parameters from GET request
+        $date_from = $_GET['date_from'] ?? '';
+        $date_to = $_GET['date_to'] ?? '';
+
         // Fetch all cases in this organization
         $cases = $caseModel->where([
             'orgid' => $orgid,
@@ -45,6 +49,8 @@ class Casemetrics extends Controller
         $data = [];
         $data['user'] = $ses->user();
         $data['org_name'] = $org ? $org->org_name : 'GBV System';
+        $data['date_from'] = $date_from;
+        $data['date_to'] = $date_to;
         $data['total_cases'] = 0;
         $data['metrics'] = [
             'physical' => 0,
@@ -62,9 +68,21 @@ class Casemetrics extends Controller
         $data['ward_breakdown'] = [];
 
         if ($cases) {
-            $data['total_cases'] = count($cases);
-
             foreach ($cases as $case) {
+                // Apply date filter on incident_date
+                $incidentDate = $case->incident_date ?? '';
+                if (!empty($date_from) && strtotime($incidentDate) < strtotime($date_from)) {
+                    continue;
+                }
+                if (!empty($date_to)) {
+                    $dateToEnd = $date_to . ' 23:59:59';
+                    if (strtotime($incidentDate) > strtotime($dateToEnd)) {
+                        continue;
+                    }
+                }
+
+                $data['total_cases']++;
+
                 // Get latest update status for this case
                 $caseUpdateModel->order_column = 'created_at';
                 $caseUpdateModel->order_type = 'desc';

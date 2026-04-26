@@ -17,6 +17,8 @@ class Managecases extends Controller
     {
         $admin = new Adminmodel();
         $data = $admin->getCaseManagementData();
+        // Also get available caseworkers for referral/reassignment modals
+        $data['caseworkers'] = $admin->getAvailableCaseworkers();
         $this->view('adminviews/adminpages/managecases', $data);
     }
 
@@ -24,6 +26,9 @@ class Managecases extends Controller
     {
         $admin = new Adminmodel();
         $cases = $admin->getCasesOnly();
+
+        // Log the export action
+        $admin->logAdminAction('export', 'Exported cases list');
 
         header('Content-Type: text/html; charset=utf-8');
         echo '<!DOCTYPE html><html><head><title>Cases List</title><style>
@@ -70,5 +75,83 @@ class Managecases extends Controller
 
         echo '</tbody></table></body></html>';
         die;
+    }
+
+    public function delete($id = null)
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            redirectadmin('managecases');
+        }
+
+        $caseId = (int) $id;
+        if ($caseId > 0) {
+            $admin = new Adminmodel();
+            $case = $admin->getRow("SELECT case_number FROM cases WHERE caseid = :caseid", ['caseid' => $caseId]);
+            $caseNumber = $case->case_number ?? ('Case #' . $caseId);
+            $admin->deleteCaseById($caseId);
+            $admin->logAdminAction('delete', "Deleted case {$caseNumber} (ID: {$caseId})");
+            message('Case deleted successfully.');
+        }
+
+        redirectadmin('managecases');
+    }
+
+    /**
+     * Refer a case from one caseworker to another
+     */
+    public function refer($id = null)
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            redirectadmin('managecases');
+        }
+
+        $caseId = (int) $id;
+        $toCaseworkerId = (int) ($_POST['to_caseworker_id'] ?? 0);
+        $notes = trim($_POST['referral_notes'] ?? '');
+
+        if ($caseId > 0 && $toCaseworkerId > 0) {
+            $admin = new Adminmodel();
+
+            // Get current caseworker
+            $case = $admin->getRow("SELECT caseworker_id FROM cases WHERE caseid = :caseid", ['caseid' => $caseId]);
+            $fromCaseworkerId = $case->caseworker_id ?? 0;
+
+            if ($fromCaseworkerId > 0 && $admin->referCase($caseId, $fromCaseworkerId, $toCaseworkerId, $notes)) {
+                message('Case referred successfully.');
+            } else {
+                message('Failed to refer case. Please ensure the case has an assigned caseworker.', false);
+            }
+        } else {
+            message('Invalid case ID or receiving caseworker.', false);
+        }
+
+        redirectadmin('managecases');
+    }
+
+    /**
+     * Reassign a case to a different caseworker
+     */
+    public function reassign($id = null)
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            redirectadmin('managecases');
+        }
+
+        $caseId = (int) $id;
+        $newCaseworkerId = (int) ($_POST['new_caseworker_id'] ?? 0);
+        $reason = trim($_POST['reassign_reason'] ?? '');
+
+        if ($caseId > 0 && $newCaseworkerId > 0) {
+            $admin = new Adminmodel();
+            if ($admin->reassignCase($caseId, $newCaseworkerId, $reason)) {
+                message('Case reassigned successfully.');
+            } else {
+                message('Failed to reassign case.', false);
+            }
+        } else {
+            message('Invalid case ID or receiving caseworker.', false);
+        }
+
+        redirectadmin('managecases');
     }
 }

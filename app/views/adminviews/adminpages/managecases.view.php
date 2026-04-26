@@ -7,6 +7,7 @@ $summary = $summary ?? (object) [
     'counties_covered' => 0,
 ];
 $cases = $cases ?? [];
+$caseworkers = $caseworkers ?? [];
 ?>
 <?php
 renderadminNav();
@@ -29,16 +30,12 @@ renderadminNav();
                     </ol>
                 </nav>
                 <h1 class="display-5 fw-black mb-2" style="font-weight: 900;">Case Management</h1>
-                <p class="text-muted mb-0" style="max-width: 600px;">Monitoring and coordinating all sanctuary protocols and active cases across the platform.</p>
+                <p class="text-muted mb-0" style="max-width: 600px;">Monitoring and coordinating all GBV System
+                    protocols
+                    and active cases across the platform.</p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <div class="d-flex gap-2 justify-content-lg-end">
-                    <a class="btn btn-light rounded-pill px-4 py-2 fw-bold text-primary border-0"
-                        href="<?= ROOTADMIN ?>/managecases/exportcases" target="_blank"
-                        style="background-color: #e7e8e9;">
-                        <span class="material-symbols-outlined me-1" style="font-size: 20px;">download</span> Export
-                        List
-                    </a>
                     <button class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-lg border-0"
                         style="background: linear-gradient(to right, #005dac, #1976d2);">
                         <span class="material-symbols-outlined me-1" style="font-size: 20px;">add</span> New Case
@@ -64,7 +61,8 @@ renderadminNav();
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Critical Cases</p>
                     <h3 class="fw-black mb-3" style="font-weight: 900;">
-                        <?= number_format((int) ($summary->critical_cases ?? 0)) ?></h3>
+                        <?= number_format((int) ($summary->critical_cases ?? 0)) ?>
+                    </h3>
                     <div class="text-danger small fw-bold">High priority</div>
                 </div>
             </div>
@@ -73,7 +71,8 @@ renderadminNav();
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Urgent Cases</p>
                     <h3 class="fw-black mb-3" style="font-weight: 900;">
-                        <?= number_format((int) ($summary->urgent_cases ?? 0)) ?></h3>
+                        <?= number_format((int) ($summary->urgent_cases ?? 0)) ?>
+                    </h3>
                     <div class="text-warning small fw-bold">Needs attention</div>
                 </div>
             </div>
@@ -82,7 +81,8 @@ renderadminNav();
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Counties Covered</p>
                     <h3 class="fw-black mb-3" style="font-weight: 900;">
-                        <?= number_format((int) ($summary->counties_covered ?? 0)) ?></h3>
+                        <?= number_format((int) ($summary->counties_covered ?? 0)) ?>
+                    </h3>
                     <div class="text-primary small fw-bold">Geographic reach</div>
                 </div>
             </div>
@@ -100,8 +100,8 @@ renderadminNav();
                     <div class="position-relative w-100" style="max-width: 320px;">
                         <span class="material-symbols-outlined search-icon">filter_list</span>
                         <input class="form-control border-0 rounded-3 py-2 ps-5" id="caseSearchInput"
-                            placeholder="Filter by case number or county..." style="background-color: #f1f3f5; font-size: 14px;"
-                            type="text" />
+                            placeholder="Filter by case number or county..."
+                            style="background-color: #f1f3f5; font-size: 14px;" type="text" />
                     </div>
                 </div>
                 <?php if ($msg = message('', true)): ?>
@@ -139,22 +139,29 @@ renderadminNav();
                                     ?>
                                     <tr data-filter-type="<?= $priority ?>"
                                         data-search="<?= esc(strtolower((string) ($case->case_number ?: ('Case #' . $case->caseid)) . ' ' . $case->county . ' ' . $name)) ?>">
-                                        <td class="ps-3 fw-bold text-primary"><?= esc($case->case_number ?: ('CASE-' . $case->caseid)) ?></td>
+                                        <td class="ps-3 fw-bold text-primary">
+                                            <?= esc($case->case_number ?: ('CASE-' . $case->caseid)) ?>
+                                        </td>
                                         <td>
                                             <div class="d-flex align-items-center gap-2">
-                                                <div class="avatar-circle bg-primary bg-opacity-10 text-primary"><?= esc($initials) ?></div>
+                                                <div class="avatar-circle bg-primary bg-opacity-10 text-primary">
+                                                    <?= esc($initials) ?>
+                                                </div>
                                                 <span class="fw-medium"><?= esc($name) ?></span>
                                             </div>
                                         </td>
                                         <td><span class="status-badge <?= $badgeClass ?>"><?= ucfirst($priority) ?></span></td>
                                         <td>
-                                            <div class="<?= $status === 'resolved' || $status === 'closed' ? 'status-active' : ($status === 'pending' ? 'status-pending' : 'status-suspended text-danger') ?> small fw-bold">
+                                            <div
+                                                class="<?= $status === 'resolved' || $status === 'closed' ? 'status-active' : ($status === 'pending' ? 'status-pending' : 'status-suspended text-danger') ?> small fw-bold">
                                                 <span class="status-dot"></span>
                                                 <?= ucfirst($status) ?>
                                             </div>
                                         </td>
                                         <td class="text-muted fw-medium"><?= esc($case->county) ?></td>
-                                        <td class="text-muted small"><?= date('M d, Y', strtotime((string) $case->created_at)) ?></td>
+                                        <td class="text-muted small">
+                                            <?= date('M d, Y', strtotime((string) $case->created_at)) ?>
+                                        </td>
                                         <td class="text-end pe-3">
                                             <div class="d-flex justify-content-end gap-1">
                                                 <button class="action-btn" title="View Case" type="button">
@@ -162,6 +169,18 @@ renderadminNav();
                                                 </button>
                                                 <button class="action-btn" title="Edit Case" type="button">
                                                     <span class="material-symbols-outlined">edit</span>
+                                                </button>
+                                                <button class="action-btn" title="Refer Case" type="button"
+                                                    data-bs-toggle="modal" data-bs-target="#referModal"
+                                                    data-caseid="<?= (int) $case->caseid ?>"
+                                                    data-casenumber="<?= esc($case->case_number ?: ('CASE-' . $case->caseid)) ?>">
+                                                    <span class="material-symbols-outlined">forward</span>
+                                                </button>
+                                                <button class="action-btn" title="Reassign Case" type="button"
+                                                    data-bs-toggle="modal" data-bs-target="#reassignModal"
+                                                    data-caseid="<?= (int) $case->caseid ?>"
+                                                    data-casenumber="<?= esc($case->case_number ?: ('CASE-' . $case->caseid)) ?>">
+                                                    <span class="material-symbols-outlined">swap_horiz</span>
                                                 </button>
                                             </div>
                                         </td>
@@ -176,7 +195,8 @@ renderadminNav();
                     </table>
                 </div>
                 <!-- Pagination -->
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 pt-4 border-top border-light">
+                <div
+                    class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 pt-4 border-top border-light">
                     <p class="text-muted small fw-medium mb-0">Showing <?= count($cases) ?>
                         case<?= count($cases) === 1 ? '' : 's' ?> in the current snapshot</p>
                     <nav aria-label="Page navigation" class="mt-3 mt-md-0">
@@ -184,7 +204,8 @@ renderadminNav();
                             <li class="page-item">
                                 <a class="page-link border-0 rounded-3 text-muted" href="#"
                                     style="background-color: #f1f3f5;">
-                                    <span class="material-symbols-outlined" style="font-size: 14px;">arrow_back_ios</span>
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 14px;">arrow_back_ios</span>
                                 </a>
                             </li>
                             <li class="page-item"><a class="page-link border-0 rounded-3 active fw-bold" href="#"
@@ -197,7 +218,8 @@ renderadminNav();
                             <li class="page-item">
                                 <a class="page-link border-0 rounded-3 text-muted" href="#"
                                     style="background-color: #f1f3f5;">
-                                    <span class="material-symbols-outlined" style="font-size: 14px;">arrow_forward_ios</span>
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 14px;">arrow_forward_ios</span>
                                 </a>
                             </li>
                         </ul>
@@ -206,8 +228,102 @@ renderadminNav();
             </div>
         </div>
     </div>
+
+    <!-- Refer Case Modal -->
+    <div class="modal fade" id="referModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">Refer Case</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="referForm" method="post">
+                    <div class="modal-body pt-3">
+                        <p class="text-muted small mb-3">Transfer this case from the current caseworker to another
+                            caseworker. A referral record will be created.</p>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Case</label>
+                            <input type="text" id="referCaseNumber" class="form-control" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Receiving Caseworker <span
+                                    class="text-danger">*</span></label>
+                            <select name="to_caseworker_id" class="form-select" required>
+                                <option value="">-- Select Caseworker --</option>
+                                <?php foreach ($caseworkers as $cw): ?>
+                                    <option value="<?= (int) $cw->caseworkerid ?>">
+                                        <?= esc($cw->full_name) ?> (<?= esc($cw->professional_role ?: 'N/A') ?>)
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Referral Notes</label>
+                            <textarea name="referral_notes" class="form-control" rows="3"
+                                placeholder="Reason for referral..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button class="btn btn-light" data-bs-dismiss="modal" type="button">Cancel</button>
+                        <button class="btn btn-primary" type="submit">
+                            <span class="material-symbols-outlined me-1" style="font-size: 18px;">forward</span> Refer
+                            Case
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reassign Case Modal -->
+    <div class="modal fade" id="reassignModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">Reassign Case</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="reassignForm" method="post">
+                    <div class="modal-body pt-3">
+                        <p class="text-muted small mb-3">Directly reassign this case to a different caseworker. The case
+                            record will be updated immediately.</p>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Case</label>
+                            <input type="text" id="reassignCaseNumber" class="form-control" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">New Caseworker <span
+                                    class="text-danger">*</span></label>
+                            <select name="new_caseworker_id" class="form-select" required>
+                                <option value="">-- Select Caseworker --</option>
+                                <?php foreach ($caseworkers as $cw): ?>
+                                    <option value="<?= (int) $cw->caseworkerid ?>">
+                                        <?= esc($cw->full_name) ?> (<?= esc($cw->professional_role ?: 'N/A') ?>)
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Reason for Reassignment</label>
+                            <textarea name="reassign_reason" class="form-control" rows="3"
+                                placeholder="Why is this case being reassigned?"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button class="btn btn-light" data-bs-dismiss="modal" type="button">Cancel</button>
+                        <button class="btn btn-warning" type="submit">
+                            <span class="material-symbols-outlined me-1" style="font-size: 18px;">swap_horiz</span>
+                            Reassign Case
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
-    <footer class="mt-auto py-4 px-5 border-top border-light d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+    <footer
+        class="mt-auto py-4 px-5 border-top border-light d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
         <div class="text-muted text-uppercase fw-bold" style="font-size: 10px; letter-spacing: 1px;">© 2024 GBV
             Support Kenya - Admin Console</div>
         <div class="d-flex gap-4">
@@ -222,6 +338,31 @@ renderadminNav();
 </div>
 <script>
     (function () {
+        // Refer modal - populate case data
+        const referModal = document.getElementById('referModal');
+        if (referModal) {
+            referModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const caseId = button.getAttribute('data-caseid');
+                const caseNumber = button.getAttribute('data-casenumber');
+                document.getElementById('referCaseNumber').value = caseNumber + ' (ID: ' + caseId + ')';
+                document.getElementById('referForm').action = '<?= ROOTADMIN ?>/managecases/refer/' + caseId;
+            });
+        }
+
+        // Reassign modal - populate case data
+        const reassignModal = document.getElementById('reassignModal');
+        if (reassignModal) {
+            reassignModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const caseId = button.getAttribute('data-caseid');
+                const caseNumber = button.getAttribute('data-casenumber');
+                document.getElementById('reassignCaseNumber').value = caseNumber + ' (ID: ' + caseId + ')';
+                document.getElementById('reassignForm').action = '<?= ROOTADMIN ?>/managecases/reassign/' + caseId;
+            });
+        }
+
+        // Filter functionality
         const filterButtons = document.querySelectorAll('.filter-pill[data-filter]');
         const searchInput = document.getElementById('caseSearchInput');
         const rows = document.querySelectorAll('.custom-table tbody tr[data-filter-type]');
@@ -253,7 +394,4 @@ renderadminNav();
         }
     })();
 </script>
-<?=
-
-    renderadminFooter();
-?>
+<?php renderadminFooter(); ?>

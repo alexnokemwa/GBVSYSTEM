@@ -33,15 +33,10 @@ renderadminNav();
                 </nav>
                 <h1 class="display-5 fw-black mb-2" style="font-weight: 900;">Admin Signup Codes</h1>
                 <p class="text-muted mb-0" style="max-width: 600px;">Control and monitor administrative account
-                    creation. Each code is single-use and role-specific to maintain sanctuary security.</p>
+                    creation. Each code is single-use and role-specific to maintain system security.</p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <div class="d-flex gap-2 justify-content-lg-end">
-                    <a class="btn btn-light rounded-pill px-4 py-2 fw-bold text-primary border-0"
-                        href="<?= ROOTADMIN ?>/managesignupcodes/exportcodes" target="_blank"
-                        style="background-color: #e7e8e9;">
-                        <span class="material-symbols-outlined me-1" style="font-size: 20px;">download</span> Export List
-                    </a>
                     <button class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-lg border-0"
                         data-bs-target="#createCodeModal" data-bs-toggle="modal" type="button"
                         style="background: linear-gradient(to right, #005dac, #1976d2);">
@@ -58,7 +53,8 @@ renderadminNav();
                     <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 10px; letter-spacing: 1px;">
                         Total Codes</p>
                     <h3 class="fw-black mb-3" style="font-weight: 900;">
-                        <?= number_format((int) ($summary->total_codes ?? 0)) ?></h3>
+                        <?= number_format((int) ($summary->total_codes ?? 0)) ?>
+                    </h3>
                     <div class="d-flex align-items-center text-success small fw-bold">
                         <span class="material-symbols-outlined me-1" style="font-size: 16px;">inventory_2</span>
                         Generated to date
@@ -105,10 +101,14 @@ renderadminNav();
                                     <th style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Code</th>
                                     <th style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Role</th>
                                     <th style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Status</th>
-                                    <th style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Created</th>
-                                    <th style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Expires</th>
-                                    <th style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Used By</th>
-                                    <th style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Actions</th>
+                                    <th style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Created
+                                    </th>
+                                    <th style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Expires
+                                    </th>
+                                    <th style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Used By
+                                    </th>
+                                    <th style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Actions
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -146,7 +146,8 @@ renderadminNav();
                                         <td>
                                             <?php if ($code->used_by && $code->used_by_name): ?>
                                                 <div class="fw-bold small text-dark"><?= esc($code->used_by_name) ?></div>
-                                                <div class="text-muted" style="font-size: 11px;"><?= esc($code->used_by_email) ?></div>
+                                                <div class="text-muted" style="font-size: 11px;"><?= esc($code->used_by_email) ?>
+                                                </div>
                                                 <div class="text-uppercase text-muted fw-bold mt-1" style="font-size: 9px;">
                                                     <?= date('M d, Y H:i', strtotime((string) $code->used_at)) ?>
                                                 </div>
@@ -170,8 +171,8 @@ renderadminNav();
                                                 <form method="post"
                                                     action="<?= ROOTADMIN ?>/managesignupcodes/delete/<?= $code->id ?>">
                                                     <button class="btn btn-sm btn-outline-danger"
-                                                        onclick="return confirm('Permanently delete this code?')"
-                                                        type="submit" style="font-size: 11px;">
+                                                        onclick="return confirm('Permanently delete this code?')" type="submit"
+                                                        style="font-size: 11px;">
                                                         <span class="material-symbols-outlined"
                                                             style="font-size: 14px;">delete</span>
                                                     </button>
@@ -209,7 +210,7 @@ renderadminNav();
                                 <span class="input-group-text">
                                     <span class="material-symbols-outlined">code</span>
                                 </span>
-                                <input class="form-control" name="signupid" placeholder="e.g., ADMIN-SANCTUARY-2024"
+                                <input class="form-control" name="signupid" placeholder="e.g., ADMIN-GBVSYSTEM-2024"
                                     type="text" required />
                             </div>
                             <small class="text-muted">Choose a unique, memorable code (e.g., STAFF-ID-2024)</small>
@@ -239,7 +240,8 @@ renderadminNav();
     </div>
 
     <!-- Footer -->
-    <footer class="mt-auto py-4 px-5 border-top border-light d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+    <footer
+        class="mt-auto py-4 px-5 border-top border-light d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
         <div class="text-muted text-uppercase fw-bold" style="font-size: 10px; letter-spacing: 1px;">© 2024 GBV
             Support Kenya - Admin Console</div>
         <div class="d-flex gap-4">

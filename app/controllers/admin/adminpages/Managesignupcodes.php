@@ -60,6 +60,7 @@ class Managesignupcodes extends Controller
             }
         }
         echo '</tbody></table></body></html>';
+        die;
     }
 
     public function create()

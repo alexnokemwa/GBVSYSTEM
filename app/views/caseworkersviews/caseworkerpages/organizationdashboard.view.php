@@ -235,7 +235,7 @@ renderorganizationNav();
                             <hr class="border-white border-opacity-25 my-3">
                             <h6 class="text-white-50 small fw-bold mb-2"><?= __('recent_broadcasts', 'Recent Broadcasts') ?>
                             </h6>
-                            <?php $currentUserId = $user->orgid ?? null; ?>
+                            <?php $currentUserId = $user->orgid ?? $user->caseworkerid ?? null; ?>
                             <?php foreach ($broadcasts as $bc): ?>
                                 <div class="broadcast-item d-flex align-items-start gap-2 mb-2 p-2 rounded"
                                     style="background: rgba(255,255,255,0.05);" data-broadcast-id="<?= $bc->broadcastid ?>">

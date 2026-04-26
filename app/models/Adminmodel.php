@@ -719,4 +719,179 @@ class Adminmodel
     {
         return $this->query("SELECT DISTINCT incident_type FROM cases WHERE incident_type IS NOT NULL ORDER BY incident_type") ?: [];
     }
+
+    // ============================================================
+    // ADMIN AUDIT LOG METHODS
+    // ============================================================
+
+    /**
+     * Log an admin activity to the audit trail
+     */
+    public function logAdminAction(string $actionType, string $description): void
+    {
+        $session = new Session();
+        $adminId = $session->user('adminid') ?: null;
+        $adminName = $session->user('full_name') ?: 'System';
+        $ipAddress = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
+        $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+
+        $this->query("
+            INSERT INTO admin_audit_log (adminid, admin_name, action_type, description, ip_address, user_agent)
+            VALUES (:adminid, :admin_name, :action_type, :description, :ip_address, :user_agent)
+        ", [
+            'adminid' => $adminId,
+            'admin_name' => $adminName,
+            'action_type' => $actionType,
+            'description' => $description,
+            'ip_address' => $ipAddress,
+            'user_agent' => $userAgent,
+        ]);
+    }
+
+    /**
+     * Get admin audit log data for the system audit trail page
+     */
+    public function getAdminAuditLogData(): array
+    {
+        $summary = $this->getRow("
+            SELECT
+                COUNT(*) AS total_events,
+                SUM(CASE WHEN action_type IN ('login', 'logout') THEN 1 ELSE 0 END) AS auth_events,
+                SUM(CASE WHEN action_type IN ('case_referral', 'case_reassign') THEN 1 ELSE 0 END) AS case_actions,
+                COUNT(DISTINCT DATE(created_at)) AS active_days
+            FROM admin_audit_log
+        ") ?: (object) [];
+
+        $events = $this->query("
+            SELECT logid, admin_name, action_type, description, ip_address, created_at
+            FROM admin_audit_log
+            ORDER BY created_at DESC
+            LIMIT 50
+        ") ?: [];
+
+        return [
+            'summary' => $summary,
+            'events' => $events,
+        ];
+    }
+
+    /**
+     * Get all admin audit events for export
+     */
+    public function getAdminAuditEventsOnly(): array
+    {
+        return $this->query("
+            SELECT logid, admin_name, action_type, description, ip_address, created_at
+            FROM admin_audit_log
+            ORDER BY created_at DESC
+        ") ?: [];
+    }
+
+    // ============================================================
+    // CASE REFERRAL & REASSIGNMENT METHODS
+    // ============================================================
+
+    /**
+     * Get all available caseworkers for referral/reassignment dropdown
+     */
+    public function getAvailableCaseworkers(): array
+    {
+        return $this->query("
+            SELECT caseworkerid, full_name, email, professional_role, department, orgid
+            FROM caseworkers
+            WHERE status = 'active'
+            ORDER BY full_name ASC
+        ") ?: [];
+    }
+
+    /**
+     * Refer a case from one caseworker to another (creates a referral record)
+     */
+    public function referCase(int $caseId, int $fromCaseworkerId, int $toCaseworkerId, string $notes = ''): bool
+    {
+        // Get the case's orgid
+        $case = $this->getRow("SELECT orgid, case_number FROM cases WHERE caseid = :caseid", ['caseid' => $caseId]);
+        if (!$case) {
+            return false;
+        }
+
+        $orgId = $case->orgid ?? 0;
+        $caseNumber = $case->case_number ?? ('Case #' . $caseId);
+
+        // Insert into referrals table
+        $this->query("
+            INSERT INTO referrals (case_id, referring_caseworker_id, receiving_org_id, receiving_caseworker_id,
+                                   referral_type, priority_level, notes, status)
+            VALUES (:case_id, :referring_cw, :org_id, :receiving_cw, 'case_transfer', 'Routine', :notes, 'pending')
+        ", [
+            'case_id' => $caseId,
+            'referring_cw' => $fromCaseworkerId,
+            'org_id' => $orgId,
+            'receiving_cw' => $toCaseworkerId,
+            'notes' => $notes,
+        ]);
+
+        // Add a case update entry
+        $this->query("
+            INSERT INTO caseupdates (caseid, update_description, status, created_at)
+            VALUES (:caseid, :description, 'Referred', NOW())
+        ", [
+            'caseid' => $caseId,
+            'description' => 'Case referred from caseworker #' . $fromCaseworkerId . ' to caseworker #' . $toCaseworkerId . '. ' . $notes,
+        ]);
+
+        // Log the admin action
+        $this->logAdminAction('case_referral', "Referred case {$caseNumber} (ID: {$caseId}) from caseworker #{$fromCaseworkerId} to caseworker #{$toCaseworkerId}");
+
+        return true;
+    }
+
+    /**
+     * Reassign a case directly to a different caseworker (updates the case record)
+     */
+    public function reassignCase(int $caseId, int $newCaseworkerId, string $reason = ''): bool
+    {
+        // Get current caseworker info
+        $case = $this->getRow("
+            SELECT c.caseworker_id, c.case_number, cw.full_name AS old_worker_name
+            FROM cases c
+            LEFT JOIN caseworkers cw ON cw.caseworkerid = c.caseworker_id
+            WHERE c.caseid = :caseid
+        ", ['caseid' => $caseId]);
+
+        if (!$case) {
+            return false;
+        }
+
+        $oldWorkerId = $case->caseworker_id;
+        $caseNumber = $case->case_number ?? ('Case #' . $caseId);
+        $oldWorkerName = $case->old_worker_name ?? 'Unassigned';
+
+        // Get new caseworker name
+        $newWorker = $this->getRow("SELECT full_name FROM caseworkers WHERE caseworkerid = :cwid", ['cwid' => $newCaseworkerId]);
+        $newWorkerName = $newWorker->full_name ?? 'Unknown';
+
+        // Update the case's caseworker_id
+        $this->query("
+            UPDATE cases SET caseworker_id = :caseworker_id WHERE caseid = :caseid
+        ", [
+            'caseworker_id' => $newCaseworkerId,
+            'caseid' => $caseId,
+        ]);
+
+        // Add a case update entry
+        $description = "Case reassigned from {$oldWorkerName} to {$newWorkerName}. Reason: {$reason}";
+        $this->query("
+            INSERT INTO caseupdates (caseid, update_description, status, created_at)
+            VALUES (:caseid, :description, 'Reassigned', NOW())
+        ", [
+            'caseid' => $caseId,
+            'description' => $description,
+        ]);
+
+        // Log the admin action
+        $this->logAdminAction('case_reassign', "Reassigned case {$caseNumber} (ID: {$caseId}) from {$oldWorkerName} to {$newWorkerName}. Reason: {$reason}");
+
+        return true;
+    }
 }

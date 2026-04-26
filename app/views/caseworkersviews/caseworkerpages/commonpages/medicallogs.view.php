@@ -59,10 +59,6 @@ rendercaseworkerNav();
                         <span class="material-symbols-outlined fs-6">filter_list</span>
                         <?= __('filter', 'Filter') ?>
                     </button>
-                    <button class="btn btn-outline-secondary rounded-pill d-flex align-items-center gap-2 px-4 py-2">
-                        <span class="material-symbols-outlined fs-6">download</span>
-                        <?= __('export_csv', 'Export CSV') ?>
-                    </button>
                 </div>
             </div>
 

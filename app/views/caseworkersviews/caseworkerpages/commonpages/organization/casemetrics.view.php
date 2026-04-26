@@ -9,8 +9,8 @@ renderorganizationNav();
     <!-- Top Navbar -->
     <header class="top-navbar d-flex align-items-center justify-content-between px-3 px-lg-4">
         <div class="d-flex align-items-center gap-2">
-            <button aria-controls="mobileSidebar" class="btn d-lg-none p-0 border-0 me-2" data-bs-target="#mobileSidebar"
-                data-bs-toggle="offcanvas" type="button">
+            <button aria-controls="mobileSidebar" class="btn d-lg-none p-0 border-0 me-2"
+                data-bs-target="#mobileSidebar" data-bs-toggle="offcanvas" type="button">
                 <span class="material-symbols-outlined fs-2">menu</span>
             </button>
             <div>
@@ -56,10 +56,7 @@ renderorganizationNav();
                     </p>
                 </div>
                 <div class="d-flex gap-2 mt-3 mt-sm-0">
-                    <button class="btn btn-outline-secondary rounded-pill d-flex align-items-center gap-2 px-4 py-2">
-                        <span class="material-symbols-outlined fs-6">download</span>
-                        <?= __('export_report', 'Export Report') ?>
-                    </button>
+                    <!-- Export report button removed per requirements -->
                 </div>
             </div>
 
@@ -206,23 +203,50 @@ renderorganizationNav();
                     class="card-header bg-white border-0 pt-4 pb-3 px-4 d-flex flex-wrap justify-content-between align-items-center">
                     <h5 class="fw-bold mb-0"><?= __('monthly_resolution_rates', 'Monthly Resolution Rates') ?></h5>
                     <div class="d-flex gap-2 mt-2 mt-sm-0">
-                        <button
-                            class="btn btn-light border rounded-pill d-flex align-items-center gap-2 px-3 py-1 small fw-semibold">
-                            <span class="material-symbols-outlined fs-6">calendar_month</span>
-                            <?= __('filter_date', 'Filter Date') ?>
-                        </button>
+                        <form method="GET" action="" class="row g-2 align-items-end" id="metricsDateFilterForm">
+                            <div class="col-auto">
+                                <input type="date" class="form-control form-control-sm" name="date_from"
+                                    id="metricsDateFrom" value="<?= esc($date_from ?? '') ?>"
+                                    style="max-width: 150px;" />
+                            </div>
+                            <div class="col-auto">
+                                <input type="date" class="form-control form-control-sm" name="date_to"
+                                    id="metricsDateTo" value="<?= esc($date_to ?? '') ?>" style="max-width: 150px;" />
+                            </div>
+                            <div class="col-auto d-flex gap-1">
+                                <button type="submit"
+                                    class="btn btn-primary btn-sm rounded-pill d-flex align-items-center gap-1 px-3">
+                                    <span class="material-symbols-outlined fs-6">search</span>
+                                    <?= __('filter', 'Filter') ?>
+                                </button>
+                                <a href="<?= ROOTCASEWORKERS ?>/Casemetrics"
+                                    class="btn btn-outline-secondary btn-sm rounded-pill d-flex align-items-center gap-1 px-3">
+                                    <span class="material-symbols-outlined fs-6">clear</span>
+                                    <?= __('clear', 'Clear') ?>
+                                </a>
+                            </div>
+                        </form>
                     </div>
                 </div>
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                         <thead class="bg-light">
                             <tr class="small text-uppercase text-muted" style="letter-spacing: 0.5px;">
-                                <th class="ps-4 py-3 border-0 fw-semibold"><?= __('month', 'Month') ?></th>
-                                <th class="px-3 py-3 border-0 fw-semibold"><?= __('new_cases', 'New Cases') ?></th>
-                                <th class="px-3 py-3 border-0 fw-semibold"><?= __('resolved', 'Resolved') ?></th>
+                                <th class="ps-4 py-3 border-0 fw-semibold">
+                                    <?= __('month', 'Month') ?>
+                                </th>
                                 <th class="px-3 py-3 border-0 fw-semibold">
-                                    <?= __('resolution_rate', 'Resolution Rate') ?></th>
-                                <th class="pe-4 py-3 border-0 fw-semibold text-end"><?= __('trend', 'Trend') ?></th>
+                                    <?= __('new_cases', 'New Cases') ?>
+                                </th>
+                                <th class="px-3 py-3 border-0 fw-semibold">
+                                    <?= __('resolved', 'Resolved') ?>
+                                </th>
+                                <th class="px-3 py-3 border-0 fw-semibold">
+                                    <?= __('resolution_rate', 'Resolution Rate') ?>
+                                </th>
+                                <th class="pe-4 py-3 border-0 fw-semibold text-end">
+                                    <?= __('trend', 'Trend') ?>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>

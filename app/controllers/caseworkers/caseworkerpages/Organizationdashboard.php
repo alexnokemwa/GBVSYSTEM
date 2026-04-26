@@ -189,7 +189,7 @@ class Organizationdashboard extends Controller
             exit;
         }
 
-        $sender_id = $ses->user('orgid');
+        $sender_id = $ses->user('orgid') ?: $ses->user('caseworkerid');
         $broadcastModel = new Broadcast();
         $result = $broadcastModel->deleteBroadcast($broadcastid, $sender_id);
 

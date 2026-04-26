@@ -42,6 +42,7 @@ class Reports extends Controller
         $date_to = $_GET['date_to'] ?? '';
         $filter_status = $_GET['status'] ?? '';
         $filter_type = $_GET['type'] ?? '';
+        $filter_caseworker = $_GET['caseworker'] ?? '';
 
         // Build base query conditions
         $conditions = [
@@ -68,6 +69,7 @@ class Reports extends Controller
         $data['date_to'] = $date_to;
         $data['filter_status'] = $filter_status;
         $data['filter_type'] = $filter_type;
+        $data['filter_caseworker'] = $filter_caseworker;
 
         $currentMonth = date('Y-m');
 
@@ -129,6 +131,13 @@ class Reports extends Controller
                 if (!empty($filter_type)) {
                     $filterTypeLower = strtolower($filter_type);
                     if (!str_contains($typeKey, $filterTypeLower)) {
+                        continue;
+                    }
+                }
+
+                // Apply caseworker filter
+                if (!empty($filter_caseworker)) {
+                    if (!isset($case->caseworker_id) || $case->caseworker_id != $filter_caseworker) {
                         continue;
                     }
                 }

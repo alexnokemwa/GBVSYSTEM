@@ -33,12 +33,6 @@ renderadminNav();
             </div>
             <div class="col-lg-4 text-lg-end">
                 <div class="d-flex gap-2 justify-content-lg-end">
-                    <a class="btn btn-light rounded-pill px-4 py-2 fw-bold text-primary border-0"
-                        href="<?= ROOTADMIN ?>/managecaseworkers/exportcaseworkers" target="_blank"
-                        style="background-color: #e7e8e9;">
-                        <span class="material-symbols-outlined me-1" style="font-size: 20px;">download</span> Export
-                        List
-                    </a>
                     <button class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-lg border-0"
                         data-bs-target="#addWorkerModal" data-bs-toggle="modal" type="button"
                         style="background: linear-gradient(to right, #005dac, #1976d2);">
@@ -339,7 +333,4 @@ renderadminNav();
         }
     })();
 </script>
-<?=
-
-    renderadminFooter();
-?>
+<?php renderadminFooter(); ?>
