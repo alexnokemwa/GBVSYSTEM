@@ -90,14 +90,27 @@ class Session
             $user = $_SESSION[$this->userkey];
 
             // Determine user type and verify status accordingly:
-            // 1. Organization accounts (have orgid, no caseworkerid) -> check organizations table status
-            // 2. Caseworkers belonging to an org (have both caseworkerid and orgid) -> check organization's status
-            // 3. Individual caseworkers (have caseworkerid, no orgid) -> check caseworkers table status
+            // 1. Admin accounts (have adminid) -> check admins table status
+            // 2. Organization accounts (have orgid, no caseworkerid) -> check organizations table status
+            // 3. Caseworkers belonging to an org (have both caseworkerid and orgid) -> check organization's status
+            // 4. Individual caseworkers (have caseworkerid, no orgid) -> check caseworkers table status
+            $isAdmin = !empty($user->adminid);
             $isOrgAccount = !empty($user->orgid) && empty($user->caseworkerid);
             $isOrgMember = !empty($user->caseworkerid) && !empty($user->orgid);
             $isIndividual = !empty($user->caseworkerid) && empty($user->orgid);
 
-            if ($isOrgAccount) {
+            if ($isAdmin) {
+                // Admin account - check admins table status
+                $model = new \app\models\Admin();
+                $dbUser = $model->first(['adminid' => $user->adminid]);
+                if ($dbUser) {
+                    $status = strtolower(trim($dbUser->status ?? ''));
+                    if ($status !== 'active') {
+                        $this->logout();
+                        return false;
+                    }
+                }
+            } elseif ($isOrgAccount) {
                 // Organization account - check organization status
                 // Organizations use ENUM('pending','approved','rejected','suspended')
                 $model = new \app\models\Caseworkersorganizationsignup();
@@ -135,6 +148,33 @@ class Session
             }
 
             return true;
+        }
+
+        return false;
+    }
+
+    /** checks if an admin is logged in **/
+    public function isAdminLoggedIn(): bool
+    {
+        $this->startSession();
+
+        if (!empty($_SESSION[$this->userkey])) {
+            $user = $_SESSION[$this->userkey];
+
+            // Check if this is an admin user (has adminid)
+            if (!empty($user->adminid)) {
+                // Verify admin status is still active
+                $model = new \app\models\Admin();
+                $dbUser = $model->first(['adminid' => $user->adminid]);
+                if ($dbUser) {
+                    $status = strtolower(trim($dbUser->status ?? ''));
+                    if ($status === 'active') {
+                        return true;
+                    }
+                }
+                // If admin not found or not active, logout
+                $this->logout();
+            }
         }
 
         return false;

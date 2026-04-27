@@ -81,7 +81,7 @@ renderpublicNav();
                                 <span class="material-symbols-outlined">add</span>
                                 <?= __('make_another_report', 'Make Another Report') ?>
                             </a>
-                            <a href="<?= ROOT ?>/userloggedinhome"
+                            <a href="<?= ROOT ?>/home"
                                 class="btn btn-secondary px-4 py-2 fw-bold d-flex align-items-center gap-2 no-print-btns">
                                 <span class="material-symbols-outlined">home</span> <?= __('return_home', 'Return to Home') ?>
                             </a>

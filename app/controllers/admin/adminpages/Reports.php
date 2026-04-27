@@ -6,6 +6,7 @@ defined('ROOTPATH') or exit('Access Denied!');
 
 use app\core\Controller;
 use app\models\Adminmodel;
+use app\models\Session;
 
 /**
  * Reports class - Centralized reporting hub
@@ -47,6 +48,11 @@ class Reports extends Controller
 
     public function index()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         $admin = new Adminmodel();
         $selectedReport = $_GET['report'] ?? 'cases';
         $format = $_GET['format'] ?? 'html';
@@ -112,38 +118,58 @@ class Reports extends Controller
         switch ($reportType) {
             case 'cases':
             case 'incidents':
-                if (!empty($filters['date_from'])) $where .= " AND c.created_at >= :date_from";
-                if (!empty($filters['date_to'])) $where .= " AND c.created_at <= :date_to";
-                if (!empty($filters['county'])) $where .= " AND c.county = :county";
-                if (!empty($filters['incident_type'])) $where .= " AND c.incident_type = :incident_type";
-                if (!empty($filters['priority'])) $where .= " AND c.priority = :priority";
-                if (isset($filters['status']) && $filters['status'] !== '') $where .= " AND latest.status = :status";
+                if (!empty($filters['date_from']))
+                    $where .= " AND c.created_at >= :date_from";
+                if (!empty($filters['date_to']))
+                    $where .= " AND c.created_at <= :date_to";
+                if (!empty($filters['county']))
+                    $where .= " AND c.county = :county";
+                if (!empty($filters['incident_type']))
+                    $where .= " AND c.incident_type = :incident_type";
+                if (!empty($filters['priority']))
+                    $where .= " AND c.priority = :priority";
+                if (isset($filters['status']) && $filters['status'] !== '')
+                    $where .= " AND latest.status = :status";
                 break;
 
             case 'users':
-                if (!empty($filters['date_from'])) $where .= " AND u.created_at >= :date_from";
-                if (!empty($filters['date_to'])) $where .= " AND u.created_at <= :date_to";
-                if (!empty($filters['county'])) $where .= " AND u.county = :county";
+                if (!empty($filters['date_from']))
+                    $where .= " AND u.created_at >= :date_from";
+                if (!empty($filters['date_to']))
+                    $where .= " AND u.created_at <= :date_to";
+                if (!empty($filters['county']))
+                    $where .= " AND u.county = :county";
                 break;
 
             case 'caseworkers':
-                if (!empty($filters['date_from'])) $where .= " AND cw.created_at >= :date_from";
-                if (!empty($filters['date_to'])) $where .= " AND cw.created_at <= :date_to";
-                if (!empty($filters['status'])) $where .= " AND cw.status = :status";
-                if (!empty($filters['department'])) $where .= " AND cw.department = :department";
+                if (!empty($filters['date_from']))
+                    $where .= " AND cw.created_at >= :date_from";
+                if (!empty($filters['date_to']))
+                    $where .= " AND cw.created_at <= :date_to";
+                if (!empty($filters['status']))
+                    $where .= " AND cw.status = :status";
+                if (!empty($filters['department']))
+                    $where .= " AND cw.department = :department";
                 break;
 
             case 'organizations':
-                if (!empty($filters['date_from'])) $where .= " AND o.date_created >= :date_from";
-                if (!empty($filters['date_to'])) $where .= " AND o.date_created <= :date_to";
-                if (!empty($filters['org_type'])) $where .= " AND o.org_type = :org_type";
-                if (!empty($filters['county'])) $where .= " AND o.county = :county";
+                if (!empty($filters['date_from']))
+                    $where .= " AND o.date_created >= :date_from";
+                if (!empty($filters['date_to']))
+                    $where .= " AND o.date_created <= :date_to";
+                if (!empty($filters['org_type']))
+                    $where .= " AND o.org_type = :org_type";
+                if (!empty($filters['county']))
+                    $where .= " AND o.county = :county";
                 break;
 
             case 'audit':
-                if (!empty($filters['date_from'])) $where .= " AND cu.created_at >= :date_from";
-                if (!empty($filters['date_to'])) $where .= " AND cu.created_at <= :date_to";
-                if (isset($filters['status']) && $filters['status'] !== '') $where .= " AND cu.status = :status";
+                if (!empty($filters['date_from']))
+                    $where .= " AND cu.created_at >= :date_from";
+                if (!empty($filters['date_to']))
+                    $where .= " AND cu.created_at <= :date_to";
+                if (isset($filters['status']) && $filters['status'] !== '')
+                    $where .= " AND cu.status = :status";
                 break;
         }
 
@@ -364,7 +390,7 @@ class Reports extends Controller
                 foreach ($rows as $row) {
                     echo '<tr>';
                     foreach ($this->flattenRow($reportType, $row) as $cell) {
-                        echo '<td>' . htmlspecialchars((string)$cell) . '</td>';
+                        echo '<td>' . htmlspecialchars((string) $cell) . '</td>';
                     }
                     echo '</tr>';
                 }
@@ -391,33 +417,57 @@ class Reports extends Controller
         return match ($reportType) {
             'cases' => [
                 $row->case_number ?: ('#' . $row->caseid),
-                $row->incident_type, $row->county, $row->priority,
-                $row->latest_status ?: 'Unknown', $row->caseworker_name ?: 'Unassigned',
-                date('Y-m-d', strtotime((string)$row->created_at)),
+                $row->incident_type,
+                $row->county,
+                $row->priority,
+                $row->latest_status ?: 'Unknown',
+                $row->caseworker_name ?: 'Unassigned',
+                date('Y-m-d', strtotime((string) $row->created_at)),
             ],
             'users' => [
-                $row->userid, $row->name, $row->email, $row->phone_number,
-                $row->county, $row->ward, $row->village,
-                date('Y-m-d', strtotime((string)$row->created_at)),
+                $row->userid,
+                $row->name,
+                $row->email,
+                $row->phone_number,
+                $row->county,
+                $row->ward,
+                $row->village,
+                date('Y-m-d', strtotime((string) $row->created_at)),
             ],
             'caseworkers' => [
-                $row->caseworkerid, $row->full_name, $row->email, $row->professional_role,
-                $row->department, $row->status, $row->org_name ?: 'Unassigned',
-                $row->case_count ?? 0, date('Y-m-d', strtotime((string)$row->created_at)),
+                $row->caseworkerid,
+                $row->full_name,
+                $row->email,
+                $row->professional_role,
+                $row->department,
+                $row->status,
+                $row->org_name ?: 'Unassigned',
+                $row->case_count ?? 0,
+                date('Y-m-d', strtotime((string) $row->created_at)),
             ],
             'organizations' => [
-                $row->org_name, $row->org_type, $row->admin_name, $row->org_email,
-                $row->county, date('Y-m-d', strtotime((string)$row->date_created)),
+                $row->org_name,
+                $row->org_type,
+                $row->admin_name,
+                $row->org_email,
+                $row->county,
+                date('Y-m-d', strtotime((string) $row->date_created)),
             ],
             'audit' => [
-                $row->updateid, $row->case_number ?: 'N/A', $row->user_name,
-                $row->update_description, $row->status,
-                date('Y-m-d H:i', strtotime((string)$row->created_at)),
+                $row->updateid,
+                $row->case_number ?: 'N/A',
+                $row->user_name,
+                $row->update_description,
+                $row->status,
+                date('Y-m-d H:i', strtotime((string) $row->created_at)),
             ],
             'incidents' => [
-                $row->case_number ?: ('#' . $row->caseid), $row->incident_type, $row->county,
-                $row->priority, $row->latest_status ?: 'Unknown',
-                date('Y-m-d', strtotime((string)$row->created_at)),
+                $row->case_number ?: ('#' . $row->caseid),
+                $row->incident_type,
+                $row->county,
+                $row->priority,
+                $row->latest_status ?: 'Unknown',
+                date('Y-m-d', strtotime((string) $row->created_at)),
             ],
             default => [$row],
         };
@@ -425,7 +475,8 @@ class Reports extends Controller
 
     private function buildFilterSummary(array $filters): string
     {
-        if (empty($filters)) return '';
+        if (empty($filters))
+            return '';
         $parts = [' | Filters:'];
         foreach ($filters as $key => $value) {
             $parts[] = ucfirst(str_replace('_', ' ', $key)) . ' = ' . $value;

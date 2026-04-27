@@ -7,6 +7,7 @@ defined('ROOTPATH') or exit('Access Denied!');
 
 use app\core\Controller;
 use app\models\Adminmodel;
+use app\models\Session;
 
 /**
  * Managecases class
@@ -15,6 +16,11 @@ class Managecases extends Controller
 {
     public function index()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         $admin = new Adminmodel();
         $data = $admin->getCaseManagementData();
         // Also get available caseworkers for referral/reassignment modals
@@ -24,6 +30,11 @@ class Managecases extends Controller
 
     public function exportcases()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         $admin = new Adminmodel();
         $cases = $admin->getCasesOnly();
 
@@ -79,6 +90,11 @@ class Managecases extends Controller
 
     public function delete($id = null)
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('managecases');
         }
@@ -101,6 +117,11 @@ class Managecases extends Controller
      */
     public function refer($id = null)
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('managecases');
         }
@@ -133,6 +154,11 @@ class Managecases extends Controller
      */
     public function reassign($id = null)
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('managecases');
         }

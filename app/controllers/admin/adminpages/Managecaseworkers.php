@@ -8,6 +8,7 @@ defined('ROOTPATH') or exit('Access Denied!');
 use app\core\Controller;
 use app\models\Adminmodel;
 use app\models\Caseworkersindividualsignup;
+use app\models\Session;
 
 /**
  * Managecaseworkers class
@@ -16,6 +17,11 @@ class Managecaseworkers extends Controller
 {
     public function index()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         $admin = new Adminmodel();
         $data = $admin->getCaseworkerData();
         $this->view('adminviews/adminpages/managecaseworkers', $data);
@@ -23,6 +29,11 @@ class Managecaseworkers extends Controller
 
     public function suspend($id = null)
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('managecaseworkers');
         }
@@ -39,6 +50,11 @@ class Managecaseworkers extends Controller
 
     public function delete($id = null)
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('managecaseworkers');
         }
@@ -55,6 +71,11 @@ class Managecaseworkers extends Controller
 
     public function activate($id = null)
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('managecaseworkers');
         }
@@ -71,6 +92,11 @@ class Managecaseworkers extends Controller
 
     public function addcaseworker()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('managecaseworkers');
         }
@@ -107,6 +133,11 @@ class Managecaseworkers extends Controller
 
     public function exportcaseworkers()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         $admin = new Adminmodel();
         $workers = $admin->getCaseworkersOnly();
 

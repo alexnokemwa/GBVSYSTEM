@@ -8,6 +8,7 @@ defined('ROOTPATH') or exit('Access Denied!');
 use app\core\Controller;
 use app\models\Adminmodel;
 use app\models\User;
+use app\models\Session;
 
 /**
  * Manageusers class
@@ -16,6 +17,11 @@ class Manageusers extends Controller
 {
     public function index()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         $admin = new Adminmodel();
         $data = $admin->getUserManagementData();
         $this->view('adminviews/adminpages/manageusers', $data);
@@ -23,6 +29,11 @@ class Manageusers extends Controller
 
     public function suspend($id = null)
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('manageusers');
         }
@@ -44,6 +55,11 @@ class Manageusers extends Controller
 
     public function delete($id = null)
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('manageusers');
         }
@@ -60,6 +76,11 @@ class Manageusers extends Controller
 
     public function activate($id = null)
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('manageusers');
         }
@@ -81,6 +102,11 @@ class Manageusers extends Controller
 
     public function adduser()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('manageusers');
         }
@@ -116,6 +142,11 @@ class Manageusers extends Controller
 
     public function exportusers()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         $admin = new Adminmodel();
         $users = $admin->getUsersOnly();
 

@@ -7,6 +7,7 @@ defined('ROOTPATH') or exit('Access Denied!');
 
 use app\core\Controller;
 use app\models\Adminmodel;
+use app\models\Session;
 
 /**
  * Managesignupcodes class
@@ -15,6 +16,11 @@ class Managesignupcodes extends Controller
 {
     public function index()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         $admin = new Adminmodel();
         $data = $admin->getSignupCodesData();
         $this->view('adminviews/adminpages/managesignupcodes', $data);
@@ -22,6 +28,11 @@ class Managesignupcodes extends Controller
 
     public function exportcodes()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         $admin = new Adminmodel();
         $signup_codes = $admin->query("
             SELECT signupid, role, status, created_at, expires_at, used_at 
@@ -65,6 +76,11 @@ class Managesignupcodes extends Controller
 
     public function create()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('managesignupcodes');
         }
@@ -104,6 +120,11 @@ class Managesignupcodes extends Controller
 
     public function revoke($id = null)
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('managesignupcodes');
         }
@@ -123,6 +144,11 @@ class Managesignupcodes extends Controller
 
     public function delete($id = null)
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('managesignupcodes');
         }

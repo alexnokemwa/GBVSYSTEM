@@ -7,6 +7,7 @@ defined('ROOTPATH') or exit('Access Denied!');
 
 use app\core\Controller;
 use app\models\Adminmodel;
+use app\models\Session;
 
 /**
  * Manageorganization class
@@ -15,6 +16,11 @@ class Manageorganization extends Controller
 {
     public function index()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         $admin = new Adminmodel();
         $data = $admin->getOrganizationData();
         $this->view('adminviews/adminpages/manageorganization', $data);
@@ -22,6 +28,11 @@ class Manageorganization extends Controller
 
     public function delete($id = null)
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('manageorganization');
         }
@@ -41,6 +52,11 @@ class Manageorganization extends Controller
      */
     public function togglestatus()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         $orgId = (int) ($_GET['id'] ?? 0);
         if ($orgId <= 0) {
             message('Invalid organization ID.');
@@ -76,6 +92,11 @@ class Manageorganization extends Controller
 
     public function addorganization()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirectadmin('manageorganization');
         }
@@ -116,6 +137,11 @@ class Manageorganization extends Controller
 
     public function exportorganizations()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         $admin = new Adminmodel();
         $organizations = $admin->getOrganizationsOnly();
 

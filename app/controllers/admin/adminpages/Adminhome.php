@@ -7,6 +7,7 @@ defined('ROOTPATH') or exit('Access Denied!');
 
 use app\core\Controller;
 use app\models\Adminmodel;
+use app\models\Session;
 
 /**
  * Adminhome class
@@ -15,6 +16,11 @@ class Adminhome extends Controller
 {
     public function index()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         $admin = new Adminmodel();
         $dashboard = $admin->getDashboardData();
         $analytics = $admin->getAnalyticsData();
@@ -36,6 +42,11 @@ class Adminhome extends Controller
 
     public function exportreport()
     {
+        $session = new Session();
+        if (!$session->isAdminLoggedIn()) {
+            redirectadmin('adminsignin');
+        }
+
         $admin = new Adminmodel();
         $dashboardData = $admin->getDashboardData();
         $counts = $dashboardData['counts'];

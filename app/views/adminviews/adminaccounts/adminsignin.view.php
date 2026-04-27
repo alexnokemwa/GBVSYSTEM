@@ -41,7 +41,7 @@
         .btn-primary {
             background-color: var(--bs-primary);
             border-color: var(--bs-primary);
-            padding:0.8rem 1.5rem;
+            padding: 0.8rem 1.5rem;
             font-weight: 700;
             border-radius: var(--sanctuary-radius);
             transition: all 0.3s ease;
@@ -190,7 +190,8 @@
     <!-- Language Switcher -->
     <div class="position-fixed top-0 end-0 p-3" style="z-index: 1050;">
         <div class="dropdown">
-            <button class="btn btn-outline-primary btn-sm dropdown-toggle border-0" type="button" data-bs-toggle="dropdown">
+            <button class="btn btn-outline-primary btn-sm dropdown-toggle border-0" type="button"
+                data-bs-toggle="dropdown">
                 <span class="material-symbols-outlined">language</span>
             </button>
             <ul class="dropdown-menu">
@@ -218,7 +219,9 @@
                     </div>
                     <div>
                         <h5 class="fw-bold mb-1"><?= __('advanced_encryption', 'Advanced Encryption') ?></h5>
-                        <p class="small text-muted mb-0"><?= __('advanced_encryption_desc', 'End-to-end AES-256 bit protective tunneling for every admin session.') ?></p>
+                        <p class="small text-muted mb-0">
+                            <?= __('advanced_encryption_desc', 'End-to-end AES-256 bit protective tunneling for every admin session.') ?>
+                        </p>
                     </div>
                 </div>
                 <!-- Feature Card 2 -->
@@ -228,7 +231,9 @@
                     </div>
                     <div>
                         <h5 class="fw-bold mb-1"><?= __('audit_transparency', 'Audit Transparency') ?></h5>
-                        <p class="small text-muted mb-0"><?= __('audit_transparency_desc', 'Immutable logging of all administrative actions for compliance monitoring.') ?></p>
+                        <p class="small text-muted mb-0">
+                            <?= __('audit_transparency_desc', 'Immutable logging of all administrative actions for compliance monitoring.') ?>
+                        </p>
                     </div>
                 </div>
             </div>
@@ -238,31 +243,34 @@
                     <div class="sanctuary-gradient p-5 text-white position-relative">
                         <div class="position-relative z-1">
                             <h2 class="h4 fw-bold mb-1"><?= __('admin_access', 'Admin Access') ?></h2>
-                            <p class="small text-white-50 mb-0"><?= __('admin_auth_required', 'Sanctuary Box Authentication Required') ?></p>
+                            <p class="small text-white-50 mb-0">
+                                <?= __('admin_auth_required', 'Sanctuary Box Authentication Required') ?></p>
                         </div>
                         <div class="position-absolute top-0 end-0 translate-middle-y mt-n5 me-n5 bg-white opacity-10 rounded-circle"
                             style="width: 150px; height: 150px; filter: blur(40px);"></div>
                     </div>
                     <div class="card-body p-5">
                         <form method="post">
-                                <div class="mb-4">
-                                    <label class="small fw-bold text-uppercase ls-wide text-muted mb-2 d-block"
-                                        style="letter-spacing: 0.1em; font-size: 0.7rem;"><?= __('admin_email_id', 'Admin Email / ID') ?></label>
-                                    <div class="input-group-custom">
-                                        <span class="material-symbols-outlined">badge</span>
-                                        <input value="<?= old_value('email') ?>" name="email" class="form-control" placeholder="admin@sanctuary.org" type="text" />
-                                    </div>
-                                    <div class="text-danger"><?= $admin->getError('email') ?></div>
+                            <div class="mb-4">
+                                <label class="small fw-bold text-uppercase ls-wide text-muted mb-2 d-block"
+                                    style="letter-spacing: 0.1em; font-size: 0.7rem;"><?= __('admin_email_id', 'Admin Email / ID') ?></label>
+                                <div class="input-group-custom">
+                                    <span class="material-symbols-outlined">badge</span>
+                                    <input value="<?= old_value('email') ?>" name="email" class="form-control"
+                                        placeholder="admin@sanctuary.org" type="text" />
                                 </div>
-                                <div class="mb-4">
-                                    <label class="small fw-bold text-uppercase ls-wide text-muted mb-2 d-block"
-                                        style="letter-spacing: 0.1em; font-size: 0.7rem;"><?= __('secure_password', 'Secure Password') ?></label>
-                                    <div class="input-group-custom">
-                                        <span class="material-symbols-outlined">lock</span>
-                                        <input value="<?= old_value('password') ?>" name="password" class="form-control" placeholder="••••••••••••" type="password" />
-                                    </div>
-                                    <div class="text-danger"><?= $admin->getError('password') ?></div>
+                                <div class="text-danger"><?= $admin->getError('email') ?></div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="small fw-bold text-uppercase ls-wide text-muted mb-2 d-block"
+                                    style="letter-spacing: 0.1em; font-size: 0.7rem;"><?= __('secure_password', 'Secure Password') ?></label>
+                                <div class="input-group-custom">
+                                    <span class="material-symbols-outlined">lock</span>
+                                    <input value="<?= old_value('password') ?>" name="password" class="form-control"
+                                        placeholder="••••••••••••" type="password" />
                                 </div>
+                                <div class="text-danger"><?= $admin->getError('password') ?></div>
+                            </div>
                             <button
                                 class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2 mb-4"
                                 type="submit">
@@ -276,7 +284,13 @@
                                         <?= __('remember_device', 'Remember device') ?>
                                     </label>
                                 </div>
-                                <a class="small fw-bold text-primary text-decoration-none" href="#"><?= __('forgot_password', 'Forgot Password?') ?></a>
+                                <a class="small fw-bold text-primary text-decoration-none"
+                                    href="#"><?= __('forgot_password', 'Forgot Password?') ?></a>
+                            </div>
+                            <div class="text-center mb-4">
+                                <span class="small text-muted"><?= __('no_account', "Don't have an account?") ?></span>
+                                <a class="small fw-bold text-primary text-decoration-none"
+                                    href="<?= ROOTADMIN ?>/adminsignup"><?= __('sign_up', 'Sign Up') ?></a>
                             </div>
                             <hr class="opacity-10 mb-4" />
                             <div class="security-note">
@@ -297,12 +311,12 @@
             <div class="footer-copyright">
                 <?= __('sanctuary_core_copyright', '© 2024 Sanctuary Core. Managed Secure Environment.') ?>
             </div>
-                <div class="d-flex flex-wrap justify-content-center gap-4">
-                    <a href="#"><?= __('privacy_policy', 'Privacy Policy') ?></a>
-                    <a href="#"><?= __('terms_of_service', 'Terms of Service') ?></a>
-                    <a href="#"><?= __('compliance', 'Compliance') ?></a>
-                    <a href="#"><?= __('legal_disclosure', 'Legal Disclosure') ?></a>
-                </div>
+            <div class="d-flex flex-wrap justify-content-center gap-4">
+                <a href="#"><?= __('privacy_policy', 'Privacy Policy') ?></a>
+                <a href="#"><?= __('terms_of_service', 'Terms of Service') ?></a>
+                <a href="#"><?= __('compliance', 'Compliance') ?></a>
+                <a href="#"><?= __('legal_disclosure', 'Legal Disclosure') ?></a>
+            </div>
         </div>
     </footer>
     <!-- Bootstrap Bundle JS -->
