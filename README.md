@@ -1,157 +1,208 @@
 # GBV Support Kenya
 
-A comprehensive, multi-role web platform for managing Gender-Based Violence (GBV) cases in Kenya. The system connects survivors, case workers, and administrators in a secure, confidential environment to report incidents, manage cases, and coordinate support services.
+A multi-role web-based platform designed to support the reporting, tracking and management of Gender-Based Violence (GBV) cases in Kenya.
 
-## 🚀 Features
+The system provides separate portals for the public, case workers and system administrators, helping coordinate case information, organisational workflows and support services.
 
-### Public Portal
-- **Case Reporting** – Survivors or third parties can report GBV incidents confidentially
-- **Case Tracking** – Track the status of reported cases using a unique reference
-- **Contact Us** – Reach out for support or inquiries
-- **Multi-language Support** – English and Swahili (Kiswahili)
+## Features
 
-### Case Worker Portal
-- **Organization Dashboard** – Overview of cases, workload, and team activity
-- **Case Management** – Handle cases assigned to your organization
-- **Team Management** – Manage team members, invite new members, view profiles
-- **Workload Distribution** – View and manage workload across team members
-- **Case Metrics** – Analytics and metrics on case handling
-- **Role-based Access** – Police, Hospital, NGO, Counseling, and Organization roles
+### 1. Public Portal
 
-### Admin Portal
-- **User Management** – Manage all users across the platform
-- **Case Worker Management** – Oversee case workers and organizations
-- **Organization Management** – Manage registered organizations
-- **Case Management** – Oversee all cases in the system
-- **Analytics & Reports** – Generate insights and reports
-- **Sign-up Codes** – Generate and manage registration codes
-- **System Audit Trail** – Track system activity
-- **Notifications & Settings** – System-wide configuration
+- **Case Reporting:** Allows survivors or third parties to submit GBV incident reports.
+- **Case Tracking:** Enables users to check reported case progress using a unique reference.
+- **Contact Us:** Provides a channel for inquiries and communication.
+- **Multi-language Support:** Supports English and Kiswahili.
 
-## 🏗️ Architecture
+### 2. Case Worker Portal
 
-The application follows an **MVC (Model-View-Controller)** architecture with a custom PHP framework.
+- **Organisation Dashboard:** Displays case information, workload and team activity.
+- **Case Management:** Enables organisations to manage cases assigned to them.
+- **Team Management:** Supports team member management, invitations and profile viewing.
+- **Workload Distribution:** Provides visibility into team members' assigned workloads.
+- **Case Metrics:** Displays case-handling statistics and analytics.
+- **Role-Based Access:** Supports Police, Hospital, NGO, Counselling and Organisation roles.
 
-```
+### 3. Administration Portal
+
+- **User Management:** Manages platform users.
+- **Case Worker Management:** Oversees case workers and participating organisations.
+- **Organisation Management:** Manages registered organisations.
+- **Case Management:** Provides administrative oversight of reported cases.
+- **Analytics and Reports:** Provides reporting and system insights.
+- **Registration Codes:** Supports generation and management of sign-up codes.
+- **System Audit Trail:** Records system activities.
+- **Notifications and Settings:** Provides system configuration features.
+
+## Architecture
+
+The application follows the **Model-View-Controller (MVC)** architectural pattern using a custom PHP framework.
+
+### Project Structure
+
+```text
 GBVSYSTEM/
-├── public/          # Public-facing entry point
-├── caseworkers/     # Case worker portal entry point
-├── admin/           # Admin portal entry point
+├── public/             # Public portal entry point
+├── caseworkers/        # Case worker portal entry point
+├── admin/              # Administration portal entry point
 ├── app/
-│   ├── controllers/ # Request handlers (public, admin, caseworkers)
-│   ├── models/      # Business logic and data access
-│   ├── views/       # Presentation templates
-│   ├── core/        # Framework core (App, Database, Router, etc.)
-│   ├── languages/   # Multi-language translation files
-│   └── assets/      # CSS, JS, images
-├── database/        # SQL schema files (local only)
-└── logs/            # Application logs (local only)
+│   ├── controllers/    # Application request handlers
+│   ├── models/         # Data access and business logic
+│   ├── views/          # Presentation templates
+│   ├── core/           # Framework core components
+│   ├── languages/      # Language translation files
+│   └── assets/         # Application assets
+├── database/           # SQL database schema files
+└── logs/               # Application logs
 ```
 
-### Three Entry Points
-| Portal | URL | Purpose |
-|--------|-----|---------|
-| **Public** | `/public` | Survivors & general public |
-| **Case Workers** | `/caseworkers` | GBV case workers & organizations |
-| **Admin** | `/admin` | System administrators |
+### Application Entry Points
 
-## 🛠️ Tech Stack
+| Portal | Directory | Intended Users |
+|---|---|---|
+| Public Portal | `public/` | Survivors and the general public |
+| Case Worker Portal | `caseworkers/` | Case workers and organisations |
+| Administration Portal | `admin/` | System administrators |
 
-- **Backend:** PHP (Custom MVC Framework)
-- **Frontend:** HTML, CSS, JavaScript
+## Technology Stack
+
+- **Backend:** PHP with a custom MVC architecture
+- **Frontend:** HTML and CSS
 - **Database:** MySQL
-- **Server:** Apache (XAMPP)
+- **Web Server:** Apache
+- **Development Environment:** XAMPP
 
-## ⚙️ Installation
+## Installation and Setup
 
 ### Prerequisites
-- PHP 7.4+
-- MySQL 5.7+
-- Apache web server (or compatible)
-- XAMPP / WAMP / LAMP stack
 
-### Setup
+- PHP 7.4 or later
+- MySQL 5.7 or later
+- Apache web server
+- XAMPP, WAMP or LAMP environment
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/alexnokemwa/GBVSYSTEM.git
-   cd GBVSYSTEM
-   ```
+### 1. Clone the Repository
 
-2. **Configure the database**
-   - Create a MySQL database named `gbvsystem`
-   - Import the SQL schema files from the `database/` directory **in this order** (respects foreign key dependencies):
+```bash
+git clone https://github.com/alexnokemwa/GBVSYSTEM.git
+cd GBVSYSTEM
+```
 
-     | # | File | Tables | Description |
-     |---|------|--------|-------------|
-     | 1 | `gbvsystem_public_module.sql` | `users`, `cases`, `contact_messages` | Public reporting & user accounts |
-     | 2 | `gbvsystem_admin_module.sql` | `admins`, `admin_signup_codes` | Admin authentication & signup codes |
-     | 3 | `gbvsystem_caseworkers_module.sql` | `caseworkers`, `organizations` | Case worker accounts & organizations |
-     | 4 | `gbvsystem_case_management.sql` | `caseupdates`, `investigations`, `referrals` | Case management workflow |
+### 2. Create and Configure the Database
 
-3. **Configure the application**
-   - Open `app/core/config.php`
-   - Update database credentials if different from defaults
-   - Update `ROOT`, `ROOTCASEWORKERS`, and `ROOTADMIN` URLs to match your setup
+Create a MySQL database named:
 
-4. **Set up virtual hosts** (recommended)
-   - Point `http://localhost/GBVSYSTEM/public` to the `public/` directory
-   - Point `http://localhost/GBVSYSTEM/caseworkers` to the `caseworkers/` directory
-   - Point `http://localhost/GBVSYSTEM/admin` to the `admin/` directory
+```sql
+gbvsystem
+```
 
-5. **Access the platform**
-   - Public: `http://localhost/GBVSYSTEM/public`
-   - Case Workers: `http://localhost/GBVSYSTEM/caseworkers`
-   - Admin: `http://localhost/GBVSYSTEM/admin`
+Import the SQL schema files from the `database/` directory in the following order to respect foreign key dependencies:
 
-## 🔐 User Roles
+| Order | SQL File | Main Tables | Purpose |
+|---|---|---|---|
+| 1 | `gbvsystem_public_module.sql` | `users`, `cases`, `contact_messages` | Public reporting and user accounts |
+| 2 | `gbvsystem_admin_module.sql` | `admins`, `admin_signup_codes` | Administrator accounts and registration codes |
+| 3 | `gbvsystem_caseworkers_module.sql` | `caseworkers`, `organizations` | Case worker accounts and organisations |
+| 4 | `gbvsystem_case_management.sql` | `caseupdates`, `investigations`, `referrals` | Case management workflows |
 
-| Role | Description |
-|------|-------------|
-| **Admin** | Full system access, user management, analytics |
-| **Organization** | Manages case workers, oversees cases |
-| **Police** | Handles law enforcement-related cases |
-| **Hospital** | Manages medical response cases |
-| **NGO** | Coordinates NGO support services |
-| **Counseling** | Provides psychosocial support |
-| **Survivor/Public** | Reports cases and tracks progress |
+### 3. Configure the Application
 
-## 🌐 Multi-language Support
+Open:
 
-The platform supports English and Swahili. Language files are located in:
-- `app/languages/en.php` – English translations
-- `app/languages/sw.php` – Swahili translations
+```text
+app/core/config.php
+```
 
-## 📁 Key Directories
+Update the database credentials to match your local MySQL configuration.
+
+Also configure the following application URLs to match your local environment:
+
+- `ROOT`
+- `ROOTCASEWORKERS`
+- `ROOTADMIN`
+
+### 4. Configure Apache
+
+Configure your local Apache environment to serve the three application entry points.
+
+The default local paths are:
+
+```text
+http://localhost/GBVSYSTEM/public
+http://localhost/GBVSYSTEM/caseworkers
+http://localhost/GBVSYSTEM/admin
+```
+
+Virtual hosts can also be configured to point to the respective portal directories.
+
+### 5. Access the Application
+
+After completing the database and application configuration, access the portals using the local URLs above.
+
+## User Roles
+
+| Role | Responsibilities |
+|---|---|
+| **Administrator** | Platform administration, user management and reporting |
+| **Organisation** | Organisation and case worker management |
+| **Police** | Management of law enforcement-related cases |
+| **Hospital** | Management of medical response cases |
+| **NGO** | Coordination of NGO support services |
+| **Counselling** | Coordination of psychosocial support |
+| **Survivor/Public** | Incident reporting and case tracking |
+
+## Multi-language Support
+
+The application supports English and Kiswahili.
+
+Translation files are located in:
+
+```text
+app/languages/en.php
+app/languages/sw.php
+```
+
+## Key Application Directories
 
 | Directory | Description |
-|-----------|-------------|
-| `app/core/` | Framework core (routing, database, base classes) |
+|---|---|
+| `app/core/` | Core framework components, including routing and database functionality |
 | `app/controllers/` | Application controllers |
 | `app/models/` | Data models and business logic |
-| `app/views/` | View templates |
-| `app/languages/` | Translation files |
-| `public/assets/` | Public-facing CSS, JS, images |
+| `app/views/` | User interface templates |
+| `app/languages/` | Language translation files |
+| `public/assets/` | Public portal assets |
 | `public/uploads/` | Uploaded evidence files |
 
-## 🤝 Contributing
+## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+Contributions can be made through the following workflow:
 
-## 📄 License
+1. Fork the repository.
+2. Create a feature branch:
 
-This project is developed for educational and social impact purposes.
+   ```bash
+   git checkout -b feature/amazing-feature
+   ```
 
-## 📞 Contact
+3. Commit your changes:
 
-- **Project Maintainer:** Alex Okemwa
-- **Email:** alexnokemwa@gmail.com
-- **GitHub:** [@alexnokemwa](https://github.com/alexnokemwa)
+   ```bash
+   git commit -m "Add amazing feature"
+   ```
+
+4. Push your branch to your fork.
+5. Open a Pull Request.
+
+## License and Purpose
+
+This project was developed for educational and social impact purposes, with the aim of supporting the reporting and management of Gender-Based Violence cases in Kenya.
+
+## Contact
+
+**Project Maintainer:** Alex Okemwa  
+**Email:** alexnokemwa@gmail.com  
+**GitHub:** [@alexnokemwa](https://github.com/alexnokemwa)
 
 ---
 
-*Built with ❤️ to support the fight against Gender-Based Violence in Kenya.*
+*Developed to support efforts to address Gender-Based Violence in Kenya.*
