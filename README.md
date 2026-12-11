@@ -66,7 +66,7 @@ GBVSYSTEM/
 ## Technology Stack
 
 - **Backend:** PHP with a custom MVC architecture
-- **Frontend:** HTML and CSS
+- **Frontend:** HTML, CSS and Bootstrap
 - **Database:** MySQL
 - **Web Server:** Apache
 - **Development Environment:** XAMPP
